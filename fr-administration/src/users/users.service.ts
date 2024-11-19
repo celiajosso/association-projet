@@ -17,8 +17,8 @@ export class UsersService {
     create(firstname:string,lastname:string,age:number){
         let user = {
             id: i++,
-            lastname: firstname,
-            firstname: lastname,
+            firstname: firstname,
+            lastname: lastname,
             age: age
         }
         users.push(user)
