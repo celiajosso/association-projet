@@ -1,5 +1,7 @@
 import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { Association } from './associations.entity';
+import { UsersService } from 'src/users/users.service';
+import { User } from 'src/users/user.entity';
 
 const associations: Association[] = [
     {
@@ -13,6 +15,10 @@ let i = associations.length
 
 @Injectable()
 export class AssociationsService {
+
+    constructor(
+        private service: UsersService
+    ) {}
 
     create(idUsers:number[],name:string){
         let association = {
@@ -44,6 +50,17 @@ export class AssociationsService {
         }
 
         return association;
+    }
+
+    getMembers(id: number) : User[] {
+        let association = this.get(id);
+        let members = this.service.getAll()
+
+        if (members===undefined){
+            throw new NotFoundException()
+        }
+
+        return members.filter((member) => association.idUsers.includes(member.id));        
     }
 
     modifyByID(id:number,idUsers?:number[],name?:string){

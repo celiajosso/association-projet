@@ -1,6 +1,7 @@
 import { Controller,Get, Body, Post, Param, Put, Delete } from '@nestjs/common';
 import { Association } from './associations.entity';
 import {AssociationsService} from './associations.service';
+import { User } from 'src/users/user.entity';
 
 @Controller('associations')
 export class AssociationsController {
@@ -15,6 +16,11 @@ export class AssociationsController {
     @Get(':id')
     getById(@Param() parameter : any): Association {
         return this.service.get(parameter.id)
+    }
+
+    @Get(':id/members')
+    getMembers(@Param() parameter) : User[] {
+        return this.service.getMembers(parameter.id);
     }
 
     @Put(':id')
