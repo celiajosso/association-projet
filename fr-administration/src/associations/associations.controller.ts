@@ -1,4 +1,34 @@
-import { Controller } from '@nestjs/common';
+import { Controller,Get, Body, Post, Param, Put, Delete } from '@nestjs/common';
+import { Association } from './associations.entity';
+import {AssociationsService} from './associations.service';
 
 @Controller('associations')
-export class AssociationsController {}
+export class AssociationsController {
+
+    constructor(private readonly service: AssociationsService) {}
+
+    @Get()
+    getAll(): Association[] {
+        return this.service.getAll();
+    }
+
+    @Get(':id')
+    getById(@Param() parameter : any): Association {
+        return this.service.get(parameter.id)
+    }
+
+    @Put(':id')
+    putById(@Param() parameter : any, @Body() input : any) {
+        this.service.modifyByID(parameter.id,input.idUsers,input.name)
+    }
+
+    @Delete(':id')
+    deleteById(@Param() parameter) {
+        this.service.deleteByID(parameter.id)
+    }
+
+    @Post()
+    create(@Body() input: any) {
+        this.service.create(input.idUsers,input.name)
+    }
+}
