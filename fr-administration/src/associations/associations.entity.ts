@@ -5,8 +5,8 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
 export class Association {
     @PrimaryGeneratedColumn()
     public id: number
-    @ManyToOne((_type) => User)
-    public idUsers: User[]
+    @ManyToOne(type => User)
+    public users: User[]
     @Column()
     public name: string
 }

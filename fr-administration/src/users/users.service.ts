@@ -25,20 +25,22 @@ export class UsersService {
         return this.repository.delete(id)
     }
 
-    getAll(){
-        return this.repository.find();
+    getAll(q:Object={}){
+        return this.repository.find(q);
     }
 
-    get(id:number){
-        return this.repository.findOne({where:{id:Equal(id)}});
+    async get(id:number){
+        const user = await this.repository.findOne({where:{id:Equal(id)}})
+
+        if (user===null){
+            throw new NotFoundException()
+        }
+
+        return user;
     }
 
     async modifyByID(id:number,firstname?:string,lastname?:string,age?:number){
         const user = await this.get(id)
-
-        if (user===undefined){
-            throw new NotFoundException()
-        }
 
         user.firstname = firstname ? firstname : user.firstname
         user.lastname = lastname ? lastname : user.lastname

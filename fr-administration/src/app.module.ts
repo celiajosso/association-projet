@@ -20,7 +20,7 @@ import { Association } from './associations/associations.entity';
       synchronize: true,
     })
   ],
-  controllers: [AppController, AssociationsController],
-  providers: [AppService, AssociationsService],
+  // controllers: [AppController, AssociationsController],
+  // providers: [AppService, AssociationsService],
 })
 export class AppModule {}

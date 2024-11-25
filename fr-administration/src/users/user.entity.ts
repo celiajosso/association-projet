@@ -8,6 +8,6 @@ export class User {
     public lastname: string
     @Column()
     public firstname: string
-    @Column()
-    public age: number
+    @Column({nullable:true})
+    public age?: number
 }

@@ -1,23 +1,25 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Association } from './associations.entity';
 import { User } from 'src/users/user.entity';
-import { Equal, Repository } from 'typeorm';
+import { Equal, In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
+import { UsersService } from 'src/users/users.service';
 
 @Injectable()
 export class AssociationsService {
 
     constructor(
+        private userService: UsersService,
         @InjectRepository(Association)
         private repository: Repository<Association>
     ){}
 
-    create(idUsers:User[],name:string){
+    async create(idUsers:number[],name:string){
         const association = this.repository.create({
-            idUsers: idUsers,
+            users: await this.userService.getAll({where:{id:In(idUsers)}}),
             name: name
         })
-        return this.repository.save(association)
+        return await this.repository.save(association)
     }
 
     deleteByID(id:number){
@@ -28,8 +30,14 @@ export class AssociationsService {
         return this.repository.find();
     }
 
-    get(id:number){
-        return this.repository.findOne({where:{id:Equal(id)}});
+    async get(id:number){
+        const association = await this.repository.findOne({where:{id:Equal(id)}})
+
+        if (association===null){
+            throw new NotFoundException()
+        }
+
+        return association;
     }
 
     async getMembers(id: number) : Promise<User[]> {
@@ -39,17 +47,17 @@ export class AssociationsService {
             throw new NotFoundException()
         }
 
-        return association.idUsers;        
+        return association.users;        
     }
 
-    async modifyByID(id:number,idUsers?:User[],name?:string){
+    async modifyByID(id:number,IdUsers?:User[],name?:string){
         let association = await this.get(id)
 
         if (association===undefined){
             throw new NotFoundException()
         }
 
-        association.idUsers = idUsers ? idUsers : association.idUsers
+        association.users = IdUsers ? await this.userService.getAll({where:{id:In(IdUsers)}}) : association.users
         association.name = name ? name : association.name
 
         return this.repository.save(association);
