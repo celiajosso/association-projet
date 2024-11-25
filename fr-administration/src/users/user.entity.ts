@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
+import { Association } from "src/associations/associations.entity"
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
 
 @Entity()
 export class User {
@@ -10,4 +11,7 @@ export class User {
     public firstname: string
     @Column({nullable:true})
     public age?: number
+
+    @ManyToOne(() => Association, association => association.users)
+    public association : Association;
 }

@@ -1,11 +1,11 @@
 import { User } from "src/users/user.entity"
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm"
 
 @Entity()
 export class Association {
     @PrimaryGeneratedColumn()
     public id: number
-    @ManyToOne(type => User)
+    @OneToMany(() => User, user => user.association)
     public users: User[]
     @Column()
     public name: string
