@@ -23,4 +23,5 @@ import { Association } from './associations/associations.entity';
   // controllers: [AppController, AssociationsController],
   // providers: [AppService, AssociationsService],
 })
+
 export class AppModule {}

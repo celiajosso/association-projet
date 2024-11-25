@@ -1,17 +1,43 @@
-import { Association } from "src/associations/associations.entity"
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
+import { ApiProperty } from "@nestjs/swagger"
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
+
+export class UserInput {
+
+    @ApiProperty({
+        description: 'The lastname of the user',
+        example: 'Doe',
+        type: String,
+    })
+    public lastname: string;
+
+    @ApiProperty({
+        description: 'The firstname of the user',
+        example: 'John',
+        type: String,
+    })
+    public firstname: string;
+
+    @ApiProperty({
+        description: 'The age of the user',
+        example: 18,
+        minimum: 18,
+        default: 18,
+        type: Number,
+    })
+    public age?: number;
+}
 
 @Entity()
 export class User {
     @PrimaryGeneratedColumn()
     public id: number
+
     @Column()
     public lastname: string
+
     @Column()
     public firstname: string
+
     @Column({nullable:true})
     public age?: number
-
-    @ManyToOne(() => Association, association => association.users)
-    public association : Association;
 }

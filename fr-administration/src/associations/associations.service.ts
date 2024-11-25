@@ -41,16 +41,15 @@ export class AssociationsService {
     }
 
     async getMembers(id: number) : Promise<User[]> {
-        let association = await this.get(id);
+        let association = await this.get(id)
 
-        if (association===undefined){
+        if (association===null){
             throw new NotFoundException()
         }
-
         return association.users;        
     }
 
-    async modifyByID(id:number,IdUsers?:User[],name?:string){
+    async modifyByID(id:number,IdUsers?:number[],name?:string){
         let association = await this.get(id)
 
         if (association===undefined){
