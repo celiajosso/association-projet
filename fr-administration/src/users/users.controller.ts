@@ -8,12 +8,12 @@ export class UsersController {
     constructor(private readonly service: UsersService) {}
 
     @Get()
-    getAll(): User[] {
+    getAll(): Promise<User[]> {
         return this.service.getAll();
     }
 
     @Get(':id')
-    getById(@Param() parameter : any): User {
+    getById(@Param() parameter : any): Promise<User> {
         return this.service.get(parameter.id)
     }
 

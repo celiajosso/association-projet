@@ -1,54 +1,40 @@
-import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { User } from './user.entity';
-
-let users : User[] = [
-    {
-        id: 0,
-        lastname: 'Doe',
-        firstname: 'John',
-        age:23
-    }
-]
-let i = users.length
+import { InjectRepository } from '@nestjs/typeorm';
+import { Equal, Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
 
+    constructor(
+        @InjectRepository(User)
+        private repository: Repository<User>
+    ){}
+
     create(firstname:string,lastname:string,age:number){
-        let user = {
-            id: i++,
+        const user = this.repository.create({
             firstname: firstname,
             lastname: lastname,
             age: age
-        }
-        users.push(user)
-        return user
+        })
+
+        return this.repository.save(user)
     }
 
     deleteByID(id:number){
-        let i = users.findIndex((u)=>u.id==id)
-        if (i===undefined){
-            throw new NotFoundException()
-        }
-        users.splice(i,1)
+        return this.repository.delete(id)
     }
 
     getAll(){
-        return users;
+        return this.repository.find();
     }
 
     get(id:number){
-        let user = users.find((user) => user.id == id)
-
-        if (user===undefined){
-            throw new NotFoundException()
-        }
-
-        return user;
+        return this.repository.findOne({where:{id:Equal(id)}});
     }
 
-    modifyByID(id:number,firstname?:string,lastname?:string,age?:number){
-        let user = this.get(id)
+    async modifyByID(id:number,firstname?:string,lastname?:string,age?:number){
+        const user = await this.get(id)
 
         if (user===undefined){
             throw new NotFoundException()
@@ -58,7 +44,8 @@ export class UsersService {
         user.lastname = lastname ? lastname : user.lastname
         user.age = age ? age : user.age
 
-        return user;
+        return this.repository.save(user)
+        ;
     }
 
 }

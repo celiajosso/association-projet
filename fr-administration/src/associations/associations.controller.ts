@@ -9,17 +9,17 @@ export class AssociationsController {
     constructor(private readonly service: AssociationsService) {}
 
     @Get()
-    getAll(): Association[] {
+    getAll(): Promise<Association[]> {
         return this.service.getAll();
     }
 
     @Get(':id')
-    getById(@Param() parameter : any): Association {
+    getById(@Param() parameter : any): Promise<Association> {
         return this.service.get(parameter.id)
     }
 
     @Get(':id/members')
-    getMembers(@Param() parameter) : User[] {
+    getMembers(@Param() parameter) : Promise<User[]> {
         return this.service.getMembers(parameter.id);
     }
 
