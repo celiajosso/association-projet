@@ -1,5 +1,5 @@
-import { ApiProperty } from "@nestjs/swagger"
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
+import {ApiProperty} from "@nestjs/swagger"
+import {Column, Entity, PrimaryGeneratedColumn} from "typeorm"
 
 export class UserInput {
 
@@ -25,6 +25,13 @@ export class UserInput {
         type: Number,
     })
     public age?: number;
+
+    @ApiProperty({
+        description: 'The password of the user',
+        example: "abc123",
+        type: String,
+    })
+    public password?: string;
 }
 
 @Entity()
@@ -38,6 +45,10 @@ export class User {
     @Column()
     public firstname: string
 
-    @Column({nullable:true})
+    @Column({nullable: true})
     public age?: number
+
+    @Column()
+    public password?: string
+
 }
