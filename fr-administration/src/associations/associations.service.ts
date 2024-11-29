@@ -1,78 +1,64 @@
-import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Association } from './associations.entity';
-import { UsersService } from 'src/users/users.service';
 import { User } from 'src/users/user.entity';
-
-const associations: Association[] = [
-    {
-        id: 0,
-        idUsers: [0],
-        name: "première asso"
-    }
-]
-
-let i = associations.length
+import { Equal, In, Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { UsersService } from 'src/users/users.service';
 
 @Injectable()
 export class AssociationsService {
 
     constructor(
-        private service: UsersService
-    ) {}
+        private userService: UsersService,
+        @InjectRepository(Association)
+        private repository: Repository<Association>
+    ){}
 
-    create(idUsers:number[],name:string){
-        let association = {
-            id: i++,
-            idUsers: idUsers,
+    async create(idUsers:number[],name:string){
+        const association = this.repository.create({
+            users: await this.userService.getAll({where:{id:In(idUsers)}}),
             name: name
-        }
-        associations.push(association)
-        return association
+        })
+        return await this.repository.save(association)
     }
 
     deleteByID(id:number){
-        let i = associations.findIndex((u)=>u.id==id)
-        if (i===undefined){
-            throw new NotFoundException()
-        }
-        associations.splice(i,1)
+        return this.repository.delete(id)
     }
 
     getAll(){
-        return associations;
+        return this.repository.find();
     }
 
-    get(id:number){
-        let association = associations.find((association) => association.id == id)
+    async get(id:number){
+        const association = await this.repository.findOne({where:{id:Equal(id)}})
 
-        if (association===undefined){
+        if (association===null){
             throw new NotFoundException()
         }
 
         return association;
     }
 
-    getMembers(id: number) : User[] {
-        let association = this.get(id);
-        let members = this.service.getAll()
+    async getMembers(id: number) : Promise<User[]> {
+        let association = await this.get(id)
 
-        if (members===undefined){
+        if (association===null){
             throw new NotFoundException()
         }
-
-        return members.filter((member) => association.idUsers.includes(member.id));        
+        return association.users;        
     }
 
-    modifyByID(id:number,idUsers?:number[],name?:string){
-        let association = this.get(id)
+    async modifyByID(id:number,IdUsers?:number[],name?:string){
+        let association = await this.get(id)
 
         if (association===undefined){
             throw new NotFoundException()
         }
 
-        association.idUsers = idUsers ? idUsers : association.idUsers
+        association.users = IdUsers ? await this.userService.getAll({where:{id:In(IdUsers)}}) : association.users
         association.name = name ? name : association.name
 
-        return association;
+        return this.repository.save(association);
     }
 }
