@@ -8,7 +8,7 @@ import {UsersModule} from '../users/users.module';
 @Module({
     controllers: [AssociationsController],
     providers: [AssociationsService],
+    exports: [AssociationsService],
     imports: [TypeOrmModule.forFeature([Association]), UsersModule]
 })
-export class AssociationsModule {
-}
+export class AssociationsModule {}

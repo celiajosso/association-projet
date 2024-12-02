@@ -5,6 +5,7 @@ import {TypeOrmModule} from '@nestjs/typeorm';
 import {User} from './users/user.entity';
 import {Association} from './associations/associations.entity';
 import {AuthModule} from './auth/auth.module';
+import { MinutesModule } from './minutes/minutes.module';
 import { RolesModule } from './roles/roles.module';
 
 @Module({
@@ -18,6 +19,7 @@ import { RolesModule } from './roles/roles.module';
             synchronize: true,
         }),
         AuthModule,
+        MinutesModule,
         RolesModule
     ],
     // controllers: [AppController, AssociationsController],
