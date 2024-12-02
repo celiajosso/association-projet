@@ -14,6 +14,7 @@ import { Parameters } from '../parameters';
 import { ApiTags } from '@nestjs/swagger';
 import { RolesService } from './roles.service';
 import { AuthGuard } from '@nestjs/passport';
+import { Parameters2 } from '../parameters2';
 
 @ApiTags('roles')
 @Controller('roles')
@@ -25,9 +26,9 @@ export class RolesController {
     return this.service.getAll();
   }
 
-  @Get(':id')
-  getById(@Param() parameter: Parameters): Promise<Role> {
-    return this.service.get(parameter.id);
+  @Get(':id1/:id2')
+  getById(@Param() parameters: Parameters2): Promise<Role> {
+    return this.service.get(parameters.id1, parameters.id2);
   }
 
   @UseGuards(AuthGuard('jwt'))

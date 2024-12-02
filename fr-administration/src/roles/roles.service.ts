@@ -30,8 +30,8 @@ export class RolesService {
     return roles;
   }
 
-  async get(id: number) {
-    const user = await this.get(id);
+  async get(id1: number, id2: number) {
+    const user = await this.get(id1, id2);
     return user;
   }
 
