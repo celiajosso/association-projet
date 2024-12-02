@@ -13,7 +13,7 @@ import { UsersService } from './users.service';
 import { ApiTags } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';
-import { Message } from 'src/message';
+import { Message } from '../message';
 
 @ApiTags('users')
 @Controller('users')
