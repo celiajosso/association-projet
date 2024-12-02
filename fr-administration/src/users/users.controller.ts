@@ -13,7 +13,6 @@ import { UsersService } from './users.service';
 import { ApiTags } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';
-import { Message } from '../message';
 
 @ApiTags('users')
 @Controller('users')
@@ -40,14 +39,12 @@ export class UsersController {
       input.age,
       input.password,
     );
-    return new Message('l utilisateur a bien été modifié');
   }
 
   @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   deleteById(@Param() parameter: Parameters) {
     this.service.deleteByID(parameter.id);
-    return new Message('l utilisateur a bien été supprimé');
   }
 
   @Post()
@@ -58,6 +55,5 @@ export class UsersController {
       input.age,
       input.password,
     );
-    return new Message('l utilisateur a bien été créé');
   }
 }
