@@ -67,7 +67,7 @@ describe('RolesController', () => {
         },
       ]);
       jest.spyOn(service, 'get').mockImplementation(() => expected);
-      expect(controller.getById({ id: 0 })).toBe(expected);
+      expect(controller.getById({ idUser: 0, idAsso: 0 })).toBe(expected);
     });
   });
 
@@ -76,11 +76,9 @@ describe('RolesController', () => {
       jest.spyOn(service, 'modifyByID').mockImplementation(() => Object());
       expect(() =>
         controller.putById(
-          { id: 0 },
+          { idUser: 0, idAsso: 1 },
           {
             name: 'Admin',
-            idUser: 1,
-            idAssociation: 1,
           },
         ),
       ).not.toThrow();
@@ -89,7 +87,9 @@ describe('RolesController', () => {
   describe('deleteById', () => {
     it('should not throw', async () => {
       jest.spyOn(service, 'deleteByID').mockImplementation(() => Object());
-      expect(() => controller.deleteById({ id: 0 })).not.toThrow();
+      expect(() =>
+        controller.deleteById({ idUser: 0, idAsso: 0 }),
+      ).not.toThrow();
     });
   });
 

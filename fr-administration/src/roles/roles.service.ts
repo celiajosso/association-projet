@@ -24,33 +24,30 @@ export class RolesService {
     return this.repository.save(role);
   }
 
-  deleteByID(id: number) {
-    return this.repository.delete(id);
+  async deleteByID(idUser: number, idAsso: number) {
+    const role = await this.get(idUser, idAsso);
+
+    return this.repository.delete(role.id);
   }
 
   async getAll(q: object = {}) {
     const roles = await this.repository.find(q);
-
     return roles;
   }
 
-  async get(id1: number, id2: number) {
-    const user = await this.get(id1, id2);
-    return user;
+  async get(idUser: number, idAsso: number) {
+    const role = await this.repository.findOne({
+      where: {
+        association: await this.userService.get(idAsso),
+        user: await this.userService.get(idUser),
+      },
+    });
+    return role;
   }
 
-  async modifyByID(
-    id: number,
-    idUser?: number,
-    idAssociation?: number,
-    name?: string,
-  ) {
-    const role = await this.get(id);
+  async modifyByID(idUser?: number, idAssociation?: number, name?: string) {
+    const role = await this.get(idUser, idAssociation);
 
-    role.user = idUser ? await this.userService.get(idUser) : role.user;
-    role.association = idAssociation
-      ? await this.associationService.get(idAssociation)
-      : role.association;
     role.name = name ? name : role.name;
     return this.repository.save(role);
   }
