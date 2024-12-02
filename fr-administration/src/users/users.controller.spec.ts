@@ -70,7 +70,7 @@ describe('UsersController', () => {
   describe('putById', () => {
     it('should return a user', async () => {
       jest.spyOn(service, 'modifyByID').mockImplementation(() => Object());
-      expect(()=>
+      expect(() =>
         controller.putById(
           { id: 0 },
           {

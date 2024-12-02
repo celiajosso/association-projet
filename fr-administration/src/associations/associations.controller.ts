@@ -34,10 +34,7 @@ export class AssociationsController {
   }
 
   @Put(':id')
-  putById(
-    @Param() parameter: Parameters,
-    @Body() input: AssociationInput,
-  ) {
+  putById(@Param() parameter: Parameters, @Body() input: AssociationInput) {
     this.service.modifyByID(parameter.id, input.idUsers, input.name);
   }
 

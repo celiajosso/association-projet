@@ -34,10 +34,7 @@ export class MinutesController {
   }
 
   @Put(':id')
-  putById(
-    @Param() parameter: Parameters,
-    @Body() input: MinutePutInput,
-  ) {
+  putById(@Param() parameter: Parameters, @Body() input: MinutePutInput) {
     this.service.modifyByID(
       parameter.id,
       input.content,

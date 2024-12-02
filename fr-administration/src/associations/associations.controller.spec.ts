@@ -100,14 +100,16 @@ describe('AssociationsController', () => {
       ]);
 
       jest.spyOn(service, 'modifyByID').mockImplementation(() => expected);
-      expect(()=>controller.putById({ id: 0 }, { name: 'L214', idUsers: [] })).not.toThrow();
+      expect(() =>
+        controller.putById({ id: 0 }, { name: 'L214', idUsers: [] }),
+      ).not.toThrow();
     });
   });
 
   describe('deleteById', () => {
     it('should return a user', async () => {
       jest.spyOn(service, 'deleteByID').mockImplementation(() => Object());
-      expect(()=>controller.deleteById({ id: 0 })).not.toThrow();
+      expect(() => controller.deleteById({ id: 0 })).not.toThrow();
     });
   });
 });
