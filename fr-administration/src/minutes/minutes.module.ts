@@ -9,8 +9,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 @Module({
   providers: [MinutesService],
   controllers: [MinutesController],
-  imports: [TypeOrmModule.forFeature([Minute]), AssociationsModule, UsersModule]
+  imports: [
+    TypeOrmModule.forFeature([Minute]),
+    AssociationsModule,
+    UsersModule,
+  ],
 })
 export class MinutesModule {}
-
-

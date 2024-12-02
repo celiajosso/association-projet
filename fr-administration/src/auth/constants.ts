@@ -1,7 +1,7 @@
 export const jwtConstants = {
-    secret: 'secretKey',
+  secret: 'secretKey',
 };
 
 export const passwordConstants = {
-    secret: 10,
+  secret: 10,
 };
