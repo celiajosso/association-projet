@@ -4,7 +4,6 @@ import { UsersService } from './users.service';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
-import {Message} from "../message";
 
 export type MockType<T> = {
   [P in keyof T]?: jest.Mock<object>;
@@ -71,7 +70,7 @@ describe('UsersController', () => {
   describe('putById', () => {
     it('should return a user', async () => {
       jest.spyOn(service, 'modifyByID').mockImplementation(() => Object());
-      expect(
+      expect(()=>
         controller.putById(
           { id: 0 },
           {
@@ -86,7 +85,7 @@ describe('UsersController', () => {
   describe('deleteById', () => {
     it('should return a user', async () => {
       jest.spyOn(service, 'deleteByID').mockImplementation(() => Object());
-      expect(controller.deleteById({ id: 0 })).not.toThrow();
+      expect(() => controller.deleteById({ id: 0 })).not.toThrow();
     });
   });
 

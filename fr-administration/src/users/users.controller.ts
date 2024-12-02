@@ -49,7 +49,7 @@ export class UsersController {
 
   @Post()
   create(@Body() input: UserInput) {
-    this.service.create(
+    return this.service.create(
       input.firstname,
       input.lastname,
       input.age,
