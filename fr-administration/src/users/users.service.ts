@@ -3,7 +3,7 @@ import {User} from './user.entity';
 import {InjectRepository} from '@nestjs/typeorm';
 import {Equal, Repository} from 'typeorm';
 import * as bcrypt from 'bcrypt';
-import {passwordConstants} from 'src/auth/constants';
+import {passwordConstants} from '../auth/constants';
 
 @Injectable()
 export class UsersService {
