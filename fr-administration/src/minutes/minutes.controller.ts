@@ -51,7 +51,7 @@ export class MinutesController {
 
   @Post()
   create(@Body() input: MinuteInput) {
-    this.service.create(
+    return this.service.create(
       input.content,
       input.date,
       input.idAssociation,
