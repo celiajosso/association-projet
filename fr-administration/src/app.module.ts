@@ -6,6 +6,7 @@ import {User} from './users/user.entity';
 import {Association} from './associations/associations.entity';
 import {AuthModule} from './auth/auth.module';
 import { MinutesModule } from './minutes/minutes.module';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
     imports: [
@@ -18,7 +19,8 @@ import { MinutesModule } from './minutes/minutes.module';
             synchronize: true,
         }),
         AuthModule,
-        MinutesModule
+        MinutesModule,
+        RolesModule
     ],
     // controllers: [AppController, AssociationsController],
     // providers: [AppService, AssociationsService],
