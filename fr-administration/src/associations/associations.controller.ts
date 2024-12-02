@@ -50,6 +50,6 @@ export class AssociationsController {
   @UseGuards(AuthGuard('jwt'))
   @Post()
   create(@Body() input: AssociationInput) {
-    this.service.create(input.idUsers, input.name);
+    return this.service.create(input.idUsers, input.name);
   }
 }

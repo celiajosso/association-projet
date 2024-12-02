@@ -2,18 +2,22 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Role } from './role.entity';
 import { Repository } from 'typeorm';
+import { UsersService } from '../users/users.service';
+import { AssociationsService } from '../associations/associations.service';
 
 @Injectable()
 export class RolesService {
   constructor(
+    private userService: UsersService,
+    private associationService: AssociationsService,
     @InjectRepository(Role)
     private repository: Repository<Role>,
   ) {}
 
   async create(idAssociation: number, idUser: number, name: string) {
     const role = this.repository.create({
-      idAssociation: idAssociation,
-      idUser: idUser,
+      association: await this.associationService.get(idAssociation),
+      user: await this.userService.get(idUser),
       name: name,
     });
 
@@ -43,8 +47,10 @@ export class RolesService {
   ) {
     const role = await this.get(id);
 
-    role.idUser = idUser ? idUser : role.idUser;
-    role.idAssociation = idAssociation ? idAssociation : role.idAssociation;
+    role.user = idUser ? await this.userService.get(idUser) : role.user;
+    role.association = idAssociation
+      ? await this.associationService.get(idAssociation)
+      : role.association;
     role.name = name ? name : role.name;
     return this.repository.save(role);
   }

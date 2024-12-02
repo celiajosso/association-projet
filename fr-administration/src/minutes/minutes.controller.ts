@@ -56,7 +56,7 @@ export class MinutesController {
   @UseGuards(AuthGuard('jwt'))
   @Post()
   create(@Body() input: MinuteInput) {
-    this.service.create(
+    return this.service.create(
       input.content,
       input.date,
       input.idAssociation,

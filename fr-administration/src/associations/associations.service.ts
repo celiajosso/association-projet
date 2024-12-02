@@ -13,7 +13,7 @@ export class AssociationsService {
     private repository: Repository<Association>,
   ) {}
 
-  async create(idUsers: number[], name: string) {
+  async create(idUsers: number[], name: string): Promise<Association> {
     const association = this.repository.create({
       users: await this.userService.getAll({ where: { id: In(idUsers) } }),
       name: name,

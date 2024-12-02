@@ -51,6 +51,6 @@ export class RolesController {
   @UseGuards(AuthGuard('jwt'))
   @Post()
   create(@Body() input: RoleInput) {
-    this.service.create(input.idUser, input.idAssociation, input.name);
+    return this.service.create(input.idUser, input.idAssociation, input.name);
   }
 }
