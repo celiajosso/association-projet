@@ -12,6 +12,7 @@ import { Minute, MinuteInput, MinutePutInput } from './minutes.entity';
 import { Parameters } from '../parameters';
 import { User } from '../users/user.entity';
 import { ApiTags } from '@nestjs/swagger';
+import { Message } from '../message';
 
 @ApiTags('minutes')
 @Controller('minutes')
@@ -34,7 +35,10 @@ export class MinutesController {
   }
 
   @Put(':id')
-  putById(@Param() parameter: Parameters, @Body() input: MinutePutInput) {
+  putById(
+    @Param() parameter: Parameters,
+    @Body() input: MinutePutInput,
+  ): Message {
     this.service.modifyByID(
       parameter.id,
       input.content,
@@ -42,11 +46,13 @@ export class MinutesController {
       input.idAssociation,
       input.idVoters,
     );
+    return new Message('Le procès verbal a bien été modifié');
   }
 
   @Delete(':id')
   deleteById(@Param() parameter: Parameters) {
     this.service.deleteByID(parameter.id);
+    return new Message('Le procès verbal a bien été supprimé');
   }
 
   @Post()
@@ -57,5 +63,6 @@ export class MinutesController {
       input.idAssociation,
       input.idVoters,
     );
+    return new Message('Le procès verbal a bien été créé');
   }
 }
