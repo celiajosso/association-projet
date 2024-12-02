@@ -5,13 +5,13 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Association } from './associations.entity';
 import { UsersService } from '../users/users.service';
-import { repositoryMockFactory as userMockFactory } from '../users/users.controller.spec';
+import { userMockFactory } from '../users/users.controller.spec';
 
 export type MockType<T> = {
-  [P in keyof T]?: jest.Mock<{}>;
+  [P in keyof T]?: jest.Mock<object>;
 };
 
-export const repositoryMockFactory: () => MockType<Repository<any>> = jest.fn(
+export const associationMockFactory: () => MockType<Repository<any>> = jest.fn(
   () => ({
     findOne: jest.fn((entity) => entity),
   }),
@@ -28,7 +28,7 @@ describe('AssociationsController', () => {
         AssociationsService,
         {
           provide: getRepositoryToken(Association),
-          useFactory: repositoryMockFactory,
+          useFactory: associationMockFactory,
         },
         { provide: UsersService, useFactory: userMockFactory },
       ],
@@ -57,67 +57,68 @@ describe('AssociationsController', () => {
         },
       ]);
       jest.spyOn(service, 'getAll').mockImplementation(() => expected);
-      expect(await controller.getAll()).toBe(await expected);
+      expect(controller.getAll()).toBe(expected);
     });
   });
 
   describe('getById', () => {
     it('should return a user', async () => {
-      const expected = Promise.all([
+      const expected = Promise.any([
         {
           id: 0,
           users: [],
           name: 'L214',
         },
-      ])[0];
+      ]);
       jest.spyOn(service, 'get').mockImplementation(() => expected);
-      expect(await controller.getById({ id: 0 })).toBe(await expected);
+      expect(controller.getById({ id: 0 })).toBe(expected);
     });
   });
 
   describe('postById', () => {
     it('should return a user', async () => {
-      const expected = Promise.all([
+      const expected = Promise.any([
         {
           id: 0,
           users: [],
           name: 'L214',
         },
-      ])[0];
+      ]);
       jest.spyOn(service, 'create').mockImplementation(() => expected);
-      expect(await controller.create({ name: 'L214', idUsers: [] })).toBe(
-        await expected,
-      );
+      expect(controller.create({ name: 'L214', idUsers: [] })).toBe(expected);
     });
   });
 
   describe('putById', () => {
     it('should return a user', async () => {
-      const expected = Promise.all([
+      const expected = Promise.any([
         {
           id: 0,
           users: [],
           name: 'L214',
         },
-      ])[0];
+      ]);
+
       jest.spyOn(service, 'modifyByID').mockImplementation(() => expected);
-      expect(
-        await controller.putById({ id: 0 }, { name: 'L214', idUsers: [] }),
-      ).toBe(await expected);
+      expect(controller.putById({ id: 0 }, { name: 'L214', idUsers: [] })).toBe(
+        expected,
+      );
     });
   });
 
   describe('deleteById', () => {
     it('should return a user', async () => {
-      const expected = Promise.all([
+      const expected = Promise.any([
         {
           id: 0,
           users: [],
           name: 'L214',
         },
-      ])[0];
+      ]);
       jest.spyOn(service, 'deleteByID').mockImplementation(() => expected);
-      expect(await controller.deleteById({ id: 0 })).toBe(await expected);
+      expect(controller.deleteById({ id: 0 })).toBe(expected);
     });
   });
+
+
 });

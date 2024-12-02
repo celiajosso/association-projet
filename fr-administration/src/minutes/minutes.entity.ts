@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Association } from 'src/associations/associations.entity';
-import { User } from 'src/users/user.entity';
+import { Association } from '../associations/associations.entity';
+import { User } from '../users/user.entity';
 import {
   Column,
   Entity,
