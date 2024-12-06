@@ -17,6 +17,7 @@ export class RolesService {
   ) {}
 
   async create(idAssociation: number, idUser: number, name: string) {
+    console.log(idAssociation, idUser, name);
     const role = this.repository.create({
       association: await this.associationService.get(idAssociation),
       user: await this.userService.get(idUser),
