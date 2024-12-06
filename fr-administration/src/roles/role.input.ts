@@ -7,6 +7,16 @@ export class RoleInput {
     example: 'President',
     type: String,
   })
+  public name?: string;
+}
+
+export class RoleCreate {
+  @ApiProperty({
+    description:
+      'The name of the role of the given user in the given association',
+    example: 'President',
+    type: String,
+  })
   public name: string;
 
   @ApiProperty({
