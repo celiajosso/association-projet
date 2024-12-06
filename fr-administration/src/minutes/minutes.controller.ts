@@ -12,6 +12,7 @@ import { MinutesService } from './minutes.service';
 import { Minute, MinuteInput, MinutePutInput } from './minutes.entity';
 import { Parameters } from '../parameters';
 import { User } from '../users/user.entity';
+import { AuthGuard } from '@nestjs/passport';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 
 @ApiTags('procès-verbaux')

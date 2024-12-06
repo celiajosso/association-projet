@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Role } from './role.entity';
-import { RoleInput } from './role.input';
+import { RoleCreate, RoleInput } from './role.input';
 import { Parameters } from '../parameters';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { RolesService } from './roles.service';
@@ -32,69 +32,26 @@ export class RolesController {
     return this.service.getAll();
   }
 
-  @Get(':id')
-  @ApiOperation({ summary: 'Récupérer un rôle spécifique par son ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Rôle récupéré avec succès.',
-    type: Role,
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Rôle non trouvé.',
-  })
-  getById(@Param() parameter: Parameters): Promise<Role> {
-    return this.service.get(parameter.id);
+  @Get(':id1/:id2')
+  getById(@Param() parameters: Parameters2): Promise<Role> {
+    return this.service.get(parameters.idUser, parameters.idAsso);
   }
 
-  @Put(':id')
-  @ApiBearerAuth('access-token')
-  @ApiOperation({ summary: 'Mettre à jour un rôle par son ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Rôle mis à jour avec succès.',
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Rôle non trouvé.',
-  })
-  putById(@Param() parameter: Parameters, @Body() input: RoleInput): void {
-    this.service.modifyByID(
-      parameter.id,
-      input.idUser,
-      input.idAssociation,
-      input.name,
-    );
+  @UseGuards(AuthGuard('jwt'))
+  @Put(':idUser/:idAsso')
+  putById(@Param() parameters: Parameters2, @Body() input: RoleInput) {
+    this.service.modifyByID(parameters.idUser, parameters.idAsso, input.name);
   }
 
-  @Delete(':id')
-  @ApiBearerAuth('access-token')
-  @ApiOperation({ summary: 'Supprimer un rôle par son ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Rôle supprimé avec succès.',
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Rôle non trouvé.',
-  })
-  deleteById(@Param() parameter: Parameters): void {
-    this.service.deleteByID(parameter.id);
+  @UseGuards(AuthGuard('jwt'))
+  @Delete(':idUser/:idAsso')
+  deleteById(@Param() parameters: Parameters2) {
+    this.service.deleteByID(parameters.idUser, parameters.idAsso);
   }
 
   @UseGuards(AuthGuard('jwt'))
   @Post()
-  @ApiBearerAuth('access-token')
-  @ApiOperation({ summary: 'Créer un nouveau rôle' })
-  @ApiResponse({
-    status: 201,
-    description: 'Rôle créé avec succès.',
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Données d’entrée invalides.',
-  })
-  create(@Body() input: RoleInput): void {
-    this.service.create(input.idUser, input.idAssociation, input.name);
+  create(@Body() input: RoleCreate): Promise<Role> {
+    return this.service.create(input.idUser, input.idAssociation, input.name);
   }
 }

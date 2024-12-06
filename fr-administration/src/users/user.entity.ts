@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { Role } from '../roles/role.entity';
 
 export class UserInput {
   @ApiProperty({
@@ -49,4 +56,7 @@ export class User {
 
   @Column()
   public password?: string;
+
+  @OneToMany(() => Role, (userRole) => userRole.user)
+  roles: Role[];
 }

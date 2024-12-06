@@ -1,21 +1,27 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Association } from './associations.entity';
-import { User } from '../users/user.entity';
-import { Equal, In, Repository } from 'typeorm';
+import { Equal, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { UsersService } from '../users/users.service';
+import { RolesService } from '../roles/roles.service';
+import { Role } from '../roles/role.entity';
 
 @Injectable()
 export class AssociationsService {
   constructor(
-    private userService: UsersService,
+    @Inject(forwardRef(() => RolesService))
+    private readonly roleService: RolesService,
     @InjectRepository(Association)
     private repository: Repository<Association>,
   ) {}
 
-  async create(idUsers: number[], name: string): Promise<Association> {
+  async create(name: string) {
+    console.log(name);
     const association = this.repository.create({
-      users: await this.userService.getAll({ where: { id: In(idUsers) } }),
       name: name,
     });
     return await this.repository.save(association);
@@ -41,25 +47,19 @@ export class AssociationsService {
     return association;
   }
 
-  async getMembers(id: number): Promise<User[]> {
-    const association = await this.get(id);
-
-    if (association === null) {
-      throw new NotFoundException();
-    }
-    return association.users;
+  async getRoles(id: number): Promise<Role[]> {
+    return this.roleService.getAll({
+      where: { association: this.get(id) },
+    });
   }
 
-  async modifyByID(id: number, IdUsers?: number[], name?: string) {
+  async modifyByID(id: number, name?: string) {
     const association = await this.get(id);
 
     if (association === undefined) {
       throw new NotFoundException();
     }
 
-    association.users = IdUsers
-      ? await this.userService.getAll({ where: { id: In(IdUsers) } })
-      : association.users;
     association.name = name ? name : association.name;
 
     return this.repository.save(association);

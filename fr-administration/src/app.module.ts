@@ -7,6 +7,8 @@ import { Association } from './associations/associations.entity';
 import { AuthModule } from './auth/auth.module';
 import { MinutesModule } from './minutes/minutes.module';
 import { RolesModule } from './roles/roles.module';
+import { Minute } from './minutes/minutes.entity';
+import { Role } from './roles/role.entity';
 
 @Module({
   imports: [
@@ -15,7 +17,7 @@ import { RolesModule } from './roles/roles.module';
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'mydatabase.db',
-      entities: [User, Association],
+      entities: [User, Association, Role, Minute],
       synchronize: true,
     }),
     AuthModule,

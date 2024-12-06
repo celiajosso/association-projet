@@ -1,0 +1,21 @@
+meta {
+  name: roles create
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/roles/1/1
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6MSwiaWF0IjoxNzMzNTA1NjAwLCJleHAiOjE3MzM1MDU2NjB9.xFrWLcB3gMcI24rRxZcUxPVPPCyM1xyEQ5lCLxNSv3c
+}
+
+body:json {
+  {
+    "name": "President"
+  }
+}

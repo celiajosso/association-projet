@@ -10,12 +10,12 @@ import {
 
 @Entity()
 export class Role {
-  @ManyToOne(() => User, { eager: true })
-  @JoinColumn()
+  @ManyToOne(() => User, (user) => user.roles)
+  //@JoinColumn()
   public user: User;
 
-  @ManyToOne(() => Association, { eager: true })
-  @JoinColumn()
+  @ManyToOne(() => Association, (asso) => asso.roles)
+  //@JoinColumn()
   public association: Association;
 
   @PrimaryGeneratedColumn()

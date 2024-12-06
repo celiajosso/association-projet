@@ -1,13 +1,17 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { RolesService } from './roles.service';
 import { RolesController } from './roles.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Role } from './role.entity';
-import { AssociationsModule } from '../associations/associations.module';
 import { UsersModule } from '../users/users.module';
+import { AssociationsModule } from '../associations/associations.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Role]), AssociationsModule, UsersModule],
+  imports: [
+    TypeOrmModule.forFeature([Role]),
+    forwardRef(() => AssociationsModule),
+    forwardRef(() => UsersModule),
+  ],
   controllers: [RolesController],
   providers: [RolesService],
   exports: [RolesService],
