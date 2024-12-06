@@ -13,6 +13,14 @@ async function bootstrap() {
     .setTitle('Gestion des Associations')
     .setDescription('Descriptions des APIs de la gestion des associations')
     .setVersion('1.0')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'access-token',
+    )
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
