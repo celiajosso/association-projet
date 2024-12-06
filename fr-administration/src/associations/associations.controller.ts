@@ -11,9 +11,15 @@ import {
 import { Association, AssociationInput } from './associations.entity';
 import { AssociationsService } from './associations.service';
 import { User } from '../users/user.entity';
-import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';
+import { Role } from 'src/roles/role.entity';
 
 @ApiTags('associations')
 @Controller('associations')
@@ -59,12 +65,12 @@ export class AssociationsController {
     status: 404,
     description: 'Association ou membres non trouvés.',
   })
-  getMembers(@Param() parameter: Parameters): Promise<User[]> {
-    return this.service.getMembers(parameter.id);
+  getMembers(@Param() parameter: Parameters): Promise<Role[]> {
+    return this.service.getRoles(parameter.id);
   }
 
-  @UseGuards(AuthGuard('jwt'))
   @Put(':id')
+  @UseGuards(AuthGuard('jwt'))
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Mettre à jour une association par son ID' })
   @ApiResponse({
@@ -79,7 +85,7 @@ export class AssociationsController {
     @Param() parameter: Parameters,
     @Body() input: AssociationInput,
   ): void {
-    this.service.modifyByID(parameter.id, input.idUsers, input.name);
+    this.service.modifyByID(parameter.id, input.name);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -98,8 +104,8 @@ export class AssociationsController {
     this.service.deleteByID(parameter.id);
   }
 
-  @UseGuards(AuthGuard('jwt'))
   @Post()
+  @UseGuards(AuthGuard('jwt'))
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Créer une nouvelle association' })
   @ApiResponse({
@@ -111,6 +117,6 @@ export class AssociationsController {
     description: 'Données d’entrée invalides.',
   })
   create(@Body() input: AssociationInput): void {
-    this.service.create(input.idUsers, input.name);
+    this.service.create(input.name);
   }
 }

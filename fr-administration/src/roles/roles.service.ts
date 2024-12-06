@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Role } from './role.entity';
 import { Repository } from 'typeorm';
@@ -8,7 +8,9 @@ import { AssociationsService } from '../associations/associations.service';
 @Injectable()
 export class RolesService {
   constructor(
+    @Inject(forwardRef(() => UsersService))
     private userService: UsersService,
+    @Inject(forwardRef(() => AssociationsService))
     private associationService: AssociationsService,
     @InjectRepository(Role)
     private repository: Repository<Role>,

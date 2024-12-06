@@ -1,21 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { User } from '../users/user.entity';
-import {
-  Column,
-  Entity,
-  JoinTable,
-  ManyToMany,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Role } from '../roles/role.entity';
 
 export class AssociationInput {
-  @ApiProperty({
-    description: 'Liste des id des membres',
-    example: '1,2',
-    type: [Number],
-  })
-  idUsers: number[];
-
   @ApiProperty({
     description: "nom de l'association",
     example: 'SPA',
@@ -32,7 +19,6 @@ export class Association {
   @Column()
   public name: string;
 
-  @ManyToMany(() => User, { eager: true })
-  @JoinTable()
-  users: User[];
+  @OneToMany(() => Role, (userRole) => userRole.association)
+  roles: Role[];
 }

@@ -1,0 +1,16 @@
+meta {
+  name: Login
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/auth/login?username=1&password=abc123
+  body: none
+  auth: none
+}
+
+params:query {
+  username: 1
+  password: abc123
+}
