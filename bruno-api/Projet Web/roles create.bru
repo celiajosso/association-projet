@@ -5,17 +5,19 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/roles/1/1
+  url: http://localhost:3000/roles/
   body: json
   auth: none
 }
 
 headers {
-  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6MSwiaWF0IjoxNzMzNTA1NjAwLCJleHAiOjE3MzM1MDU2NjB9.xFrWLcB3gMcI24rRxZcUxPVPPCyM1xyEQ5lCLxNSv3c
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6MSwiaWF0IjoxNzMzNTA3NDE4LCJleHAiOjE3MzM1MDc0Nzh9.xlyZoPPtbLOOycB9K9QUxfYEyBPg4R8H0oQ8eGZi13Y
 }
 
 body:json {
   {
-    "name": "President"
+    "name": "President",
+    "idAssociation": 1,
+    "idUser": 2
   }
 }
