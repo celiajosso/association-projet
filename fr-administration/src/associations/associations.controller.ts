@@ -6,12 +6,14 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { Association, AssociationInput } from './associations.entity';
 import { AssociationsService } from './associations.service';
 import { User } from '../users/user.entity';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
+import { AuthGuard } from '@nestjs/passport';
 
 @ApiTags('associations')
 @Controller('associations')
@@ -61,6 +63,7 @@ export class AssociationsController {
     return this.service.getMembers(parameter.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Put(':id')
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Mettre à jour une association par son ID' })
@@ -79,6 +82,7 @@ export class AssociationsController {
     this.service.modifyByID(parameter.id, input.idUsers, input.name);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Supprimer une association par son ID' })
@@ -94,6 +98,7 @@ export class AssociationsController {
     this.service.deleteByID(parameter.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Créer une nouvelle association' })

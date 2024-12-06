@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { MinutesService } from './minutes.service';
 import { Minute, MinuteInput, MinutePutInput } from './minutes.entity';
@@ -59,6 +60,7 @@ export class MinutesController {
     return this.service.getVoters(parameter.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Put(':id')
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Mettre à jour un procès-verbal par son ID' })
@@ -80,6 +82,7 @@ export class MinutesController {
     );
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Supprimer un procès-verbal par son ID' })
@@ -95,6 +98,7 @@ export class MinutesController {
     this.service.deleteByID(parameter.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Créer un nouveau procès-verbal' })

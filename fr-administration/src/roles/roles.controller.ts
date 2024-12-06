@@ -6,12 +6,15 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { Role } from './role.entity';
 import { RoleInput } from './role.input';
 import { Parameters } from '../parameters';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { RolesService } from './roles.service';
+import { AuthGuard } from '@nestjs/passport';
+import { Parameters2 } from '../parameters';
 
 @ApiTags('rôles')
 @Controller('roles')
@@ -79,6 +82,7 @@ export class RolesController {
     this.service.deleteByID(parameter.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Créer un nouveau rôle' })

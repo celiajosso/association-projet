@@ -12,14 +12,14 @@ import {
 export class Role {
   @ManyToOne(() => User, { eager: true })
   @JoinColumn()
-  public idUser: number;
+  public user: User;
 
   @ManyToOne(() => Association, { eager: true })
   @JoinColumn()
-  public idAssociation: number;
+  public association: Association;
 
   @PrimaryGeneratedColumn()
-  public idRole: number;
+  public id: number;
 
   @Column()
   public name: string;
