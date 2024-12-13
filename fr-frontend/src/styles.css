@@ -1,2 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  table {
+    @apply  rounded-lg border-collapse overflow-hidden;
+  }
+
+  thead {
+    @apply bg-slate-100
+  }
+
+  table th {
+    @apply border border-slate-300  px-4 py-2;
+  }
+
+  table td {
+    @apply border border-slate-300 px-4 py-2;
+  }
+}
