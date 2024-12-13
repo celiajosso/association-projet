@@ -1,0 +1,19 @@
+<table>
+  <thead>
+    <tr>
+      @for (col of displayedColumns; track $index) {
+        <th>{{ col }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of users; track user.id) {
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.lastname }}</td>
+        <td>{{ user.firstname }}</td>
+        <td>{{ user.age }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
