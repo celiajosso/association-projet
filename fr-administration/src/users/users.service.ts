@@ -13,15 +13,17 @@ export class UsersService {
   ) {}
 
   async create(
+    username: string,
     firstname: string,
     lastname: string,
-    age: number,
+    birth: Date,
     password: string,
   ) {
     const user = this.repository.create({
+      username: username,
       firstname: firstname,
       lastname: lastname,
-      age: age,
+      birth: birth,
       password: await bcrypt.hash(password, passwordConstants.secret),
     });
 
@@ -58,18 +60,29 @@ export class UsersService {
     return user;
   }
 
+  async getByUsername(username: string) {
+    const user = await this.repository.findOne({ where: { username: Equal(username) } });
+
+    if (user === null) {
+      throw new NotFoundException();
+    }
+
+    return user;
+  }
+
   async modifyByID(
     id: number,
+    username?: string,
     firstname?: string,
     lastname?: string,
-    age?: number,
+    birth?: Date,
     password?: string,
   ) {
     const user = await this.getWithPassord(id);
-
+    user.username = username ? username : user.username;
     user.firstname = firstname ? firstname : user.firstname;
     user.lastname = lastname ? lastname : user.lastname;
-    user.age = age ? age : user.age;
+    user.birth = birth ? birth : user.birth;
     user.password = password
       ? await bcrypt.hash(password, passwordConstants.secret)
       : user.password;

@@ -1,14 +1,15 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  Column,
-  Entity,
-  JoinTable,
-  OneToMany,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Role } from '../roles/role.entity';
 
 export class UserInput {
+  @ApiProperty({
+    description: 'The username of the user',
+    example: 'jdoe',
+    type: String,
+  })
+  public username: string;
+
   @ApiProperty({
     description: 'The lastname of the user',
     example: 'Doe',
@@ -24,13 +25,11 @@ export class UserInput {
   public firstname: string;
 
   @ApiProperty({
-    description: 'The age of the user',
-    example: 18,
-    minimum: 18,
-    default: 18,
-    type: Number,
+    description: 'The date birth of the user',
+    example: '01/01/2000',
+    type: Date,
   })
-  public age?: number;
+  public birth: Date;
 
   @ApiProperty({
     description: 'The password of the user',
@@ -46,13 +45,16 @@ export class User {
   public id: number;
 
   @Column()
+  public username: string;
+
+  @Column()
   public lastname: string;
 
   @Column()
   public firstname: string;
 
   @Column({ nullable: true })
-  public age?: number;
+  public birth: Date;
 
   @Column()
   public password?: string;

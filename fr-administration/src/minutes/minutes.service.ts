@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { AssociationsService } from '../associations/associations.service';
 import { Minute } from './minutes.entity';
 import { Equal, In, Repository } from 'typeorm';
@@ -9,7 +9,9 @@ import { User } from '../users/user.entity';
 @Injectable()
 export class MinutesService {
   constructor(
+    @Inject(forwardRef(() => UsersService))
     private userService: UsersService,
+    @Inject(forwardRef(() => AssociationsService))
     private associationService: AssociationsService,
     @InjectRepository(Minute)
     private repository: Repository<Minute>,
@@ -17,15 +19,14 @@ export class MinutesService {
 
   async create(
     content: string,
-    date: string,
     idAssociation: number,
-    idVoters: number[],
   ) {
+
     const minute = this.repository.create({
-      voters: await this.userService.getAll({ where: { id: In(idVoters) } }),
       content: content,
       association: await this.associationService.get(idAssociation),
-      date: this.parseDate(date),
+      date: this.createDate(),
+      voters: []
     });
     return await this.repository.save(minute);
   }
@@ -34,8 +35,8 @@ export class MinutesService {
     return this.repository.delete(id);
   }
 
-  getAll() {
-    return this.repository.find();
+  async getAll(q: object = {}) {
+    return await this.repository.find(q);
   }
 
   async get(id: number) {
@@ -57,11 +58,23 @@ export class MinutesService {
     return minute.voters;
   }
 
+  async vote(idU: number, idV : number): Promise<void> {
+    const minute = await this.get(idV)
+    const user = await this.userService.get(idU)
+    minute.voters.push(user)
+    this.repository.save(minute);
+  }
+
+  async unvote(idU: number, idV : number): Promise<void> {
+    const minute = await this.get(idV)
+    const i = minute.voters.findIndex((u)=>(u.id==idU))
+    minute.voters.splice(i,1)
+    this.repository.save(minute);
+  }
+
   async modifyByID(
     id: number,
     content?: string,
-    date?: string,
-    idAssociation?: number,
     idVoters?: number[],
   ) {
     const minute = await this.get(id);
@@ -70,14 +83,8 @@ export class MinutesService {
       throw new NotFoundException();
     }
 
-    minute.voters = idVoters
-      ? await this.userService.getAll({ where: { id: In(idVoters) } })
-      : minute.voters;
+    minute.voters = idVoters ? await this.userService.getAll({ where: { id: In(idVoters) } }) : minute.voters;
     minute.content = content ? content : minute.content;
-    minute.association = content
-      ? await this.associationService.get(idAssociation)
-      : minute.association;
-    minute.date = date ? this.parseDate(date) : minute.date;
 
     return this.repository.save(minute);
   }
@@ -96,5 +103,11 @@ export class MinutesService {
     }
 
     return new Date(parsed);
+  }
+
+  private createDate(){
+    const date = new Date();
+    const formattedDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
+    return formattedDate
   }
 }

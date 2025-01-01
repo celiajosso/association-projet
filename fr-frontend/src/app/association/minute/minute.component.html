@@ -1,0 +1,25 @@
+<td>
+    <ng-boring-avatars-pixel-avatar
+    [name]="minute.content"
+    [colors]="['#452e3c', '#ff3d5a', '#ffb969', '#eaf27e', '#3b8c88']"
+    [inputSize]="80"
+    class="block"
+  ></ng-boring-avatars-pixel-avatar>
+</td>
+<td class="text-left">
+  <h3 class="text-xl font-medium">{{ minute.content }}</h3>
+  <span class="text-sm font-thin">Created the {{ minute.date }}</span>
+</td>
+<td class="text-left">
+  {{ minute.voters.length }}
+</td>
+<td class="text-left">
+  @if (hasVoted) {
+  <button (click)="unvote()">Unvote</button>
+  } @else {
+  <button (click)="vote()">Vote</button>
+  }
+</td>
+<td class="text-left">
+  <button (click)="delMinute()">Delete</button>
+</td>

@@ -4,6 +4,9 @@ import { User } from '../users/user.entity';
 import { JwtService } from '@nestjs/jwt';
 
 import * as bcrypt from 'bcrypt';
+import { AuthUser } from './constants';
+
+
 
 @Injectable()
 export class AuthService {
@@ -12,17 +15,18 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  public async validateUser(id: number, password: string): Promise<User> {
-    const hash = await this.userService.getPassword(id);
-
+  public async validateUser(username: string, password: string): Promise<User> {
+    let nuser = await this.userService.getByUsername(username)
+    const hash = nuser.password
+    delete nuser.password
     if (await bcrypt.compare(password, hash)) {
-      return this.userService.get(id);
+      return nuser;
     }
     throw new UnauthorizedException();
   }
 
   async login(user: any) {
-    const payload = { username: user.id };
+    const payload = { username: user.username,id:user.id } as AuthUser;
     return {
       access_token: this.jwtService.sign(payload),
     };

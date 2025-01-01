@@ -1,0 +1,182 @@
+<div class="flex flex-row gap-8">
+  <!-- Modify Profile Form -->
+  <form class="flex flex-col gap-4 w-full max-w-lg p-6 bg-complementary-950 rounded-xl shadow-md m-auto border border-complementary-800">
+    <h2 class="text-2xl font-bold text-center text-primary-200">Modify Profile</h2>
+    
+    <div class="flex flex-col gap-1">
+      <label for="username" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        Username 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="username"
+        (input)="setUsername($event)"
+        type="text"
+        id="username"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="username-error">This field is mandatory</p>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="lastname" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        Lastname 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="lastname"
+        (input)="setLastname($event)"
+        type="text"
+        id="lastname"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="lastname-error">This field is mandatory</p>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="firstname" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        Firstname 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="firstname"
+        (input)="setFirstname($event)"
+        type="text"
+        id="firstname"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="firstname-error">This field is mandatory</p>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="birth" class="text-sm font-medium text-primary-200">
+        Birthdate
+      </label>
+      <input
+        [value]="birth"
+        (input)="setBirth($event)"
+        type="date"
+        id="birth"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+    </div>
+
+    <button
+      type="button"
+      (click)="modifyProfile()"
+      class="w-full px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
+    >
+      OK
+    </button>
+    <div class="flex items-center gap-1 justify-center text-sm text-primary-200">
+      <span class="text-red-500">* </span>
+      <span>: Mandatory</span>
+    </div>
+  </form>
+
+  <!-- Modify Password Form -->
+  <form class="flex flex-col gap-4 w-full max-w-lg p-6 bg-complementary-950 rounded-xl shadow-md m-auto border border-complementary-800">
+    <h2 class="text-2xl font-bold text-center text-primary-200">Modify Password</h2>
+    
+    <div class="flex flex-col gap-1">
+      <label for="current-password" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        Current Password 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="currentPassword"
+        (input)="setCurrentPassword($event)"
+        type="password"
+        id="current-password"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="current-password-error">This field is mandatory</p>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="new-password" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        New Password 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="newPassword"
+        (input)="setNewPassword($event)"
+        type="password"
+        id="new-password"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="new-password-error">This field is mandatory</p>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="confirm-password" class="text-sm font-medium text-primary-200 flex items-center gap-1">
+        Confirm New Password 
+        <span class="text-red-500">*</span>
+      </label>
+      <input
+        [value]="confirmNewPassword"
+        (input)="setConfirmNewPassword($event)"
+        type="password"
+        id="confirm-password"
+        required
+        class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+      />
+      <p class="text-sm text-red-500 hidden" id="confirm-password-error">This field is mandatory</p>
+    </div>
+
+    <button
+      type="button"
+      (click)="modifyPassword()"
+      class="w-full px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
+    >
+      Change Password
+    </button>
+
+    <div class="flex items-center gap-1 justify-center text-sm text-primary-200">
+      <span class="text-red-500">* </span>
+      <span>: Mandatory</span>
+    </div>
+  </form>
+</div>
+
+<div class="flex justify-center items-center">
+  <button
+    type="button"
+    (click)="deleteAccount()"
+    class="mt-4 px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700 transition duration-150"
+  >
+    Delete Account
+  </button>
+</div>
+
+@if (showDeleteConfirmation) {
+  <div class="fixed inset-0 bg-black bg-opacity-30 flex justify-center items-center z-50">
+    <div class="bg-white rounded-lg p-6 shadow-md max-w-sm w-full">
+      <h3 class="text-xl font-bold mb-4">Confirm Deletion</h3>
+      <p class="text-gray-700 mb-6">Are you sure you want to delete your account? This action cannot be undone.</p>
+      <div class="flex justify-end gap-4">
+        <button
+          (click)="confirmDeleteAccount()"
+          class="px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700 transition duration-150"
+        >
+          Yes, Delete
+        </button>
+        <button
+          (click)="cancelDeleteAccount()"
+          class="px-4 py-2 text-gray-700 bg-gray-300 rounded-lg hover:bg-gray-400 transition duration-150"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+  
+
+

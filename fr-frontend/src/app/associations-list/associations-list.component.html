@@ -1,0 +1,41 @@
+@if (dataSource.length > 0) {
+<div class="rounded-lg border border-complementary-800 overflow-hidden">
+    <table >
+      <thead class="bg-complementary-900">
+        <tr>
+          @for (col of displayedColumns; track $index) {
+            <th>{{ col }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (asso of dataSource; track asso.id) {
+          <tr
+            class="even:bg-black/3 dark:even:bg-white/3"
+            (click)="redirectToAssociation(asso.id)"
+          >
+            <td>{{ asso.name }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+@else {
+  <p class="text-center">No association !</p>
+}
+
+@if (isLogged) {
+  <div class="relative h-screen">
+    <a [routerLink]="['/add-association']">
+    <button
+        type="button"
+        class="px-4 py-2 mt-4 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
+    >
+      Add an association    
+    </button>
+  </a>
+  </div>  
+}
+
+  

@@ -72,9 +72,10 @@ export class UsersController {
   putById(@Param() parameter: Parameters, @Body() input: UserInput): void {
     this.service.modifyByID(
       parameter.id,
+      input.username,
       input.firstname,
       input.lastname,
-      input.age,
+      input.birth,
       input.password,
     );
   }
@@ -114,9 +115,10 @@ export class UsersController {
   })
   create(@Body() input: UserInput): void {
     this.service.create(
+      input.username,
       input.firstname,
       input.lastname,
-      input.age,
+      input.birth,
       input.password,
     );
   }

@@ -13,8 +13,8 @@ export class AssociationInput {
 
 @Entity()
 export class Association {
-  @PrimaryGeneratedColumn()
-  public id: number;
+  @PrimaryGeneratedColumn({ name:'id' }) 
+  id !: number
 
   @Column()
   public name: string;

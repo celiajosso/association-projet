@@ -1,0 +1,125 @@
+import { Component, Input } from '@angular/core';
+import { ApiHelperService } from '../services/api-helper.service';
+import { Message, SonnerService } from '../services/sonner.service';
+import { calculateAge } from '../../../utils/date-utils';
+import { TokenStorageService } from '../services/token-storage.service';
+
+@Component({
+  selector: 'app-add-user',
+  imports: [],
+  templateUrl: './add-user.component.html',
+  styleUrl: './add-user.component.css'
+})
+export class AddUserComponent {
+
+  constructor(
+    private api: ApiHelperService,
+    private tokenStorageService: TokenStorageService
+  ) {}
+
+  @Input() username = ""
+  setUsername(e:Event){
+    this.username = (e.target! as HTMLInputElement).value
+  }
+
+  @Input() password = ""
+  setPassword(e:Event){
+    this.password = (e.target! as HTMLInputElement).value
+  }
+
+  @Input() confirmPassword = ""
+  setConfirmPassword(e:Event){
+    this.confirmPassword = (e.target! as HTMLInputElement).value
+  }
+
+  @Input() lastname = ""
+  setLastname(e:Event){
+    this.lastname = (e.target! as HTMLInputElement).value
+  }
+
+  @Input() firstname = ""
+  setFirstname(e:Event){
+    this.firstname = (e.target! as HTMLInputElement).value
+  }
+
+  @Input() birth = ""
+  setBirth(e:Event){
+    this.birth = (e.target! as HTMLInputElement).value
+  }
+
+  signUp(): void {
+    // condition 1 : this.password == this.confirmPassword
+    if (this.password !== this.confirmPassword) {
+      SonnerService.pushMessage(new Message("Passwords do not match", 'error'));
+      return;
+    }
+  
+    // condition 2 : age >= 18
+    const age = calculateAge(new Date(this.birth));
+    if (age < 18) {
+      SonnerService.pushMessage(new Message("You must be at least 18 years old to sign up", 'error'));
+      return;
+    }
+
+    let message : string = ""
+
+    // conditions 3 : all fields filled
+    if (this.username == "") {
+      message += "username, "
+    }
+    if (this.password == "") {
+      message += "password, "
+    }
+    if (this.confirmPassword == "") {
+      message += "confirm password, "
+    }
+    if (this.lastname == "") {
+      message += "lastname, "
+    }
+    if (this.firstname == "") {
+      message += "firstname, "
+    }
+    if (this.birth == "") {
+      message += "birth date, "
+    }
+
+    if (message != "") {
+      SonnerService.pushMessage(new Message("You must fill in these fields to sign up: " + message.slice(0, -2), 'error'));
+      return;
+    }
+  
+    this.api.get({ endpoint: '/users' }).then(users => {
+      const usernames = users.map((user: any) => user.username);
+      
+      // condition : unique username
+      if (usernames.includes(this.username)) {
+        SonnerService.pushMessage(new Message("Username is already taken", 'error'));
+        return;
+      }
+  
+      this.api.post({
+        endpoint: '/users',
+        data: {
+          username: this.username,
+          password: this.password,
+          confirmPassword: this.confirmPassword,
+          lastname: this.lastname,
+          firstname: this.firstname,
+          birth: this.birth
+        },
+      }).then(response => {
+        // this.api.post({endpoint: '/auth/login', data: { username:this.username, password:this.password }}).then(response => {
+        //   this.tokenStorageService.save(response.access_token)
+        //   // redirect to user profile
+        //   SonnerService.pushMessage(new Message("Account successfully created !",'success'));
+        // }).catch(error => {
+        //   SonnerService.pushMessage(new Message("Account successfully created but failed to login",'error'));
+        // })
+      }).catch(error => {
+        SonnerService.pushMessage(new Message(error.message, 'error'));
+      });
+    }).catch(error => {
+      SonnerService.pushMessage(new Message("Failed to fetch users", 'error'));
+    })
+  }
+}
