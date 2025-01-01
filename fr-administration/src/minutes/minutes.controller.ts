@@ -14,6 +14,7 @@ import { Parameters } from '../parameters';
 import { User } from '../users/user.entity';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import { AuthUser } from 'src/users/user.decorator';
 
 @ApiTags('procès-verbaux')
 @Controller('minutes')
@@ -77,9 +78,7 @@ export class MinutesController {
     this.service.modifyByID(
       parameter.id,
       input.content,
-      input.date,
-      input.idAssociation,
-      input.idVoters,
+      input.idVoters
     );
   }
 
@@ -100,6 +99,41 @@ export class MinutesController {
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @Post(':id/vote')
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: 'Voter à un procès-verbal' })
+  @ApiResponse({
+    status: 200,
+    description: 'Procès-verbal voté.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Procès-verbal non voté.',
+  })
+  vote(@AuthUser() user, @Param() parameter: Parameters): void {
+    console.log(user,parameter.id)
+
+    this.service.vote(user.id,parameter.id);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Post(':id/unvote')
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: 'Dé-voter à un procès-verbal' })
+  @ApiResponse({
+    status: 200,
+    description: 'Procès-verbal dé-voté.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Procès-verbal non dé-voté.',
+  })
+  unvote(@AuthUser() user, @Param() parameter: Parameters): void {
+    console.log(user.id,parameter.id)
+    this.service.unvote(user.id,parameter.id);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Créer un nouveau procès-verbal' })
@@ -111,12 +145,10 @@ export class MinutesController {
     status: 400,
     description: 'Données d’entrée invalides.',
   })
-  create(@Body() input: MinuteInput): void {
-    this.service.create(
+  create(@Body() input: MinuteInput) {
+    return this.service.create(
       input.content,
-      input.date,
       input.idAssociation,
-      input.idVoters,
     );
   }
 }

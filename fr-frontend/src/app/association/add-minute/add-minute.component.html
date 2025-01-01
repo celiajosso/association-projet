@@ -1,0 +1,31 @@
+<div class="flex gap-4 mb-4  justify-end">
+  @if (opened) {
+  <input
+    type="text"
+    [value]="name"
+    (input)="setName($event)"
+    placeholder="Enter the minute's name"
+    required
+    class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+  />
+  <button
+    (click)="save()"
+    class="max-w-40 w-full px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
+  >
+    Add
+  </button>
+  <button
+    (click)="close()"
+    class="max-w-40 w-full px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
+  >
+    Cancel
+  </button>
+  } @else {
+  <button
+    (click)="open()"
+    class="max-w-40 w-full px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
+  >
+    Add new minute
+  </button>
+  }
+</div>

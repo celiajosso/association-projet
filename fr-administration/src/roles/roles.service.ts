@@ -41,7 +41,7 @@ export class RolesService {
   async get(idUser: number, idAsso: number) {
     const role = await this.repository.findOne({
       where: {
-        association: await this.userService.get(idAsso),
+        association: await this.associationService.get(idAsso),
         user: await this.userService.get(idUser),
       },
     });

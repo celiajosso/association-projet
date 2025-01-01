@@ -5,3 +5,8 @@ export const jwtConstants = {
 export const passwordConstants = {
   secret: 10,
 };
+
+export class AuthUser {
+  username : string
+  id : number
+}

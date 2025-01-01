@@ -1,0 +1,23 @@
+@if (dataSource) {
+    <main class="flex flex-col gap-4">
+        <header class="flex items-center gap-4 justify-between">
+            <header class="flex items-center gap-8">
+                <ng-boring-avatars-marble-avatar
+                [name]="dataSource.name"
+                [colors]="['#452e3c', '#ff3d5a', '#ffb969', '#eaf27e', '#3b8c88']"
+                [inputSize]="80"
+            ></ng-boring-avatars-marble-avatar>
+            <h1 class="text-4xl font-medium">{{dataSource.name}}</h1>
+            </header>
+
+            <a [routerLink]="['./settings']" class="text-complementary-50 hover:text-primary-500 m-4 transition duration-150">
+                <ng-icon size="1.5rem" name="heroCog6Tooth"></ng-icon>
+            </a>
+        </header>
+
+        <hr>
+
+        <router-outlet></router-outlet>
+
+    </main>
+}

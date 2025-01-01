@@ -9,18 +9,21 @@ import { Equal, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { RolesService } from '../roles/roles.service';
 import { Role } from '../roles/role.entity';
+import { MinutesService } from '../minutes/minutes.service';
+import { Minute } from '../minutes/minutes.entity';
 
 @Injectable()
 export class AssociationsService {
   constructor(
     @Inject(forwardRef(() => RolesService))
     private readonly roleService: RolesService,
+    @Inject(forwardRef(() => MinutesService))
+    private readonly minuteService: MinutesService,
     @InjectRepository(Association)
     private repository: Repository<Association>,
   ) {}
 
   async create(name: string) {
-    console.log(name);
     const association = this.repository.create({
       name: name,
     });
@@ -49,7 +52,13 @@ export class AssociationsService {
 
   async getRoles(id: number): Promise<Role[]> {
     return this.roleService.getAll({
-      where: { association: this.get(id) },
+      where: { association: await this.get(id) },
+    });
+  }
+  
+  async getMinutes(id: number): Promise<Minute[]> {
+    return this.minuteService.getAll({
+      where: { association: await this.get(id) },
     });
   }
 

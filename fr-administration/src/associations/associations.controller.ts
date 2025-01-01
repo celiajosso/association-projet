@@ -19,7 +19,8 @@ import {
 } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';
-import { Role } from 'src/roles/role.entity';
+import { Role } from '../roles/role.entity';
+import { Minute } from '../minutes/minutes.entity';
 
 @ApiTags('associations')
 @Controller('associations')
@@ -63,10 +64,27 @@ export class AssociationsController {
   })
   @ApiResponse({
     status: 404,
-    description: 'Association ou membres non trouvés.',
+    description: 'Association non trouvés.',
   })
   getMembers(@Param() parameter: Parameters): Promise<Role[]> {
     return this.service.getRoles(parameter.id);
+  }
+
+  @Get(':id/minutes')
+  @ApiOperation({
+    summary: 'Récupérer les procès verbaux d’une association spécifique',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Procès Verbaux de l’association récupérés avec succès.',
+    type: [Minute],
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Association non trouvés.',
+  })
+  getMinutes(@Param() parameter: Parameters): Promise<Minute[]> {
+    return this.service.getMinutes(parameter.id);
   }
 
   @Put(':id')
@@ -116,7 +134,7 @@ export class AssociationsController {
     status: 400,
     description: 'Données d’entrée invalides.',
   })
-  create(@Body() input: AssociationInput): void {
-    this.service.create(input.name);
+  create(@Body() input: AssociationInput): Promise<Association> {
+    return this.service.create(input.name);
   }
 }

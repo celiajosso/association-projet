@@ -42,9 +42,10 @@ describe('UsersController', () => {
       const expected = Promise.all([
         {
           id: 0,
+          username: 'jdoe',
           firstname: 'John',
           lastname: 'Doe',
-          age: 23,
+          birth: '01/01/2000',
         },
       ]);
       jest.spyOn(service, 'getAll').mockImplementation(() => expected);
@@ -57,9 +58,10 @@ describe('UsersController', () => {
       const expected = Promise.any([
         {
           id: 0,
+          username: 'jdoe',
           firstname: 'John',
           lastname: 'Doe',
-          age: 23,
+          birth: '01/01/2000',
         },
       ]);
       jest.spyOn(service, 'get').mockImplementation(() => expected);
@@ -75,8 +77,9 @@ describe('UsersController', () => {
           { id: 0 },
           {
             firstname: 'John',
+            username: 'jdoe',
             lastname: 'Doe',
-            age: 23,
+            birth: '01/01/2000',
           },
         ),
       ).not.toThrow();
@@ -94,17 +97,19 @@ describe('UsersController', () => {
       const expected = Promise.any([
         {
           id: 0,
+          username: 'jdoe',
           firstname: 'John',
           lastname: 'Doe',
-          age: 23,
+          birth: '01/01/2000',
         },
       ]);
       jest.spyOn(service, 'create').mockImplementation(() => expected);
       expect(
         controller.create({
+          username: 'jdoe',
           firstname: 'John',
           lastname: 'Doe',
-          age: 23,
+          birth: '01/01/2000',
         }),
       ).toBe(expected);
     });

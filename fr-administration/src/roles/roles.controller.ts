@@ -32,26 +32,29 @@ export class RolesController {
     return this.service.getAll();
   }
 
-  @Get(':id1/:id2')
+  @Get(':idUser/:idAsso')
   getById(@Param() parameters: Parameters2): Promise<Role> {
     return this.service.get(parameters.idUser, parameters.idAsso);
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth('access-token')
   @Put(':idUser/:idAsso')
   putById(@Param() parameters: Parameters2, @Body() input: RoleInput) {
     this.service.modifyByID(parameters.idUser, parameters.idAsso, input.name);
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth('access-token')
   @Delete(':idUser/:idAsso')
   deleteById(@Param() parameters: Parameters2) {
     this.service.deleteByID(parameters.idUser, parameters.idAsso);
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth('access-token')
   @Post()
   create(@Body() input: RoleCreate): Promise<Role> {
-    return this.service.create(input.idUser, input.idAssociation, input.name);
+    return this.service.create(input.idAssociation, input.idUser, input.name);
   }
 }

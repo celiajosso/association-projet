@@ -36,8 +36,8 @@ delete() {
     request DELETE ${1} ${2} ${3}
 }
 
-post http://localhost:3000/users 201 "firstname=John&lastname=Doe&age=23"
-post http://localhost:3000/users 201 "firstname=Janette&lastname=Doe&age=32"
+post http://localhost:3000/users 201 "username=jdoe&firstname=John&lastname=Doe&birth=01/01/2000"
+post http://localhost:3000/users 201 "username=jadoe&firstname=Janette&lastname=Doe&birth=01/01/1990"
 post http://localhost:3000/associations 201 "idUsers[]=1&idUsers[]=2&name=Assoc1"
 post http://localhost:3000/associations 201 "idUsers[]=1&name=Assoc2"
 
