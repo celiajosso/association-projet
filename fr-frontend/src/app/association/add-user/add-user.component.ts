@@ -11,8 +11,11 @@ import { ApiHelperService } from '../../services/api-helper.service';
   styleUrl: './add-user.component.css'
 })
 export class AddUserComponent {
+  users: Array<{ id: number; username: string }> = [];
   opened = false
-  constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService ) {}
+  constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService ) {
+    this.fetchUsers();
+  }
 
   @Output() newUser = new EventEmitter<Object>();
 
@@ -20,18 +23,41 @@ export class AddUserComponent {
 
   @Input() name = ""
   isFormNameOk = false
-  setName(e:Event){
-    this.name = (e.target! as HTMLInputElement).value
-    this.isFormNameOk = this.name.length === 0 ? false : true
+  setName(e: Event) {
+    const username = (e.target! as HTMLInputElement).value;
+    this.name = username;
+    this.isFormNameOk = username.length > 0;
+
+    const user = this.users.find((user) => user.username === username);
+    if (user) {
+      this.name = user.id.toString();
+    } else {
+      SonnerService.pushMessage(new Message("User not found", 'error'));
+    }
   }
 
   @Input() role = ""
   isFormRoleOk = false
   setRole(e:Event){
     this.role = (e.target! as HTMLInputElement).value
-    this.isFormNameOk = this.role.length === 0 ? false : true
+    this.isFormRoleOk = this.role.length === 0 ? false : true
   }
 
+  fetchUsers() {
+    this.api
+      .get({
+        endpoint: '/users',
+        headers: {
+          Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
+        },
+      })
+      .then((response: Array<{ id: number; username: string }>) => {
+        this.users = response;
+      })
+      .catch((error) => {
+        SonnerService.pushMessage(new Message(error.message, 'error'));
+      });
+  }  
 
   close(){
     this.opened = false
@@ -39,13 +65,26 @@ export class AddUserComponent {
   open(){
     this.opened = true
   }
-  save(){
-    // mettre le bon id user
-    this.api.post({endpoint: '/roles', data: { name:this.role, idAssociation:this.association, idUser:this.name }, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(async response => {
-      SonnerService.pushMessage(new Message("User added",'success'));
-      this.newUser.emit(response);
-    }).catch(error => {
-      SonnerService.pushMessage(new Message(error.message,'error'));
-    })
+
+  save() {
+    this.api
+      .post({
+        endpoint: '/roles',
+        data: {
+          name: this.role,
+          idAssociation: this.association,
+          idUser: this.name,
+        },
+        headers: {
+          Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
+        },
+      })
+      .then(async (response) => {
+        SonnerService.pushMessage(new Message("User added", 'success'));
+        this.newUser.emit(response);
+      })
+      .catch((error) => {
+        SonnerService.pushMessage(new Message(error.message, 'error'));
+      });
   }
 }

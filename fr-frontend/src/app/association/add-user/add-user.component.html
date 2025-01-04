@@ -1,13 +1,16 @@
 <div class="flex gap-4 justify-end mb-4">
     @if (opened) {
-        <input
-            type="text"
-            [value]="name"
-            (input)="setName($event)"
-            placeholder="Enter the username"
-            required
-            class="w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
-        />
+        <select
+            (change)="setName($event)"
+            class="text-complementary-500 w-full px-4 py-2 text-sm border rounded-lg border-complementary-800"
+        >
+        <option value="" selected disabled>Select a user</option>
+            @for (user of users; track user.id) {
+                <option [value]="user.username">
+                {{ user.username }}
+                </option>
+            }
+        </select>
         <input
             type="text"
             [value]="role"
