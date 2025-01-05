@@ -21,5 +21,7 @@
   }
 </td>
 <td class="text-left">
-  <button (click)="delMinute()">Delete</button>
+  @if (isLogged && currentRole == 'administrator') {
+    <button (click)="delMinute()">Delete</button>
+  }
 </td>

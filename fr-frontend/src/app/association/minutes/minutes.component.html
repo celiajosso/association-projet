@@ -1,6 +1,6 @@
 
 @if (id) {
-
+  @if (minutes.length > 0) {
     <article>
       <app-add-minute
         [association]="id"
@@ -15,8 +15,10 @@
                 }
             </tbody>
         </table>
-      </div>
-
-
-    </article>
+      </div>    
+  </article>
+  } 
+  @else {
+    <p class="text-center">No minute !</p>
+  }
 }

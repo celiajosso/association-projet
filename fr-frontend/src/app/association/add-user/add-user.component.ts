@@ -3,6 +3,7 @@ import { Message, SonnerService } from '../../services/sonner.service';
 import { TokenStorageService } from '../../services/token-storage.service';
 import { HttpClient } from '@angular/common/http';
 import { ApiHelperService } from '../../services/api-helper.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-user',
@@ -12,9 +13,12 @@ import { ApiHelperService } from '../../services/api-helper.service';
 })
 export class AddUserComponent {
   users: Array<{ id: number; username: string }> = [];
+  usersInAsso: Array<number> = [];
+  currentRole: String = ""
   opened = false
-  constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService ) {
-    this.fetchUsers();
+  constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService, private route: ActivatedRoute ) {
+    this.fetchUsersInAssociation();
+    this.getRoleLoggedUser()
   }
 
   @Output() newUser = new EventEmitter<Object>();
@@ -43,16 +47,50 @@ export class AddUserComponent {
     this.isFormRoleOk = this.role.length === 0 ? false : true
   }
 
+  get isLogged(): boolean {
+    return this.tokenStorageService.isLogged();
+  }
+
+  getRoleLoggedUser() {
+    if (this.isLogged) {
+      let userId = this.tokenStorageService.getUser()?.id;
+      let assoId = this.route.parent!.snapshot.params["id"]
+      this.api
+      .get({
+        endpoint: `/roles/${userId}/${assoId}`
+      })
+      .then((response) => {
+        this.currentRole = response.name;
+      })
+      .catch(() => {
+      });
+    }
+  }
+
+  fetchUsersInAssociation() {
+    let assoId = this.route.parent!.snapshot.params["id"]
+    this.api
+      .get({
+        endpoint: `/associations/${assoId}/members`, 
+      })
+      .then((response: Array<{ id: number }>) => {
+        this.usersInAsso = response.map(user => user.id);
+        console.log("users in asso :", this.usersInAsso)
+        this.fetchUsers();
+      })
+      .catch((error) => {
+        SonnerService.pushMessage(new Message(error.message, 'error'));
+      });
+  }  
+
   fetchUsers() {
     this.api
       .get({
-        endpoint: '/users',
-        headers: {
-          Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
-        },
+        endpoint: '/users'
       })
       .then((response: Array<{ id: number; username: string }>) => {
-        this.users = response;
+        this.users = response.filter(user => !this.usersInAsso.includes(user.id));
+        console.log("users :", this.users)
       })
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));

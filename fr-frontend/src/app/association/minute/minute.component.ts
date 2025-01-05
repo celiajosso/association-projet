@@ -4,6 +4,7 @@ import { TokenStorageService } from '../../services/token-storage.service';
 import { Minute } from '../../types/types';
 import { ApiHelperService } from '../../services/api-helper.service';
 import { Message, SonnerService } from '../../services/sonner.service';
+import { ActivatedRoute } from '@angular/router';
 
 
 
@@ -14,6 +15,8 @@ import { Message, SonnerService } from '../../services/sonner.service';
   styleUrl: './minute.component.css'
 })
 export class MinuteComponent implements OnInit{
+  currentRole: String = ""
+
   @Input() hasVoted : boolean = false;
   @Output() deleteMinute = new EventEmitter<number>();
   @Input({required:true}) minute : Minute = {date:"",id:0,content:"",voters:[]}
@@ -24,17 +27,37 @@ export class MinuteComponent implements OnInit{
       console.log(this.minute.voters)
       this.hasVoted = this.minute.voters.findIndex((v) => v.id == user.id) >= 0
       console.log(this.minute.voters.findIndex((v) => v.id == user.id))
+      this.getRoleLoggedUser()
     }
   }
 
   constructor(    
     private tokenService: TokenStorageService,
-    private api: ApiHelperService
+    private api: ApiHelperService,
+    private route: ActivatedRoute
   ){
   }
 
 
+  get isLogged(): boolean {
+    return this.tokenService.isLogged();
+  }
 
+  getRoleLoggedUser() {
+    if (this.isLogged) {
+      let userId = this.tokenService.getUser()?.id;
+      let assoId = this.route.parent!.snapshot.params["id"]
+      this.api
+      .get({
+        endpoint: `/roles/${userId}/${assoId}`
+      })
+      .then((response) => {
+        this.currentRole = response.name;
+      })
+      .catch(() => {
+      });
+    }
+  }
 
   vote(){
     let user = this.tokenService.getUser()

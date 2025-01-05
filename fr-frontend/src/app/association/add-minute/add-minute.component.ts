@@ -4,6 +4,7 @@ import { TokenStorageService } from '../../services/token-storage.service';
 import { HttpClient } from '@angular/common/http';
 import { ApiHelperService } from '../../services/api-helper.service';
 import { Minute } from '../../types/types';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-minute',
@@ -12,11 +13,15 @@ import { Minute } from '../../types/types';
   styleUrl: './add-minute.component.css',
 })
 export class AddMinuteComponent {
+  currentRole: String = ""
   opened = false;
   constructor(
     private tokenStorageService: TokenStorageService,
-    private api: ApiHelperService
-  ) {}
+    private api: ApiHelperService,
+    private route : ActivatedRoute
+  ) {
+    this.getRoleLoggedUser()
+  }
 
   @Output() newMinute = new EventEmitter<Minute>();
 
@@ -27,6 +32,26 @@ export class AddMinuteComponent {
   setName(e: Event) {
     this.name = (e.target! as HTMLInputElement).value;
     this.isFormOk = this.name.length === 0 ? false : true;
+  }
+
+  get isLogged(): boolean {
+    return this.tokenStorageService.isLogged();
+  }
+
+  getRoleLoggedUser() {
+    if (this.isLogged) {
+      let userId = this.tokenStorageService.getUser()?.id;
+      let assoId = this.route.parent!.snapshot.params["id"]
+      this.api
+      .get({
+        endpoint: `/roles/${userId}/${assoId}`
+      })
+      .then((response) => {
+        this.currentRole = response.name;
+      })
+      .catch(() => {
+      });
+    }
   }
 
   close() {
