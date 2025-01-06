@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { ApiHelperService } from '../services/api-helper.service';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Message, SonnerService } from '../services/sonner.service';
-import { Router } from '@angular/router';
+import {Component, Input} from '@angular/core';
+import {ApiHelperService} from '../services/api-helper.service';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Message, SonnerService} from '../services/sonner.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-add-association',
@@ -31,18 +31,18 @@ export class AddAssociationComponent {
 
     this.api.get({ endpoint: '/associations' }).then(associations => {
       const names = associations.map((association: any) => association.name);
-      
+
       // condition : unique name
       if (names.includes(this.name)) {
         SonnerService.pushMessage(new Message("Name already taken", 'error'));
         return;
-      } 
+      }
 
     this.api.post({endpoint: '/associations', data: { name:this.name }, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(response => {
       this.router.navigate(['/associations'])
 
       let user = this.tokenStorageService.getUser();
-      let userId = user?.id; 
+      let userId = user?.id;
       let assoId = response.id;
 
       this.api.post({endpoint: '/roles/', data: { name:"administrator", idUser: userId, idAssociation: assoId}, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(response => {

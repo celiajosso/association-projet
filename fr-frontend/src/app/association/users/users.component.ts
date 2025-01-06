@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { TokenStorageService } from '../../services/token-storage.service';
-import { ApiHelperService } from '../../services/api-helper.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Member } from '../../types/types';
+import {Component, Input} from '@angular/core';
+import {TokenStorageService} from '../../services/token-storage.service';
+import {ApiHelperService} from '../../services/api-helper.service';
+import {ActivatedRoute, Router} from '@angular/router';
+import {Member} from '../../../utils/types';
 
 export class User {
   constructor(
@@ -42,5 +42,5 @@ export class UsersComponent {
   get isLogged(): boolean {
     return this.service.isLogged();
   }
-  
+
 }

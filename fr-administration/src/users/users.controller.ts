@@ -11,10 +11,10 @@ import {
 import { User, UserInput } from './user.entity';
 import { UsersService } from './users.service';
 import {
-  ApiTags,
+  ApiBearerAuth,
   ApiOperation,
   ApiResponse,
-  ApiBearerAuth,
+  ApiTags,
 } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';

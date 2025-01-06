@@ -1,18 +1,12 @@
 import { Association } from '../associations/associations.entity';
 import { User } from '../users/user.entity';
-import {
-  Column,
-  Entity,
-  JoinColumn,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Role {
   @ManyToOne(() => User, (user) => user.roles, {
     eager: true,
-})
+  })
   public user: User;
 
   @ManyToOne(() => Association, (asso) => asso.roles)

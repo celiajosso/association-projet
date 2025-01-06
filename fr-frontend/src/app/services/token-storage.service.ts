@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { jwtDecode } from "jwt-decode";
-import { User } from '../types/types';
+import {Injectable} from '@angular/core';
+import {jwtDecode} from "jwt-decode";
+import {User} from '../../utils/types';
 
 const TOKEN_KEY = 'token';
 const USERNAME_KEY = 'username';
@@ -32,5 +32,5 @@ export class TokenStorageService {
 
   public isLogged(): boolean {
     return localStorage.getItem(IS_LOGGED_IN) === 'true';
-  }  
+  }
 }

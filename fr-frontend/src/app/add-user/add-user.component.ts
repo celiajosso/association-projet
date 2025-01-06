@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
-import { ApiHelperService } from '../services/api-helper.service';
-import { Message, SonnerService } from '../services/sonner.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Location } from '@angular/common';
+import {Component, Input} from '@angular/core';
+import {ApiHelperService} from '../services/api-helper.service';
+import {Message, SonnerService} from '../services/sonner.service';
+import {calculateAge} from '../../utils/date-utils';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-add-user',
@@ -66,7 +66,7 @@ export class AddUserComponent {
       SonnerService.pushMessage(new Message("Password must be between 12 and 128 characters and include at least one uppercase, one lowercase, one number, and one special character", 'error'));
       return;
     }
-  
+
     // condition 3 : age >= 18
     const age = calculateAge(new Date(this.birth));
     if (age < 18) {
@@ -100,16 +100,16 @@ export class AddUserComponent {
       SonnerService.pushMessage(new Message("You must fill in these fields to sign up: " + message.slice(0, -2), 'error'));
       return;
     }
-  
+
     this.api.get({ endpoint: '/users' }).then(users => {
       const usernames = users.map((user: any) => user.username);
-      
+
       // condition : unique username
       if (usernames.includes(this.username)) {
         SonnerService.pushMessage(new Message("Username is already taken", 'error'));
         return;
       }
-  
+
       this.api.post({
         endpoint: '/users',
         data: {

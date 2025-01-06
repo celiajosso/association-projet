@@ -1,18 +1,17 @@
-import { Component } from '@angular/core';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Router, RouterLinkActive } from '@angular/router';
-import { RouterLink } from '@angular/router';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import {Component} from '@angular/core';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Router, RouterLink, RouterLinkActive} from '@angular/router';
+import {NgIcon, provideIcons} from '@ng-icons/core';
 import {
-  heroHome,
   heroArrowRightEndOnRectangle,
   heroArrowRightStartOnRectangle,
-  heroUsers,
   heroChatBubbleLeft,
+  heroChevronDoubleLeft,
+  heroChevronDoubleRight,
+  heroHome,
   heroUserCircle,
   heroUserPlus,
-  heroChevronDoubleLeft,
-  heroChevronDoubleRight
+  heroUsers
 } from '@ng-icons/heroicons/outline';
 
 @Component({

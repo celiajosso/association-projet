@@ -1,9 +1,8 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Message, SonnerService } from '../../services/sonner.service';
-import { TokenStorageService } from '../../services/token-storage.service';
-import { HttpClient } from '@angular/common/http';
-import { ApiHelperService } from '../../services/api-helper.service';
-import { ActivatedRoute } from '@angular/router';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Message, SonnerService} from '../../services/sonner.service';
+import {TokenStorageService} from '../../services/token-storage.service';
+import {ApiHelperService} from '../../services/api-helper.service';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-add-user',
@@ -67,7 +66,7 @@ export class AddUserComponent {
     let assoId = this.route.parent!.snapshot.params["id"]
     this.api
       .get({
-        endpoint: `/associations/${assoId}/members`, 
+        endpoint: `/associations/${assoId}/members`,
       })
       .then((response: Array<{ id: number }>) => {
         this.usersInAsso = response.map(user => user.id);
@@ -77,7 +76,7 @@ export class AddUserComponent {
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));
       });
-  }  
+  }
 
   fetchUsers() {
     this.api
@@ -91,7 +90,7 @@ export class AddUserComponent {
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));
       });
-  }  
+  }
 
   close(){
     this.opened = false

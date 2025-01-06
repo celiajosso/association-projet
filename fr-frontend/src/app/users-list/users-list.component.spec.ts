@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { UsersListComponent } from './users-list.component';
+import {UsersListComponent} from './users-list.component';
 
 describe('UsersListComponent', () => {
   let component: UsersListComponent;

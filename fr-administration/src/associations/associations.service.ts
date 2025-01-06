@@ -55,7 +55,7 @@ export class AssociationsService {
       where: { association: await this.get(id) },
     });
   }
-  
+
   async getMinutes(id: number): Promise<Minute[]> {
     return this.minuteService.getAll({
       where: { association: await this.get(id) },

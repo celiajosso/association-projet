@@ -1,9 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { ApiHelperService } from '../services/api-helper.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { RouterLink } from '@angular/router';
-import { TokenStorageService } from '../services/token-storage.service';
+import {Component, Input} from '@angular/core';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ApiHelperService} from '../services/api-helper.service';
+import {calculateAge} from '../../utils/date-utils';
+import {TokenStorageService} from '../services/token-storage.service';
 
 export class Profile {
   constructor(
@@ -13,7 +12,7 @@ export class Profile {
     public firstname: string,
     public birth: Date,
     public age?: number
-  ) {} 
+  ) {}
 }
 
 @Component({
@@ -39,10 +38,10 @@ export class UserDetailsComponent {
 
   ngOnInit() {
     let currentuser = this.tokenService.getUser();
-    this.currentUserId = currentuser?.id; 
+    this.currentUserId = currentuser?.id;
 
     this.userId = this.route.snapshot.paramMap.get('id') ?? undefined;
-    
+
     this.api.get({
       endpoint: `/users/${this.userId}`,
     }).then((user: any) => {

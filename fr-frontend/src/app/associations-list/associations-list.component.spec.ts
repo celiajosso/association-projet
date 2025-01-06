@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { AssociationsListComponent } from './associations-list.component';
+import {AssociationsListComponent} from './associations-list.component';
 
 describe('AssociationsListComponent', () => {
   let component: AssociationsListComponent;

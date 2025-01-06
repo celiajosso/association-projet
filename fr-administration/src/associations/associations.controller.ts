@@ -12,10 +12,10 @@ import { Association, AssociationInput } from './associations.entity';
 import { AssociationsService } from './associations.service';
 import { User } from '../users/user.entity';
 import {
-  ApiTags,
+  ApiBearerAuth,
   ApiOperation,
   ApiResponse,
-  ApiBearerAuth,
+  ApiTags,
 } from '@nestjs/swagger';
 import { Parameters } from '../parameters';
 import { AuthGuard } from '@nestjs/passport';

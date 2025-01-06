@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
-import { NgBoringAvatarsModule } from 'ng-boring-avatars';
-import { TokenStorageService } from '../../services/token-storage.service';
-import { Minute } from '../../types/types';
-import { ApiHelperService } from '../../services/api-helper.service';
-import { Message, SonnerService } from '../../services/sonner.service';
-import { ActivatedRoute } from '@angular/router';
-
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {NgBoringAvatarsModule} from 'ng-boring-avatars';
+import {TokenStorageService} from '../../services/token-storage.service';
+import {Minute} from '../../../utils/types';
+import {ApiHelperService} from '../../services/api-helper.service';
+import {Message, SonnerService} from '../../services/sonner.service';
+import {ActivatedRoute} from '@angular/router';
 
 
 @Component({
@@ -31,7 +30,7 @@ export class MinuteComponent implements OnInit{
     }
   }
 
-  constructor(    
+  constructor(
     private tokenService: TokenStorageService,
     private api: ApiHelperService,
     private route: ActivatedRoute

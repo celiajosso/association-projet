@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ModifyProfileComponent } from './modify-profile.component';
+import {ModifyProfileComponent} from './modify-profile.component';
 
 describe('ModifyProfileComponent', () => {
   let component: ModifyProfileComponent;

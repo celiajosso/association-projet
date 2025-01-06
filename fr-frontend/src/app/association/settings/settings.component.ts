@@ -1,10 +1,10 @@
-import { Component, Input } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { ApiHelperService } from '../../services/api-helper.service';
-import { Member, Minute } from '../../types/types';
-import { AddUserComponent } from '../add-user/add-user.component';
-import { UsersComponent } from '../users/users.component';
-import { Message, SonnerService } from '../../services/sonner.service';
+import {Component, Input} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {ApiHelperService} from '../../services/api-helper.service';
+import {Member} from '../../../utils/types';
+import {AddUserComponent} from '../add-user/add-user.component';
+import {UsersComponent} from '../users/users.component';
+import {Message, SonnerService} from '../../services/sonner.service';
 
 @Component({
   selector: 'app-settings',

@@ -61,7 +61,9 @@ export class UsersService {
   }
 
   async getByUsername(username: string) {
-    const user = await this.repository.findOne({ where: { username: Equal(username) } });
+    const user = await this.repository.findOne({
+      where: { username: Equal(username) },
+    });
 
     if (user === null) {
       throw new NotFoundException();
