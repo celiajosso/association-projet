@@ -12,7 +12,9 @@ export class TokenHttpInterceptor implements HttpInterceptor {
   constructor(
     private service: TokenStorageService,
     private router: Router,
-  ) {}
+  ) {
+  }
+
   // C'est dans la fonction intercept qu'on implémente la logique
   intercept(
     request: HttpRequest<any>,
@@ -30,8 +32,9 @@ export class TokenHttpInterceptor implements HttpInterceptor {
     });
     // et envoyer la requête avec le token
     return next.handle(updatedRequest).pipe(
-      tap( {
-        next: (event) => {},
+      tap({
+        next: (event) => {
+        },
         error: async (error) => {
           if (error instanceof HttpErrorResponse) {
             if (error.status === 401) {

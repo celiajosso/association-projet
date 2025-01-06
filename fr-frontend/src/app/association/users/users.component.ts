@@ -8,7 +8,8 @@ export class User {
   constructor(
     public id: number,
     public name: string,
-  ) {}
+  ) {
+  }
 }
 
 @Component({
@@ -18,29 +19,30 @@ export class User {
   styleUrl: './users.component.css'
 })
 export class UsersComponent {
+  @Input() members: Member[] = []
+  displayedColumns = ['Username', 'Role'];
+  @Input() role = ""
+  protected readonly Object = Object;
+  protected readonly User = User;
+
   constructor(
     private router: Router,
     private api: ApiHelperService,
     private service: TokenStorageService,
     private route: ActivatedRoute,
-  ) {}
+  ) {
+  }
 
-  @Input() members: Member[] = []
-  displayedColumns = ['Username', 'Role'];
-  protected readonly Object = Object;
-  protected readonly User = User;
+  get isLogged(): boolean {
+    return this.service.isLogged();
+  }
 
-  @Input() role = ""
-  setRole(e:Event){
+  setRole(e: Event) {
     this.role = (e.target! as HTMLInputElement).value
   }
 
   redirectToUser(userId: number): void {
     this.router.navigate([`/users/${userId}`]);
-  }
-
-  get isLogged(): boolean {
-    return this.service.isLogged();
   }
 
 }

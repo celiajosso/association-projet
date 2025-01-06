@@ -17,15 +17,26 @@ import {
 @Component({
   selector: 'app-nav',
   imports: [RouterLink, NgIcon, RouterLinkActive],
-  providers: [provideIcons({ heroHome, heroUsers, heroArrowRightEndOnRectangle, heroArrowRightStartOnRectangle, heroChatBubbleLeft, heroUserCircle, heroUserPlus,  heroChevronDoubleLeft,
-    heroChevronDoubleRight })],
+  providers: [provideIcons({
+    heroHome,
+    heroUsers,
+    heroArrowRightEndOnRectangle,
+    heroArrowRightStartOnRectangle,
+    heroChatBubbleLeft,
+    heroUserCircle,
+    heroUserPlus,
+    heroChevronDoubleLeft,
+    heroChevronDoubleRight
+  })],
   templateUrl: './nav.component.html',
   styleUrl: './nav.component.css'
 })
 export class NavComponent {
   year = (new Date()).getFullYear();
+  collapsed = false
 
-  constructor(private service: TokenStorageService, private router: Router) {}
+  constructor(private service: TokenStorageService, private router: Router) {
+  }
 
   get isLogged(): boolean {
     return this.service.isLogged();
@@ -36,9 +47,7 @@ export class NavComponent {
     await this.router.navigateByUrl('/login');
   }
 
-  collapsed = false
-
-   collapse() {
+  collapse() {
     this.collapsed = !this.collapsed
   }
 }

@@ -11,15 +11,24 @@ import {Router} from '@angular/router';
   styleUrls: ['./modify-profile.component.css']
 })
 export class ModifyProfileComponent {
+  userId: number | undefined;
+  token: string | undefined;
+  originalUsername: string = "";
+  @Input() username = ""
+  @Input() lastname = ""
+  @Input() firstname = ""
+  @Input() birth = ""
+  @Input() currentPassword = ""
+  @Input() newPassword = ""
+  @Input() confirmNewPassword = ""
+  showDeleteConfirmation: boolean = false;
+
   constructor(
     private router: Router,
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService
-  ) {}
-
-  userId: number | undefined;
-  token: string | undefined;
-  originalUsername: string = "";
+  ) {
+  }
 
   ngOnInit(): void {
     let user = this.tokenStorageService.getUser();
@@ -38,38 +47,31 @@ export class ModifyProfileComponent {
     });
   }
 
-  @Input() username = ""
-  setUsername(e:Event){
+  setUsername(e: Event) {
     this.username = (e.target! as HTMLInputElement).value
   }
 
-  @Input() lastname = ""
-  setLastname(e:Event){
+  setLastname(e: Event) {
     this.lastname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() firstname = ""
-  setFirstname(e:Event){
+  setFirstname(e: Event) {
     this.firstname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() birth = ""
-  setBirth(e:Event){
+  setBirth(e: Event) {
     this.birth = (e.target! as HTMLInputElement).value
   }
 
-  @Input() currentPassword = ""
-  setCurrentPassword(e:Event){
+  setCurrentPassword(e: Event) {
     this.currentPassword = (e.target! as HTMLInputElement).value
   }
 
-  @Input() newPassword = ""
-  setNewPassword(e:Event){
+  setNewPassword(e: Event) {
     this.newPassword = (e.target! as HTMLInputElement).value
   }
 
-  @Input() confirmNewPassword = ""
-  setConfirmNewPassword(e:Event){
+  setConfirmNewPassword(e: Event) {
     this.confirmNewPassword = (e.target! as HTMLInputElement).value
   }
 
@@ -87,7 +89,7 @@ export class ModifyProfileComponent {
   }
 
   modifyPassword(): void {
-    let message : string = ""
+    let message: string = ""
 
     // conditions 1 : all fields filled
     if (this.currentPassword == "") {
@@ -129,7 +131,7 @@ export class ModifyProfileComponent {
       data: {
         password: this.newPassword
       },
-      headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}
+      headers: {"Authorization": `Bearer ${this.tokenStorageService.getToken()}`}
     }).then(response => {
       this.router.navigate(['/profile'])
       SonnerService.pushMessage(new Message("Password modified", 'success'));
@@ -137,8 +139,6 @@ export class ModifyProfileComponent {
       SonnerService.pushMessage(new Message(error.message, 'error'));
     });
   }
-
-  showDeleteConfirmation: boolean = false;
 
   deleteAccount(): void {
     this.showDeleteConfirmation = true; // Show the confirmation modal
@@ -149,7 +149,7 @@ export class ModifyProfileComponent {
 
     this.api.delete({
       endpoint: `/users/${this.userId}`,
-      headers: { "Authorization": `Bearer ${this.tokenStorageService.getToken()}` }
+      headers: {"Authorization": `Bearer ${this.tokenStorageService.getToken()}`}
     }).then(() => {
       this.tokenStorageService.clear();
       this.router.navigateByUrl('/login');
@@ -200,7 +200,7 @@ export class ModifyProfileComponent {
         return;
       }
 
-      this.api.get({ endpoint: '/users' }).then(users => {
+      this.api.get({endpoint: '/users'}).then(users => {
         const usernames = users.map((user: any) => user.username);
 
         if (usernames.includes(this.username) && this.username !== this.originalUsername) {
@@ -222,7 +222,7 @@ export class ModifyProfileComponent {
             firstname: this.firstname,
             birth: this.birth
           },
-          headers: { "Authorization": `Bearer ${this.tokenStorageService.getToken()}` }
+          headers: {"Authorization": `Bearer ${this.tokenStorageService.getToken()}`}
         }).then(response => {
           this.router.navigate(['/profile'])
           SonnerService.pushMessage(new Message("Profile modified", 'success'));

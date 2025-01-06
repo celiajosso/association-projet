@@ -11,25 +11,27 @@ import {Router} from '@angular/router';
   styleUrl: './add-association.component.css'
 })
 export class AddAssociationComponent {
+  @Input() name = ""
+
   constructor(
     private router: Router,
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService,
-  ) {}
+  ) {
+  }
 
-  @Input() name = ""
-  setName(e:Event){
+  setName(e: Event) {
     this.name = (e.target! as HTMLInputElement).value
   }
 
   login(): void {
 
-    if (this.name.length === 0){
-      SonnerService.pushMessage(new Message("Your association must have a name",'error'));
+    if (this.name.length === 0) {
+      SonnerService.pushMessage(new Message("Your association must have a name", 'error'));
       return;
     }
 
-    this.api.get({ endpoint: '/associations' }).then(associations => {
+    this.api.get({endpoint: '/associations'}).then(associations => {
       const names = associations.map((association: any) => association.name);
 
       // condition : unique name
@@ -38,20 +40,28 @@ export class AddAssociationComponent {
         return;
       }
 
-    this.api.post({endpoint: '/associations', data: { name:this.name }, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(response => {
-      this.router.navigate(['/associations'])
+      this.api.post({
+        endpoint: '/associations',
+        data: {name: this.name},
+        headers: {"Authorization": `Bearer ${this.tokenStorageService.getToken()}`}
+      }).then(response => {
+        this.router.navigate(['/associations'])
 
-      let user = this.tokenStorageService.getUser();
-      let userId = user?.id;
-      let assoId = response.id;
+        let user = this.tokenStorageService.getUser();
+        let userId = user?.id;
+        let assoId = response.id;
 
-      this.api.post({endpoint: '/roles/', data: { name:"administrator", idUser: userId, idAssociation: assoId}, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(response => {
-        SonnerService.pushMessage(new Message("Association Created with you as administrator",'success'));
+        this.api.post({
+          endpoint: '/roles/',
+          data: {name: "administrator", idUser: userId, idAssociation: assoId},
+          headers: {"Authorization": `Bearer ${this.tokenStorageService.getToken()}`}
+        }).then(response => {
+          SonnerService.pushMessage(new Message("Association Created with you as administrator", 'success'));
+        })
+
+      }).catch(error => {
+        SonnerService.pushMessage(new Message(error.message, 'error'));
       })
-
-    }).catch(error => {
-      SonnerService.pushMessage(new Message(error.message,'error'));
-    })
-  });
+    });
   }
 }

@@ -10,7 +10,7 @@ describe('SonnerComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SonnerComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(SonnerComponent);
     component = fixture.componentInstance;
