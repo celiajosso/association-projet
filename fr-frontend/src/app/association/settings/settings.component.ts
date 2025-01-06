@@ -1,12 +1,10 @@
-import {Component} from '@angular/core';
-import {UsersComponent} from '../users/users.component';
+import { Component } from '@angular/core'
+import { UsersComponent } from '../users/users.component'
 
 @Component({
   selector: 'app-settings',
-  imports: [UsersComponent,],
+  imports: [UsersComponent],
   templateUrl: './settings.component.html',
-  styleUrl: './settings.component.css'
+  styleUrl: './settings.component.css',
 })
-export class SettingsComponent {
-
-}
+export class SettingsComponent {}

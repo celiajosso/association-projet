@@ -1,23 +1,22 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import {AddAssociationComponent} from './add-association.component';
+import { AddAssociationComponent } from './add-association.component'
 
 describe('AddAssociationComponent', () => {
-  let component: AddAssociationComponent;
-  let fixture: ComponentFixture<AddAssociationComponent>;
+  let component: AddAssociationComponent
+  let fixture: ComponentFixture<AddAssociationComponent>
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddAssociationComponent]
-    })
-      .compileComponents();
+      imports: [AddAssociationComponent],
+    }).compileComponents()
 
-    fixture = TestBed.createComponent(AddAssociationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    fixture = TestBed.createComponent(AddAssociationComponent)
+    component = fixture.componentInstance
+    fixture.detectChanges()
+  })
 
   it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+    expect(component).toBeTruthy()
+  })
+})

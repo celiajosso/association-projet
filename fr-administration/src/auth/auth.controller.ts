@@ -1,7 +1,7 @@
-import { Controller, Post, Request, UseGuards } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
-import { AuthService } from './auth.service';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Controller, Post, Request, UseGuards } from '@nestjs/common'
+import { AuthGuard } from '@nestjs/passport'
+import { AuthService } from './auth.service'
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 
 @ApiTags('authentification')
 @Controller('auth')
@@ -20,6 +20,6 @@ export class AuthController {
     description: 'Échec de l’authentification. Identifiants invalides.',
   })
   async login(@Request() request) {
-    return this.authService.login(request.user);
+    return this.authService.login(request.user)
   }
 }

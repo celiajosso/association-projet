@@ -1,9 +1,9 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Role } from './role.entity';
-import { Repository } from 'typeorm';
-import { UsersService } from '../users/users.service';
-import { AssociationsService } from '../associations/associations.service';
+import { forwardRef, Inject, Injectable } from '@nestjs/common'
+import { InjectRepository } from '@nestjs/typeorm'
+import { Role } from './role.entity'
+import { Repository } from 'typeorm'
+import { UsersService } from '../users/users.service'
+import { AssociationsService } from '../associations/associations.service'
 
 @Injectable()
 export class RolesService {
@@ -17,25 +17,25 @@ export class RolesService {
   ) {}
 
   async create(idAssociation: number, idUser: number, name: string) {
-    console.log(idAssociation, idUser, name);
+    console.log(idAssociation, idUser, name)
     const role = this.repository.create({
       association: await this.associationService.get(idAssociation),
       user: await this.userService.get(idUser),
       name: name,
-    });
+    })
 
-    return this.repository.save(role);
+    return this.repository.save(role)
   }
 
   async deleteByID(idUser: number, idAsso: number) {
-    const role = await this.get(idUser, idAsso);
+    const role = await this.get(idUser, idAsso)
 
-    return this.repository.delete(role.id);
+    return this.repository.delete(role.id)
   }
 
   async getAll(q: object = {}) {
-    const roles = await this.repository.find(q);
-    return roles;
+    const roles = await this.repository.find(q)
+    return roles
   }
 
   async get(idUser: number, idAsso: number) {
@@ -44,14 +44,14 @@ export class RolesService {
         association: await this.associationService.get(idAsso),
         user: await this.userService.get(idUser),
       },
-    });
-    return role;
+    })
+    return role
   }
 
   async modifyByID(idUser?: number, idAssociation?: number, name?: string) {
-    const role = await this.get(idUser, idAssociation);
+    const role = await this.get(idUser, idAssociation)
 
-    role.name = name ? name : role.name;
-    return this.repository.save(role);
+    role.name = name ? name : role.name
+    return this.repository.save(role)
   }
 }

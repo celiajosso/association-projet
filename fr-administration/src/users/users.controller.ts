@@ -7,17 +7,17 @@ import {
   Post,
   Put,
   UseGuards,
-} from '@nestjs/common';
-import { User, UserInput } from './user.entity';
-import { UsersService } from './users.service';
+} from '@nestjs/common'
+import { User, UserInput } from './user.entity'
+import { UsersService } from './users.service'
 import {
   ApiBearerAuth,
   ApiOperation,
   ApiResponse,
   ApiTags,
-} from '@nestjs/swagger';
-import { Parameters } from '../parameters';
-import { AuthGuard } from '@nestjs/passport';
+} from '@nestjs/swagger'
+import { Parameters } from '../parameters'
+import { AuthGuard } from '@nestjs/passport'
 
 @ApiTags('utilisateurs')
 @Controller('users')
@@ -32,7 +32,7 @@ export class UsersController {
     type: [User],
   })
   getAll(): Promise<User[]> {
-    return this.service.getAll();
+    return this.service.getAll()
   }
 
   @Get(':id')
@@ -47,7 +47,7 @@ export class UsersController {
     description: 'Utilisateur non trouvé.',
   })
   getById(@Param() parameter: Parameters): Promise<User> {
-    return this.service.get(parameter.id);
+    return this.service.get(parameter.id)
   }
 
   @Put(':id')
@@ -77,7 +77,7 @@ export class UsersController {
       input.lastname,
       input.birth,
       input.password,
-    );
+    )
   }
 
   @Delete(':id')
@@ -100,7 +100,7 @@ export class UsersController {
     description: 'Utilisateur non trouvé.',
   })
   deleteById(@Param() parameter: Parameters): void {
-    this.service.deleteByID(parameter.id);
+    this.service.deleteByID(parameter.id)
   }
 
   @Post()
@@ -120,6 +120,6 @@ export class UsersController {
       input.lastname,
       input.birth,
       input.password,
-    );
+    )
   }
 }
