@@ -7,20 +7,20 @@ import {
   Post,
   Put,
   UseGuards,
-} from '@nestjs/common';
-import { Association, AssociationInput } from './associations.entity';
-import { AssociationsService } from './associations.service';
-import { User } from '../users/user.entity';
+} from '@nestjs/common'
+import { Association, AssociationInput } from './associations.entity'
+import { AssociationsService } from './associations.service'
+import { User } from '../users/user.entity'
 import {
-  ApiTags,
+  ApiBearerAuth,
   ApiOperation,
   ApiResponse,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
-import { Parameters } from '../parameters';
-import { AuthGuard } from '@nestjs/passport';
-import { Role } from '../roles/role.entity';
-import { Minute } from '../minutes/minutes.entity';
+  ApiTags,
+} from '@nestjs/swagger'
+import { Parameters } from '../parameters'
+import { AuthGuard } from '@nestjs/passport'
+import { Role } from '../roles/role.entity'
+import { Minute } from '../minutes/minutes.entity'
 
 @ApiTags('associations')
 @Controller('associations')
@@ -35,7 +35,7 @@ export class AssociationsController {
     type: [Association],
   })
   getAll(): Promise<Association[]> {
-    return this.service.getAll();
+    return this.service.getAll()
   }
 
   @Get(':id')
@@ -50,7 +50,7 @@ export class AssociationsController {
     description: 'Association non trouvée.',
   })
   getById(@Param() parameter: Parameters): Promise<Association> {
-    return this.service.get(parameter.id);
+    return this.service.get(parameter.id)
   }
 
   @Get(':id/members')
@@ -67,7 +67,7 @@ export class AssociationsController {
     description: 'Association non trouvés.',
   })
   getMembers(@Param() parameter: Parameters): Promise<Role[]> {
-    return this.service.getRoles(parameter.id);
+    return this.service.getRoles(parameter.id)
   }
 
   @Get(':id/minutes')
@@ -84,7 +84,7 @@ export class AssociationsController {
     description: 'Association non trouvés.',
   })
   getMinutes(@Param() parameter: Parameters): Promise<Minute[]> {
-    return this.service.getMinutes(parameter.id);
+    return this.service.getMinutes(parameter.id)
   }
 
   @Put(':id')
@@ -103,7 +103,7 @@ export class AssociationsController {
     @Param() parameter: Parameters,
     @Body() input: AssociationInput,
   ): void {
-    this.service.modifyByID(parameter.id, input.name);
+    this.service.modifyByID(parameter.id, input.name)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -119,7 +119,7 @@ export class AssociationsController {
     description: 'Association non trouvée.',
   })
   deleteById(@Param() parameter: Parameters): void {
-    this.service.deleteByID(parameter.id);
+    this.service.deleteByID(parameter.id)
   }
 
   @Post()
@@ -135,6 +135,6 @@ export class AssociationsController {
     description: 'Données d’entrée invalides.',
   })
   create(@Body() input: AssociationInput): Promise<Association> {
-    return this.service.create(input.name);
+    return this.service.create(input.name)
   }
 }

@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { Role } from '../roles/role.entity';
+import { ApiProperty } from '@nestjs/swagger'
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
+import { Role } from '../roles/role.entity'
 
 export class AssociationInput {
   @ApiProperty({
@@ -8,17 +8,17 @@ export class AssociationInput {
     example: 'SPA',
     type: String,
   })
-  public name: string;
+  public name: string
 }
 
 @Entity()
 export class Association {
-  @PrimaryGeneratedColumn({ name:'id' }) 
-  id !: number
+  @PrimaryGeneratedColumn({ name: 'id' })
+  id!: number
 
   @Column()
-  public name: string;
+  public name: string
 
-  @OneToMany(() => Role, (userRole) => userRole.association)
-  roles: Role[];
+  @OneToMany(() => Role, userRole => userRole.association)
+  roles: Role[]
 }

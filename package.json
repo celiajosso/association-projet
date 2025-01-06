@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "boring-avatars": "^1.11.2",
-    "jwt-decode": "^4.0.0"
-  }
-}

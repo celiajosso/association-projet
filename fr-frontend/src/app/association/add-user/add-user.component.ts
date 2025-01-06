@@ -1,51 +1,134 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Message, SonnerService } from '../../services/sonner.service';
-import { TokenStorageService } from '../../services/token-storage.service';
-import { HttpClient } from '@angular/common/http';
-import { ApiHelperService } from '../../services/api-helper.service';
+import { Component, EventEmitter, Input, Output } from '@angular/core'
+import { Message, SonnerService } from '../../services/sonner.service'
+import { TokenStorageService } from '../../services/token-storage.service'
+import { ApiHelperService } from '../../services/api-helper.service'
+import { ActivatedRoute } from '@angular/router'
+import { ApiCustom } from '../../services/api-custom'
+import { Role } from '../../../utils/types'
 
 @Component({
   selector: 'app-add-user',
   imports: [],
   templateUrl: './add-user.component.html',
-  styleUrl: './add-user.component.css'
+  styleUrl: './add-user.component.css',
 })
 export class AddUserComponent {
+  users: Array<{ id: number; username: string }> = []
+  usersInAsso: Array<number> = []
+  currentRole: String = ''
   opened = false
-  constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService ) {}
+  @Output() newUser = new EventEmitter<Object>()
+  @Input({ required: true }) association: string = ''
+  @Input() name = ''
+  @Input() role = ''
+  @Output() newRole = new EventEmitter<Role>()
 
-  @Output() newUser = new EventEmitter<Object>();
+  constructor(
+    private tokenStorageService: TokenStorageService,
+    private api: ApiHelperService,
+    private route: ActivatedRoute,
+    private apiCustom: ApiCustom,
+  ) {
+    this.fetchUsersInAssociation()
 
-  @Input({required:true}) association:string = ""
-
-  @Input() name = ""
-  isFormNameOk = false
-  setName(e:Event){
-    this.name = (e.target! as HTMLInputElement).value
-    this.isFormNameOk = this.name.length === 0 ? false : true
+    if (this.isLogged) {
+      let userId = this.tokenStorageService.getUser()?.id!
+      let assoId = this.route.parent!.snapshot.params['id']
+      apiCustom.getRoleLoggedUser(userId, assoId).then(roleName => {
+        this.currentRole = roleName
+      })
+    }
   }
 
-  @Input() role = ""
-  isFormRoleOk = false
-  setRole(e:Event){
+  get isLogged(): boolean {
+    return this.tokenStorageService.isLogged()
+  }
+
+  setName(e: Event) {
+    const username = (e.target! as HTMLInputElement).value
+    this.name = username
+
+    const user = this.users.find(user => user.username === username)
+    if (user) {
+      this.name = user.id.toString()
+    } else {
+      SonnerService.pushMessage(new Message('User not found', 'error'))
+    }
+  }
+
+  setRole(e: Event) {
     this.role = (e.target! as HTMLInputElement).value
-    this.isFormNameOk = this.role.length === 0 ? false : true
   }
 
+  fetchUsersInAssociation() {
+    let assoId = this.route.parent!.snapshot.params['id']
+    this.api
+      .get({
+        endpoint: `/associations/${assoId}/members`,
+      })
+      .then(response => {
+        for (const data of response) {
+          this.usersInAsso.push(data.user.id)
+        }
+        this.fetchUsers()
+      })
+      .catch(error => {
+        SonnerService.pushMessage(new Message(error.message, 'error'))
+      })
+  }
 
-  close(){
+  fetchUsers() {
+    this.api
+      .get({
+        endpoint: '/users',
+      })
+      .then((response: Array<{ id: number; username: string }>) => {
+        this.users = response.filter(
+          user => !this.usersInAsso.includes(user.id),
+        )
+      })
+      .catch(error => {
+        SonnerService.pushMessage(new Message(error.message, 'error'))
+      })
+  }
+
+  close() {
     this.opened = false
   }
-  open(){
+
+  open() {
     this.opened = true
   }
-  save(){
-    // mettre le bon id user
-    this.api.post({endpoint: '/roles', data: { name:this.role, idAssociation:this.association, idUser:this.name }, headers: {"Authorization":`Bearer ${this.tokenStorageService.getToken()}`}}).then(async response => {
-      SonnerService.pushMessage(new Message("User added",'success'));
-      this.newUser.emit(response);
-    }).catch(error => {
-      SonnerService.pushMessage(new Message(error.message,'error'));
-    })
+
+  save() {
+    if (this.name.length === 0) {
+      SonnerService.pushMessage(new Message('You must enter a user', 'error'))
+      return
+    }
+    if (this.role.length === 0) {
+      SonnerService.pushMessage(
+        new Message('The member must have a role', 'error'),
+      )
+      return
+    }
+    this.api
+      .post({
+        endpoint: '/roles',
+        data: {
+          name: this.role,
+          idAssociation: this.association,
+          idUser: this.name,
+        },
+        headers: {
+          Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
+        },
+      })
+      .then(async response => {
+        SonnerService.pushMessage(new Message('User added', 'success'))
+        this.newRole.emit(response)
+      })
+      .catch(error => {
+        SonnerService.pushMessage(new Message(error.message, 'error'))
+      })
   }
 }

@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: api-prettier
+        name: run prettier
+        language: system
+        files: ^.*$
+        entry: |
+          bash -c 'cd fr-administration && npm run fix:prettier' --
+      - id: app-prettier
+        name: run prettier
+        language: system
+        files: ^.*$
+        entry: |
+          bash -c 'cd fr-frontend && npm run fix:prettier' --
+      - id: gitadd
+        name: gitadd
+        language: system
+        files: ^.*$
+        entry: |
+          bash -c 'git add -u' --

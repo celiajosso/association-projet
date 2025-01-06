@@ -1,11 +1,9 @@
-import { Component, Input } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { lastValueFrom, Observable } from 'rxjs';
-import { TokenStorageService } from '../services/token-storage.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { RouterLink } from '@angular/router';
-import { ApiHelperService } from '../services/api-helper.service';
-
+import { Component, Input } from '@angular/core'
+import { TokenStorageService } from '../services/token-storage.service'
+import { calculateAge } from '../../utils/date-utils'
+import { RouterLink } from '@angular/router'
+import { ApiHelperService } from '../services/api-helper.service'
+import { ApiCustom } from '../services/api-custom'
 
 export class Profile {
   constructor(
@@ -14,62 +12,58 @@ export class Profile {
     public lastname: string,
     public firstname: string,
     public birth: Date,
-    public age?: number
-  ) {} 
+    public age?: number,
+  ) {}
 }
 
 @Component({
   selector: 'app-user-profile',
   imports: [RouterLink],
   templateUrl: './user-profile.component.html',
-  styleUrl: './user-profile.component.css'
+  styleUrl: './user-profile.component.css',
 })
 export class UserProfileComponent {
-  tokenStorageService: any;
+  tokenStorageService: any
+  userId: number | undefined
+  dataSource: Profile[] = []
+  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age']
+  @Input() username = ''
+  @Input() lastname = ''
+  @Input() firstname = ''
+  @Input() age = ''
+  protected readonly Object = Object
+  protected readonly Profile = Profile
+
   constructor(
     private api: ApiHelperService,
-    private tokenService: TokenStorageService
+    private tokenService: TokenStorageService,
+    private apiCustom: ApiCustom,
   ) {}
 
-  userId: number | undefined;
-  dataSource: Profile[] = []
-  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age'];
-  protected readonly Object = Object;
-  protected readonly Profile = Profile;
-
   ngOnInit() {
-    let user = this.tokenService.getUser();
-    this.userId = user?.id; 
-    
-    this.api.get({
-      endpoint: `/users/${this.userId}`,
-    }).then((user: any) => {
-      this.username = user.username || "";
-      this.lastname = user.lastname || "";
-      this.firstname = user.firstname || "";
-      this.age = calculateAge(user.birth).toString();
-    }).catch(error => {
-      console.error('Error fetching user:', error);
-    });
+    let user = this.tokenService.getUser()
+    this.userId = user?.id
+    this.apiCustom.getUserInfo(this.userId!).then(u => {
+      this.username = u.username || ''
+      this.lastname = u.lastname || ''
+      this.firstname = u.firstname || ''
+      this.age = calculateAge(u.birth).toString()
+    })
   }
 
-  @Input() username = ""
-  setUsername(e:Event){
+  setUsername(e: Event) {
     this.username = (e.target! as HTMLInputElement).value
   }
 
-  @Input() lastname = ""
-  setLastname(e:Event){
+  setLastname(e: Event) {
     this.lastname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() firstname = ""
-  setFirstname(e:Event){
+  setFirstname(e: Event) {
     this.firstname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() age = ""
-  setAge(e:Event){
+  setAge(e: Event) {
     this.age = (e.target! as HTMLInputElement).value
   }
 }

@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Association } from '../associations/associations.entity';
-import { User } from '../users/user.entity';
+import { ApiProperty } from '@nestjs/swagger'
+import { Association } from '../associations/associations.entity'
+import { User } from '../users/user.entity'
 import {
   Column,
   Entity,
@@ -8,7 +8,7 @@ import {
   ManyToMany,
   ManyToOne,
   PrimaryGeneratedColumn,
-} from 'typeorm';
+} from 'typeorm'
 
 export class MinuteInput {
   @ApiProperty({
@@ -18,14 +18,14 @@ export class MinuteInput {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et sagittis sem. Praesent sollicitudin lacus.',
     type: String,
   })
-  public content: string;
+  public content: string
 
   @ApiProperty({
     description: 'The id of the association',
     example: '1',
     type: Number,
   })
-  public idAssociation: number;
+  public idAssociation: number
 }
 
 export class MinutePutInput {
@@ -36,33 +36,32 @@ export class MinutePutInput {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et sagittis sem. Praesent sollicitudin lacus.',
     type: String,
   })
-
   @ApiProperty({
     description:
       'The ids of the voters. These should be the same than the users that are members of the association',
     example: '1,2,3',
     type: Int32Array,
   })
-  public idVoters: number[];
+  public idVoters: number[]
 
-  public content?: string;
+  public content?: string
 }
 
 @Entity()
 export class Minute {
   @PrimaryGeneratedColumn()
-  public id: number;
+  public id: number
 
   @Column()
-  public content: string;
+  public content: string
 
   @Column()
-  public date: Date;
+  public date: Date
 
   @ManyToMany(() => User, { eager: true })
   @JoinTable()
-  voters: User[];
+  voters: User[]
 
-  @ManyToOne(() => Association, (asso) => asso.id, { eager: false })
-  association: Association;
+  @ManyToOne(() => Association, asso => asso.id, { eager: false })
+  association: Association
 }

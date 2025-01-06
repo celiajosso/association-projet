@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class RoleUpdate {
   @ApiProperty({
@@ -7,5 +7,5 @@ export class RoleUpdate {
     example: 'President',
     type: String,
   })
-  public name: string;
+  public name: string
 }
