@@ -113,8 +113,8 @@ export class UsersController {
     status: 400,
     description: 'Données d’entrée invalides.',
   })
-  create(@Body() input: UserInput): void {
-    this.service.create(
+  create(@Body() input: UserInput): Promise<User> {
+    return this.service.create(
       input.username,
       input.firstname,
       input.lastname,
