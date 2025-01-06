@@ -4,6 +4,7 @@ import {TokenStorageService} from '../../services/token-storage.service';
 import {ApiHelperService} from '../../services/api-helper.service';
 import {ActivatedRoute} from '@angular/router';
 import {ApiCustom} from '../../services/api-custom';
+import {Role} from '../../../utils/types';
 
 @Component({
   selector: 'app-add-user',
@@ -20,6 +21,7 @@ export class AddUserComponent {
   @Input({required: true}) association: string = ""
   @Input() name = ""
   @Input() role = ""
+  @Output() newRole = new EventEmitter<Role>();
 
   constructor(private tokenStorageService: TokenStorageService, private api: ApiHelperService, private route: ActivatedRoute, private apiCustom: ApiCustom
   ) {
@@ -115,7 +117,7 @@ export class AddUserComponent {
       })
       .then(async (response) => {
         SonnerService.pushMessage(new Message("User added", 'success'));
-        this.newUser.emit(response);
+        this.newRole.emit(response);
       })
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));

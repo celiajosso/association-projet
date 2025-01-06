@@ -11,19 +11,22 @@
 
     </h2>
 
-    <a [routerLink]="['/home']" class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
+    <a [routerLink]="['/home']"
+       class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
        routerLinkActive="bg-complementary-900">
       <ng-icon name="heroHome" size="1.5rem"></ng-icon>
       {{ collapsed ? "" : "Home" }}
 
     </a>
-    <a [routerLink]="['/users']" class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
+    <a [routerLink]="['/users']"
+       class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
        routerLinkActive="bg-complementary-900">
       <ng-icon name="heroUsers" size="1.5rem"></ng-icon>
       {{ collapsed ? "" : "Users" }}
 
     </a>
-    <a [routerLink]="['/associations']" class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
+    <a [routerLink]="['/associations']"
+       class="flex gap-4 text-primary-200 hover:text-primary-300 duration-150 px-4 py-3 rounded-3xl hover:bg-complementary-900"
        routerLinkActive="bg-complementary-900">
       <ng-icon name="heroChatBubbleLeft" size="1.5rem"></ng-icon>
       {{ collapsed ? "" : "Associations" }}

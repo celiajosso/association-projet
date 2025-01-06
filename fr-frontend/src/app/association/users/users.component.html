@@ -1,26 +1,35 @@
-@if (members.length > 0) {
-  <div class="rounded-lg border border-complementary-800 overflow-hidden">
-    <table>
-      <thead class="bg-complementary-900">
-      <tr>
-        @for (col of displayedColumns; track $index) {
-          <th>{{ col }}</th>
-        }
-      </tr>
-      </thead>
-      <tbody>
-        @for (member of members; track member.id) {
-          <tr
-            class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
-            (click)="redirectToUser(member.id)"
-          >
-            <td>{{ member.user.username }}</td>
-            <td>{{ member.name }}</td>
+@if (id) {
+
+  <article>
+    <app-add-user [association]="id" (newRole)="newRole($event)"></app-add-user>
+
+    @if (members.length > 0) {
+
+      <div class="rounded-lg border border-complementary-800 overflow-hidden">
+        <table>
+          <thead class="bg-complementary-900">
+          <tr>
+            @for (col of displayedColumns; track $index) {
+              <th>{{ col }}</th>
+            }
           </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-} @else {
-  <p class="text-center"> No user !</p>
+          </thead>
+          <tbody>
+            @for (member of members; track member.id) {
+              <tr
+                class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+                (click)="redirectToUser(member.id)"
+              >
+                <td>{{ member.user.username }}</td>
+                <td>{{ member.name }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="text-center">No user !</p>
+
+    }
+  </article>
 }
