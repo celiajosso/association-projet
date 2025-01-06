@@ -1,37 +1,37 @@
 <div class="rounded-lg border border-complementary-800 overflow-hidden">
-    <table>
-      <thead class="bg-complementary-900">
-          <tr>
-              <th>Field</th>
-              <th>Value</th>
-          </tr>
-      </thead>
-      <tbody>
-          <tr class="even:bg-black/3 dark:even:bg-white/3">
-              <td>Username</td>
-              <td>{{ username }}</td>
-          </tr>
-          <tr class="even:bg-black/3 dark:even:bg-white/3">
-              <td>Lastname</td>
-              <td>{{ lastname }}</td>
-          </tr>
-          <tr class="even:bg-black/3 dark:even:bg-white/3">
-              <td>Firstname</td>
-              <td>{{ firstname }}</td>
-          </tr>
-          <tr class="even:bg-black/3 dark:even:bg-white/3">
-              <td>Age</td>
-              <td>{{ age }}</td>
-          </tr>
-      </tbody>
+  <table>
+    <thead class="bg-complementary-900">
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="even:bg-black/3 dark:even:bg-white/3">
+      <td>Username</td>
+      <td>{{ username }}</td>
+    </tr>
+    <tr class="even:bg-black/3 dark:even:bg-white/3">
+      <td>Lastname</td>
+      <td>{{ lastname }}</td>
+    </tr>
+    <tr class="even:bg-black/3 dark:even:bg-white/3">
+      <td>Firstname</td>
+      <td>{{ firstname }}</td>
+    </tr>
+    <tr class="even:bg-black/3 dark:even:bg-white/3">
+      <td>Age</td>
+      <td>{{ age }}</td>
+    </tr>
+    </tbody>
   </table>
 </div>
 
 <div class="relative h-screen">
-        <button
-            type="button"
-            class="px-4 py-2 mt-4 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
-        >
-        <a [routerLink]="['/modify-profile']">Modify</a>
-    </button>
+  <button
+    class="px-4 py-2 mt-4 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
+    type="button"
+  >
+    <a [routerLink]="['/modify-profile']">Modify</a>
+  </button>
 </div>

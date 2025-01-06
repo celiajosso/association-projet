@@ -1,24 +1,24 @@
-
 @if (id) {
-    <article>
-      <app-add-minute
-        [association]="id"
-        (newMinute)="newMinute($event)"
-      ></app-add-minute>
-      @if (minutes.length > 0) {
+  <article>
+    <app-add-minute
+      [association]="id"
+      (newMinute)="newMinute($event)"
+    ></app-add-minute>
+    @if (minutes.length > 0) {
       <div class="rounded-lg border border-complementary-800 overflow-hidden">
         <table>
-            <thead></thead>
-            <tbody>
-                @for (minute of minutes; track minute.id) {
-                    <app-minute class="table-row even:bg-black/3 dark:even:bg-white/3" [minute]="minute" (deleteMinute)="deleteMinute($event)"></app-minute>
-                }
-            </tbody>
+          <thead></thead>
+          <tbody>
+            @for (minute of minutes; track minute.id) {
+              <app-minute class="table-row even:bg-black/3 dark:even:bg-white/3" [minute]="minute"
+                          (deleteMinute)="deleteMinute($event)"></app-minute>
+            }
+          </tbody>
         </table>
-      </div>  
-    }   @else {
-    <p class="text-center">No minute !</p>
-  } 
-  </article> 
+      </div>
+    } @else {
+      <p class="text-center">No minute !</p>
+    }
+  </article>
 
 }

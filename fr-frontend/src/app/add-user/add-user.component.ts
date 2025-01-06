@@ -13,39 +13,41 @@ import {Location} from '@angular/common';
 })
 export class AddUserComponent {
 
+  @Input() username = ""
+  @Input() password = ""
+  @Input() confirmPassword = ""
+  @Input() lastname = ""
+  @Input() firstname = ""
+  @Input() birth = ""
+
   constructor(
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService,
     private location: Location,
-  ) {}
+  ) {
+  }
 
-  @Input() username = ""
-  setUsername(e:Event){
+  setUsername(e: Event) {
     this.username = (e.target! as HTMLInputElement).value
   }
 
-  @Input() password = ""
-  setPassword(e:Event){
+  setPassword(e: Event) {
     this.password = (e.target! as HTMLInputElement).value
   }
 
-  @Input() confirmPassword = ""
-  setConfirmPassword(e:Event){
+  setConfirmPassword(e: Event) {
     this.confirmPassword = (e.target! as HTMLInputElement).value
   }
 
-  @Input() lastname = ""
-  setLastname(e:Event){
+  setLastname(e: Event) {
     this.lastname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() firstname = ""
-  setFirstname(e:Event){
+  setFirstname(e: Event) {
     this.firstname = (e.target! as HTMLInputElement).value
   }
 
-  @Input() birth = ""
-  setBirth(e:Event){
+  setBirth(e: Event) {
     this.birth = (e.target! as HTMLInputElement).value
   }
 
@@ -74,7 +76,7 @@ export class AddUserComponent {
       return;
     }
 
-    let message : string = ""
+    let message: string = ""
 
     // conditions 4 : all fields filled
     if (this.username == "") {
@@ -101,7 +103,7 @@ export class AddUserComponent {
       return;
     }
 
-    this.api.get({ endpoint: '/users' }).then(users => {
+    this.api.get({endpoint: '/users'}).then(users => {
       const usernames = users.map((user: any) => user.username);
 
       // condition : unique username
@@ -121,12 +123,15 @@ export class AddUserComponent {
           birth: this.birth
         },
       }).then(response => {
-        this.api.post({endpoint: '/auth/login', data: { username:this.username, password:this.password }}).then(response => {
+        this.api.post({
+          endpoint: '/auth/login',
+          data: {username: this.username, password: this.password}
+        }).then(response => {
           this.tokenStorageService.save(response.access_token)
           this.location.back()
-          SonnerService.pushMessage(new Message("Account successfully created !",'success'));
+          SonnerService.pushMessage(new Message("Account successfully created !", 'success'));
         }).catch(error => {
-          SonnerService.pushMessage(new Message("Account successfully created but failed to login",'error'));
+          SonnerService.pushMessage(new Message("Account successfully created but failed to login", 'error'));
         })
       }).catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'));

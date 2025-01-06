@@ -13,21 +13,21 @@ import {SettingsComponent as AssociationSettingsComponent} from './association/s
 import {LayoutComponent as AssociationLayoutComponent} from './association/layout/layout.component';
 
 export const routes: Routes = [
-  { path: 'home', component: UsersListComponent},
-  { path: 'users', component: UsersListComponent},
-  { path: 'add-user', component: AddUserComponent },
-  { path: 'add-association', component: AddAssociationComponent },
-  { path: 'profile', component: UserProfileComponent},
-  { path: 'modify-profile', component: ModifyProfileComponent},
-  { path: 'associations', component: AssociationsListComponent},
-  { path: 'users/:id', component: UserDetailsComponent },
+  {path: 'home', component: UsersListComponent},
+  {path: 'users', component: UsersListComponent},
+  {path: 'add-user', component: AddUserComponent},
+  {path: 'add-association', component: AddAssociationComponent},
+  {path: 'profile', component: UserProfileComponent},
+  {path: 'modify-profile', component: ModifyProfileComponent},
+  {path: 'associations', component: AssociationsListComponent},
+  {path: 'users/:id', component: UserDetailsComponent},
   {
     path: 'associations/:id',
     component: AssociationLayoutComponent,
     children: [
-      { path: '', component: AssociationMinutesComponent},
-      { path: 'settings', component: AssociationSettingsComponent},
+      {path: '', component: AssociationMinutesComponent},
+      {path: 'settings', component: AssociationSettingsComponent},
     ]
   },
-  { path: 'login', component: LoginComponent},
+  {path: 'login', component: LoginComponent},
 ];

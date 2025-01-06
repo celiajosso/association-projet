@@ -10,7 +10,7 @@ describe('UserDetailsComponent', () => {
     await TestBed.configureTestingModule({
       imports: [UserDetailsComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(UserDetailsComponent);
     component = fixture.componentInstance;

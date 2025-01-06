@@ -10,7 +10,7 @@ describe('MinuteComponent', () => {
     await TestBed.configureTestingModule({
       imports: [MinuteComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(MinuteComponent);
     component = fixture.componentInstance;

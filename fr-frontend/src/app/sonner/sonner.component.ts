@@ -14,30 +14,45 @@ import {
   imports: [
     NgIcon,
   ],
-  providers: [provideIcons({ heroInformationCircle,
+  providers: [provideIcons({
+    heroInformationCircle,
     heroExclamationCircle,
     heroExclamationTriangle,
-    heroCheckCircle  })],
+    heroCheckCircle
+  })],
   styles: "",
-  template:`
-    <div class="flex flex-col gap-4 p-2 px-4 bg-complementary-950 rounded-xl shadow-md m-auto border border-complementary-800">
-      @if(message.type === "info") {
-        <h1 class="flex gap-1 items-center"><ng-icon size="1rem" name="heroInformationCircle"></ng-icon> {{ message.message }}</h1>
-      }
-      @else if (message.type === "success") {
-        <h1 class="flex gap-1 items-center"><ng-icon size="1rem" name="heroCheckCircle"></ng-icon> {{ message.message }}</h1>
-      }
-      @else if (message.type === "warning") {
-        <h1 class="flex gap-1 items-center"><ng-icon size="1rem" name="heroExclamationTriangle"></ng-icon> {{ message.message }}</h1>
-      } @else if (message.type === "error"){
-        <h1 class="flex gap-1 items-center"><ng-icon size="1rem" name="heroExclamationCircle"></ng-icon> {{ message.message }}</h1>
+  template: `
+    <div
+      class="flex flex-col gap-4 p-2 px-4 bg-complementary-950 rounded-xl shadow-md m-auto border border-complementary-800">
+      @if (message.type === "info") {
+        <h1 class="flex gap-1 items-center">
+          <ng-icon size="1rem" name="heroInformationCircle"></ng-icon>
+          {{ message.message }}
+        </h1>
+      } @else if (message.type === "success") {
+        <h1 class="flex gap-1 items-center">
+          <ng-icon size="1rem" name="heroCheckCircle"></ng-icon>
+          {{ message.message }}
+        </h1>
+      } @else if (message.type === "warning") {
+        <h1 class="flex gap-1 items-center">
+          <ng-icon size="1rem" name="heroExclamationTriangle"></ng-icon>
+          {{ message.message }}
+        </h1>
+      } @else if (message.type === "error") {
+        <h1 class="flex gap-1 items-center">
+          <ng-icon size="1rem" name="heroExclamationCircle"></ng-icon>
+          {{ message.message }}
+        </h1>
       }
     </div>
   `,
 })
 export class SonnerBubbleComponent {
-  @Input({required:true}) message: Message = new Message("temp","info");
-  constructor() {}
+  @Input({required: true}) message: Message = new Message("temp", "info");
+
+  constructor() {
+  }
 }
 
 @Component({
@@ -50,5 +65,7 @@ export class SonnerBubbleComponent {
 })
 export class SonnerComponent {
   messages = SonnerService.messages;
-  constructor() {}
+
+  constructor() {
+  }
 }

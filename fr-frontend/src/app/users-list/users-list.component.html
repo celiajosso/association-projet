@@ -2,11 +2,11 @@
   <div class="rounded-lg border border-complementary-800 overflow-hidden">
     <table>
       <thead class="bg-complementary-900">
-        <tr>
-          @for (col of displayedColumns; track $index) {
-            <th>{{ col }}</th>
-          }
-        </tr>
+      <tr>
+        @for (col of displayedColumns; track $index) {
+          <th>{{ col }}</th>
+        }
+      </tr>
       </thead>
       <tbody>
         @for (user of dataSource; track user.id) {
@@ -22,8 +22,7 @@
         }
       </tbody>
     </table>
-  </div>  
-}
-@else {
+  </div>
+} @else {
   <p class="text-center"> No user !</p>
 }

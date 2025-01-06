@@ -10,7 +10,7 @@ describe('AddAssociationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [AddAssociationComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(AddAssociationComponent);
     component = fixture.componentInstance;

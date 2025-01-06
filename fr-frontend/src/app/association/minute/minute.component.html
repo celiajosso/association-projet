@@ -1,8 +1,8 @@
 <td>
-    <ng-boring-avatars-pixel-avatar
-    [name]="minute.content"
+  <ng-boring-avatars-pixel-avatar
     [colors]="['#452e3c', '#ff3d5a', '#ffb969', '#eaf27e', '#3b8c88']"
     [inputSize]="80"
+    [name]="minute.content"
     class="block"
   ></ng-boring-avatars-pixel-avatar>
 </td>
@@ -15,9 +15,9 @@
 </td>
 <td class="text-left">
   @if (hasVoted) {
-  <button (click)="unvote()">Unvote</button>
+    <button (click)="unvote()">Unvote</button>
   } @else {
-  <button (click)="vote()">Vote</button>
+    <button (click)="vote()">Vote</button>
   }
 </td>
 <td class="text-left">

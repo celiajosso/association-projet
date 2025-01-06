@@ -11,19 +11,21 @@ import {Message, SonnerService} from '../services/sonner.service';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
+  @Input() username = ""
+  @Input() password = ""
+
   constructor(
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService,
     private location: Location,
-  ) {}
+  ) {
+  }
 
-  @Input() username = ""
-  setUsername(e:Event){
+  setUsername(e: Event) {
     this.username = (e.target! as HTMLInputElement).value
   }
 
-  @Input() password = ""
-  setPassword(e:Event){
+  setPassword(e: Event) {
     this.password = (e.target! as HTMLInputElement).value
   }
 
@@ -33,16 +35,16 @@ export class LoginComponent {
     const password: string = (document.getElementById('password') as HTMLInputElement).value;
 
     if (username == "" || password == "") {
-      SonnerService.pushMessage(new Message("Please enter a username and a password.",'error'));
+      SonnerService.pushMessage(new Message("Please enter a username and a password.", 'error'));
       return
     }
 
-    this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => {
+    this.api.post({endpoint: '/auth/login', data: {username, password}}).then(response => {
       this.tokenStorageService.save(response.access_token)
       this.location.back()
-      SonnerService.pushMessage(new Message("Login Success",'success'));
+      SonnerService.pushMessage(new Message("Login Success", 'success'));
     }).catch(error => {
-      SonnerService.pushMessage(new Message("Invalid username or password.",'error'));
+      SonnerService.pushMessage(new Message("Invalid username or password.", 'error'));
     })
   }
 }

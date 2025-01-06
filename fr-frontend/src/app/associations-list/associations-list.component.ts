@@ -7,7 +7,8 @@ export class Association {
   constructor(
     public id: number,
     public name: string,
-  ) {}
+  ) {
+  }
 }
 
 @Component({
@@ -18,24 +19,29 @@ export class Association {
   styleUrl: './associations-list.component.css'
 })
 export class AssociationsListComponent {
+  dataSource: Association[] = []
+  displayedColumns = ['Name'];
+  @Input() name = ""
+  protected readonly Object = Object;
+  protected readonly Association = Association;
+
   constructor(
     private router: Router,
     private service: TokenStorageService,
     private api: ApiHelperService
-  ) {}
+  ) {
+  }
 
-  dataSource: Association[] = []
-  displayedColumns = ['Name'];
-  protected readonly Object = Object;
-  protected readonly Association = Association;
+  get isLogged(): boolean {
+    return this.service.isLogged();
+  }
 
-  @Input() name = ""
-  setUsername(e:Event){
+  setUsername(e: Event) {
     this.name = (e.target! as HTMLInputElement).value
   }
 
   ngOnInit() {
-    this.api.get({ endpoint: '/associations' }).then(associations => {
+    this.api.get({endpoint: '/associations'}).then(associations => {
       this.dataSource = associations
     }).catch(error => {
       console.error('Error fetching associations:', error);
@@ -44,9 +50,5 @@ export class AssociationsListComponent {
 
   redirectToAssociation(userId: number): void {
     this.router.navigate([`/associations/${userId}`]);
-  }
-
-  get isLogged(): boolean {
-    return this.service.isLogged();
   }
 }
