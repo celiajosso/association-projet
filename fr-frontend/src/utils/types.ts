@@ -15,7 +15,7 @@ export interface Minute {
   voters: User[]
 }
 
-export interface Member {
+export interface Role {
   id: number
   name: string
   user: User
