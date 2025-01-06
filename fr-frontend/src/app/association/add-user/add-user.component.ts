@@ -26,11 +26,9 @@ export class AddUserComponent {
   @Input({required:true}) association:string = ""
 
   @Input() name = ""
-  isFormNameOk = false
   setName(e: Event) {
     const username = (e.target! as HTMLInputElement).value;
     this.name = username;
-    this.isFormNameOk = username.length > 0;
 
     const user = this.users.find((user) => user.username === username);
     if (user) {
@@ -41,10 +39,8 @@ export class AddUserComponent {
   }
 
   @Input() role = ""
-  isFormRoleOk = false
   setRole(e:Event){
     this.role = (e.target! as HTMLInputElement).value
-    this.isFormRoleOk = this.role.length === 0 ? false : true
   }
 
   get isLogged(): boolean {
