@@ -1,34 +1,32 @@
-import {Component, Input} from '@angular/core';
-import {calculateAge} from '../../utils/date-utils';
-import {TokenStorageService} from '../services/token-storage.service';
-import {ApiHelperService} from '../services/api-helper.service';
-import {Router} from '@angular/router';
-import {User} from '../../utils/types';
-
+import { Component, Input } from '@angular/core'
+import { calculateAge } from '../../utils/date-utils'
+import { TokenStorageService } from '../services/token-storage.service'
+import { ApiHelperService } from '../services/api-helper.service'
+import { Router } from '@angular/router'
+import { User } from '../../utils/types'
 
 @Component({
   selector: 'app-users-list',
   imports: [],
   templateUrl: './users-list.component.html',
-  styleUrl: './users-list.component.css'
+  styleUrl: './users-list.component.css',
 })
 export class UsersListComponent {
   dataSource: User[] = []
-  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age'];
-  @Input() username = ""
-  @Input() lastname = ""
-  @Input() firstname = ""
-  protected readonly Object = Object;
+  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age']
+  @Input() username = ''
+  @Input() lastname = ''
+  @Input() firstname = ''
+  protected readonly Object = Object
 
   constructor(
     private router: Router,
     private api: ApiHelperService,
     private service: TokenStorageService,
-  ) {
-  }
+  ) {}
 
   get isLogged(): boolean {
-    return this.service.isLogged();
+    return this.service.isLogged()
   }
 
   setUsername(e: Event) {
@@ -44,18 +42,20 @@ export class UsersListComponent {
   }
 
   ngOnInit() {
-    this.api.get({endpoint: '/users'}).then(users => {
-      this.dataSource = users.map((user: any) => ({
-        ...user,
-        age: calculateAge(user.birth),
-      }))
-    }).catch(error => {
-      console.error('Error fetching users:', error);
-    })
+    this.api
+      .get({ endpoint: '/users' })
+      .then(users => {
+        this.dataSource = users.map((user: any) => ({
+          ...user,
+          age: calculateAge(user.birth),
+        }))
+      })
+      .catch(error => {
+        console.error('Error fetching users:', error)
+      })
   }
 
   redirectToUser(userId: number): void {
-    this.router.navigate([`/users/${userId}`]);
+    this.router.navigate([`/users/${userId}`])
   }
-
 }

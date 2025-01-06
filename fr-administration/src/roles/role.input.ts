@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class RoleInput {
   @ApiProperty({
@@ -7,7 +7,7 @@ export class RoleInput {
     example: 'President',
     type: String,
   })
-  public name?: string;
+  public name?: string
 }
 
 export class RoleCreate {
@@ -17,19 +17,19 @@ export class RoleCreate {
     example: 'President',
     type: String,
   })
-  public name: string;
+  public name: string
 
   @ApiProperty({
     description: 'The id of the user',
     example: '1',
     type: Number,
   })
-  public idUser: number;
+  public idUser: number
 
   @ApiProperty({
     description: 'The id of the association',
     example: '1',
     type: Number,
   })
-  public idAssociation: number;
+  public idAssociation: number
 }

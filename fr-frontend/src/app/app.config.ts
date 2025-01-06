@@ -1,13 +1,13 @@
-import {HTTP_INTERCEPTORS, provideHttpClient} from '@angular/common/http';
-import {ApplicationConfig, provideZoneChangeDetection} from '@angular/core';
-import {provideRouter} from '@angular/router';
-import {TokenHttpInterceptor} from './interceptors/token.interceptor';
+import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http'
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core'
+import { provideRouter } from '@angular/router'
+import { TokenHttpInterceptor } from './interceptors/token.interceptor'
 
-import {routes} from './app.routes';
+import { routes } from './app.routes'
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({eventCoalescing: true}),
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
     {
@@ -15,5 +15,5 @@ export const appConfig: ApplicationConfig = {
       useClass: TokenHttpInterceptor,
       multi: true,
     },
-  ]
-};
+  ],
+}

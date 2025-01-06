@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { Role } from '../roles/role.entity';
+import { ApiProperty } from '@nestjs/swagger'
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
+import { Role } from '../roles/role.entity'
 
 export class UserInput {
   @ApiProperty({
@@ -8,28 +8,28 @@ export class UserInput {
     example: 'jdoe',
     type: String,
   })
-  public username: string;
+  public username: string
 
   @ApiProperty({
     description: 'The lastname of the user',
     example: 'Doe',
     type: String,
   })
-  public lastname: string;
+  public lastname: string
 
   @ApiProperty({
     description: 'The firstname of the user',
     example: 'John',
     type: String,
   })
-  public firstname: string;
+  public firstname: string
 
   @ApiProperty({
     description: 'The date birth of the user',
     example: '01/01/2000',
     type: Date,
   })
-  public birth: Date;
+  public birth: Date
 
   @ApiProperty({
     description:
@@ -37,29 +37,29 @@ export class UserInput {
     example: 'aBc123&aBc123',
     type: String,
   })
-  public password?: string;
+  public password?: string
 }
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  public id: number;
+  public id: number
 
   @Column()
-  public username: string;
+  public username: string
 
   @Column()
-  public lastname: string;
+  public lastname: string
 
   @Column()
-  public firstname: string;
+  public firstname: string
 
   @Column({ nullable: true })
-  public birth: Date;
+  public birth: Date
 
   @Column()
-  public password?: string;
+  public password?: string
 
-  @OneToMany(() => Role, (userRole) => userRole.user)
-  roles: Role[];
+  @OneToMany(() => Role, userRole => userRole.user)
+  roles: Role[]
 }

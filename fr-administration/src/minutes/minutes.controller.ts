@@ -7,19 +7,19 @@ import {
   Post,
   Put,
   UseGuards,
-} from '@nestjs/common';
-import { MinutesService } from './minutes.service';
-import { Minute, MinuteInput, MinutePutInput } from './minutes.entity';
-import { Parameters } from '../parameters';
-import { User } from '../users/user.entity';
-import { AuthGuard } from '@nestjs/passport';
+} from '@nestjs/common'
+import { MinutesService } from './minutes.service'
+import { Minute, MinuteInput, MinutePutInput } from './minutes.entity'
+import { Parameters } from '../parameters'
+import { User } from '../users/user.entity'
+import { AuthGuard } from '@nestjs/passport'
 import {
   ApiBearerAuth,
   ApiOperation,
   ApiResponse,
   ApiTags,
-} from '@nestjs/swagger';
-import { AuthUser } from 'src/users/user.decorator';
+} from '@nestjs/swagger'
+import { AuthUser } from 'src/users/user.decorator'
 
 @ApiTags('procès-verbaux')
 @Controller('minutes')
@@ -34,7 +34,7 @@ export class MinutesController {
     type: [Minute],
   })
   getAll(): Promise<Minute[]> {
-    return this.service.getAll();
+    return this.service.getAll()
   }
 
   @Get(':id')
@@ -49,7 +49,7 @@ export class MinutesController {
     description: 'Procès-verbal non trouvé.',
   })
   getById(@Param() parameter: Parameters): Promise<Minute> {
-    return this.service.get(parameter.id);
+    return this.service.get(parameter.id)
   }
 
   @Get(':id/voters')
@@ -66,7 +66,7 @@ export class MinutesController {
     description: 'Procès-verbal ou votants non trouvés.',
   })
   getMembers(@Param() parameter: Parameters): Promise<User[]> {
-    return this.service.getVoters(parameter.id);
+    return this.service.getVoters(parameter.id)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -82,7 +82,7 @@ export class MinutesController {
     description: 'Procès-verbal non trouvé.',
   })
   putById(@Param() parameter: Parameters, @Body() input: MinutePutInput): void {
-    this.service.modifyByID(parameter.id, input.content, input.idVoters);
+    this.service.modifyByID(parameter.id, input.content, input.idVoters)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -98,7 +98,7 @@ export class MinutesController {
     description: 'Procès-verbal non trouvé.',
   })
   deleteById(@Param() parameter: Parameters): void {
-    this.service.deleteByID(parameter.id);
+    this.service.deleteByID(parameter.id)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -114,9 +114,9 @@ export class MinutesController {
     description: 'Procès-verbal non voté.',
   })
   vote(@AuthUser() user, @Param() parameter: Parameters): void {
-    console.log(user, parameter.id);
+    console.log(user, parameter.id)
 
-    this.service.vote(user.id, parameter.id);
+    this.service.vote(user.id, parameter.id)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -132,8 +132,8 @@ export class MinutesController {
     description: 'Procès-verbal non dé-voté.',
   })
   unvote(@AuthUser() user, @Param() parameter: Parameters): void {
-    console.log(user.id, parameter.id);
-    this.service.unvote(user.id, parameter.id);
+    console.log(user.id, parameter.id)
+    this.service.unvote(user.id, parameter.id)
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -149,6 +149,6 @@ export class MinutesController {
     description: 'Données d’entrée invalides.',
   })
   create(@Body() input: MinuteInput) {
-    return this.service.create(input.content, input.idAssociation);
+    return this.service.create(input.content, input.idAssociation)
   }
 }

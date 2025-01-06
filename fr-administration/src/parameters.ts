@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class Parameters {
   @ApiProperty({
@@ -7,7 +7,7 @@ export class Parameters {
     default: 1,
     type: Number,
   })
-  public id: number;
+  public id: number
 }
 
 export class Parameters2 {
@@ -17,7 +17,7 @@ export class Parameters2 {
     default: 1,
     type: Number,
   })
-  public idUser: number;
+  public idUser: number
 
   @ApiProperty({
     description: "deuxième id d'un paramètre",
@@ -25,5 +25,5 @@ export class Parameters2 {
     default: 1,
     type: Number,
   })
-  public idAsso: number;
+  public idAsso: number
 }

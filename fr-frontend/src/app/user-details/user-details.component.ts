@@ -1,9 +1,9 @@
-import {Component, Input} from '@angular/core';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import {ApiHelperService} from '../services/api-helper.service';
-import {ApiCustom} from '../services/api-custom';
-import {calculateAge} from '../../utils/date-utils';
-import {TokenStorageService} from '../services/token-storage.service';
+import { Component, Input } from '@angular/core'
+import { ActivatedRoute, RouterLink } from '@angular/router'
+import { ApiHelperService } from '../services/api-helper.service'
+import { ApiCustom } from '../services/api-custom'
+import { calculateAge } from '../../utils/date-utils'
+import { TokenStorageService } from '../services/token-storage.service'
 
 export class Profile {
   constructor(
@@ -12,49 +12,47 @@ export class Profile {
     public lastname: string,
     public firstname: string,
     public birth: Date,
-    public age?: number
-  ) {
-  }
+    public age?: number,
+  ) {}
 }
 
 @Component({
   selector: 'app-user-details',
   templateUrl: './user-details.component.html',
   imports: [RouterLink],
-  styleUrl: './user-details.component.css'
+  styleUrl: './user-details.component.css',
 })
 export class UserDetailsComponent {
-  currentUserId: number | undefined;
-  userId: string | undefined;
+  currentUserId: number | undefined
+  userId: string | undefined
 
   dataSource: Profile[] = []
-  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age'];
-  @Input() username = ""
-  @Input() lastname = ""
-  @Input() firstname = ""
-  @Input() age = ""
-  protected readonly Object = Object;
-  protected readonly Profile = Profile;
+  displayedColumns = ['Username', 'Lastname', 'Firstname', 'Age']
+  @Input() username = ''
+  @Input() lastname = ''
+  @Input() firstname = ''
+  @Input() age = ''
+  protected readonly Object = Object
+  protected readonly Profile = Profile
 
   constructor(
     private route: ActivatedRoute,
     private api: ApiHelperService,
     private apiCustom: ApiCustom,
-    private tokenService: TokenStorageService
-  ) {
-  }
+    private tokenService: TokenStorageService,
+  ) {}
 
   ngOnInit() {
-    let currentuser = this.tokenService.getUser();
-    this.currentUserId = currentuser?.id;
+    let currentuser = this.tokenService.getUser()
+    this.currentUserId = currentuser?.id
 
-    this.userId = this.route.snapshot.paramMap.get('id') ?? undefined;
+    this.userId = this.route.snapshot.paramMap.get('id') ?? undefined
 
-    this.apiCustom.getUserInfo(+this.userId!).then((u) => {
-      this.username = u.username || "";
-      this.lastname = u.lastname || "";
-      this.firstname = u.firstname || "";
-      this.age = calculateAge(u.birth).toString();
+    this.apiCustom.getUserInfo(+this.userId!).then(u => {
+      this.username = u.username || ''
+      this.lastname = u.lastname || ''
+      this.firstname = u.firstname || ''
+      this.age = calculateAge(u.birth).toString()
     })
   }
 
@@ -73,5 +71,4 @@ export class UserDetailsComponent {
   setAge(e: Event) {
     this.age = (e.target! as HTMLInputElement).value
   }
-
 }
