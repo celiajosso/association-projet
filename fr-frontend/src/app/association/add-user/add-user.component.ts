@@ -105,6 +105,14 @@ export class AddUserComponent {
   }
 
   save() {
+    if (this.name.length === 0) {
+      SonnerService.pushMessage(new Message("You must enter a user",'error'));
+      return;
+    }
+    if (this.role.length === 0) {
+      SonnerService.pushMessage(new Message("The member must have a role",'error'));
+      return;
+    }
     this.api
       .post({
         endpoint: '/roles',
