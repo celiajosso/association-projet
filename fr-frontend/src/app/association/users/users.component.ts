@@ -1,9 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { lastValueFrom, Observable } from 'rxjs';
 import { TokenStorageService } from '../../services/token-storage.service';
 import { ApiHelperService } from '../../services/api-helper.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Message, SonnerService } from '../../services/sonner.service';
 import { Member } from '../../types/types';
 
 export class User {

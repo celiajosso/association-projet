@@ -1,22 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TokenStorageService } from '../../services/token-storage.service';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Observable } from 'rxjs';
+import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { NgBoringAvatarsModule } from 'ng-boring-avatars';
-import { AddMinuteComponent } from "../add-minute/add-minute.component";
-import { MinutesComponent } from "../minutes/minutes.component";
-import { AddUserComponent } from "../add-user/add-user.component";
-import { UsersComponent } from "../users/users.component";
 import { ApiHelperService } from '../../services/api-helper.service';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroCog6Tooth } from '@ng-icons/heroicons/outline';
-import { Member, Minute } from '../../types/types';
 import { Message, SonnerService } from '../../services/sonner.service';
 
 
 @Component({
   selector: 'app-layout',
-  imports: [NgBoringAvatarsModule, NgIcon, RouterLinkActive, RouterLink,RouterOutlet ],
+  imports: [NgBoringAvatarsModule, NgIcon, RouterLink,RouterOutlet ],
   providers:[provideIcons({ heroCog6Tooth})],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'

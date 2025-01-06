@@ -1,10 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, Input } from '@angular/core';
 import { TokenStorageService } from '../services/token-storage.service';
-import { Observable } from 'rxjs';
 import { ApiHelperService } from '../services/api-helper.service';
 import { Message, SonnerService } from '../services/sonner.service';
-import { jwtDecode } from "jwt-decode";
 import { calculateAge } from '../../../utils/date-utils';
 import { Router } from '@angular/router';
 

@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { lastValueFrom, Observable } from 'rxjs';
 import { calculateAge } from '../../../utils/date-utils';
 import { TokenStorageService } from '../services/token-storage.service';
 import { ApiHelperService } from '../services/api-helper.service';

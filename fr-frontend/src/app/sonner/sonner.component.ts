@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Message, SonnerService } from '../services/sonner.service';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {trigger, transition, state, animate, style, AnimationEvent} from '@angular/animations';
 
 import {
   heroInformationCircle,

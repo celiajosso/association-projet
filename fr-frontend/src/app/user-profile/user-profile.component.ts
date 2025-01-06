@@ -1,6 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { lastValueFrom, Observable } from 'rxjs';
 import { TokenStorageService } from '../services/token-storage.service';
 import { calculateAge } from '../../../utils/date-utils';
 import { RouterLink } from '@angular/router';
