@@ -3,6 +3,7 @@ import { ApiHelperService } from '../services/api-helper.service';
 import { Message, SonnerService } from '../services/sonner.service';
 import { calculateAge } from '../../../utils/date-utils';
 import { TokenStorageService } from '../services/token-storage.service';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-add-user',
@@ -14,7 +15,8 @@ export class AddUserComponent {
 
   constructor(
     private api: ApiHelperService,
-    private tokenStorageService: TokenStorageService
+    private tokenStorageService: TokenStorageService,
+    private location: Location,
   ) {}
 
   @Input() username = ""
@@ -108,13 +110,13 @@ export class AddUserComponent {
           birth: this.birth
         },
       }).then(response => {
-        // this.api.post({endpoint: '/auth/login', data: { username:this.username, password:this.password }}).then(response => {
-        //   this.tokenStorageService.save(response.access_token)
-        //   // redirect to user profile
-        //   SonnerService.pushMessage(new Message("Account successfully created !",'success'));
-        // }).catch(error => {
-        //   SonnerService.pushMessage(new Message("Account successfully created but failed to login",'error'));
-        // })
+        this.api.post({endpoint: '/auth/login', data: { username:this.username, password:this.password }}).then(response => {
+          this.tokenStorageService.save(response.access_token)
+          this.location.back()
+          SonnerService.pushMessage(new Message("Account successfully created !",'success'));
+        }).catch(error => {
+          SonnerService.pushMessage(new Message("Account successfully created but failed to login",'error'));
+        })
       }).catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'));
       });
