@@ -61,6 +61,22 @@ export class AddMinuteComponent {
     this.opened = true;
   }
   save() {
+    let assoId = this.route.parent!.snapshot.params["id"]
+
+    if (this.name.length === 0){
+      SonnerService.pushMessage(new Message("Your minute must have a name",'error'));
+      return;
+    }
+
+    this.api.get({ endpoint: `/associations/${assoId}/minutes`}).then(minutes => {
+      const contents = minutes.map((association: any) => association.content);
+      
+      // condition : unique name
+      if (contents.includes(this.name)) {
+        SonnerService.pushMessage(new Message("Name already taken", 'error'));
+        return;
+      } 
+
     this.api
       .post({
         endpoint: '/minutes',
@@ -77,5 +93,8 @@ export class AddMinuteComponent {
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));
       });
+    }).catch(error => {
+      SonnerService.pushMessage(new Message(error.message,'error'));
+    })
   }
 }
