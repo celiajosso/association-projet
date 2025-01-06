@@ -68,9 +68,10 @@ export class AddUserComponent {
       .get({
         endpoint: `/associations/${assoId}/members`,
       })
-      .then((response: Array<{ id: number }>) => {
-        this.usersInAsso = response.map(user => user.id);
-        console.log("users in asso :", this.usersInAsso)
+      .then((response) => {
+        for (const data of response) {
+          this.usersInAsso.push(data.user.id);
+        }
         this.fetchUsers();
       })
       .catch((error) => {
@@ -85,7 +86,6 @@ export class AddUserComponent {
       })
       .then((response: Array<{ id: number; username: string }>) => {
         this.users = response.filter(user => !this.usersInAsso.includes(user.id));
-        console.log("users :", this.users)
       })
       .catch((error) => {
         SonnerService.pushMessage(new Message(error.message, 'error'));
