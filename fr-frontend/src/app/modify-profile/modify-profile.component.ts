@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
-import { TokenStorageService } from '../services/token-storage.service';
-import { ApiHelperService } from '../services/api-helper.service';
-import { Message, SonnerService } from '../services/sonner.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { Router } from '@angular/router';
+import {Component, Input} from '@angular/core';
+import {TokenStorageService} from '../services/token-storage.service';
+import {ApiHelperService} from '../services/api-helper.service';
+import {Message, SonnerService} from '../services/sonner.service';
+import {calculateAge} from '../../utils/date-utils';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-modify-profile',
@@ -16,14 +16,14 @@ export class ModifyProfileComponent {
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService
   ) {}
-  
+
   userId: number | undefined;
   token: string | undefined;
   originalUsername: string = "";
 
   ngOnInit(): void {
     let user = this.tokenStorageService.getUser();
-    this.userId = user?.id; 
+    this.userId = user?.id;
 
     this.api.get({
       endpoint: `/users/${this.userId}`,
@@ -79,7 +79,12 @@ export class ModifyProfileComponent {
     const month = (d.getMonth() + 1).toString().padStart(2, '0');
     const day = d.getDate().toString().padStart(2, '0');
     return `${year}-${month}-${day}`;
-  }  
+  }
+
+  isPasswordValid(password: string): boolean {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,128}$/;
+    return regex.test(password);
+  }
 
   modifyPassword(): void {
     let message : string = ""
@@ -109,6 +114,12 @@ export class ModifyProfileComponent {
       return;
     }
 
+    // condition 2 : Validate password constraints
+    if (!this.isPasswordValid(this.newPassword)) {
+      SonnerService.pushMessage(new Message("Password must be between 12 and 128 characters and include at least one uppercase, one lowercase, one number, and one special character", 'error'));
+      return;
+    }
+
     // si rien n'a changé
     // current = new = confirm new
     // message "nothing changed"
@@ -132,10 +143,10 @@ export class ModifyProfileComponent {
   deleteAccount(): void {
     this.showDeleteConfirmation = true; // Show the confirmation modal
   }
-  
+
   confirmDeleteAccount(): void {
     this.showDeleteConfirmation = false; // Close the modal
-  
+
     this.api.delete({
       endpoint: `/users/${this.userId}`,
       headers: { "Authorization": `Bearer ${this.tokenStorageService.getToken()}` }
@@ -147,11 +158,11 @@ export class ModifyProfileComponent {
       SonnerService.pushMessage(new Message("Failed to delete account", 'error'));
     });
   }
-  
+
   cancelDeleteAccount(): void {
     this.showDeleteConfirmation = false; // Close the modal without deleting
   }
-  
+
 
   modifyProfile(): void {
     this.api.get({
@@ -167,9 +178,9 @@ export class ModifyProfileComponent {
         SonnerService.pushMessage(new Message("Nothing changed", 'error'));
         return;
       }
-  
+
       let message: string = "";
-  
+
       // Ensure all fields are filled
       if (this.username === "") {
         message += "username, ";
@@ -183,26 +194,26 @@ export class ModifyProfileComponent {
       if (this.birth === "") {
         message += "birth date, ";
       }
-  
+
       if (message !== "") {
         SonnerService.pushMessage(new Message("You must fill in these fields to modify your profile: " + message.slice(0, -2), 'error'));
         return;
       }
-  
+
       this.api.get({ endpoint: '/users' }).then(users => {
         const usernames = users.map((user: any) => user.username);
-  
+
         if (usernames.includes(this.username) && this.username !== this.originalUsername) {
           SonnerService.pushMessage(new Message("Username is already taken", 'error'));
           return;
         }
-  
+
         const age = calculateAge(new Date(this.birth));
         if (age < 18) {
           SonnerService.pushMessage(new Message("You must be at least 18 years", 'error'));
           return;
         }
-  
+
         this.api.put({
           endpoint: `/users/${this.userId}`,
           data: {

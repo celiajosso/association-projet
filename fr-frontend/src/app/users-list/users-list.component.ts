@@ -1,10 +1,9 @@
-import { Component, Input } from '@angular/core';
-import { calculateAge } from '../../../utils/date-utils';
-import { TokenStorageService } from '../services/token-storage.service';
-import { ApiHelperService } from '../services/api-helper.service';
-import { Router } from '@angular/router';
-import { User } from '../types/types';
-
+import {Component, Input} from '@angular/core';
+import {calculateAge} from '../../utils/date-utils';
+import {TokenStorageService} from '../services/token-storage.service';
+import {ApiHelperService} from '../services/api-helper.service';
+import {Router} from '@angular/router';
+import {User} from '../../utils/types';
 
 
 @Component({
@@ -45,7 +44,7 @@ export class UsersListComponent {
       this.dataSource = users.map((user: any) => ({
       ...user,
       age: calculateAge(user.birth),
-      }))      
+      }))
     }).catch(error => {
       console.error('Error fetching users:', error);
     })
@@ -58,5 +57,5 @@ export class UsersListComponent {
   get isLogged(): boolean {
     return this.service.isLogged();
   }
-  
+
 }

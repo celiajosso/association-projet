@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { ApiHelperService } from '../services/api-helper.service';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Location } from '@angular/common';
-import { Message, SonnerService } from '../services/sonner.service';
+import {Component, Input} from '@angular/core';
+import {ApiHelperService} from '../services/api-helper.service';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Location} from '@angular/common';
+import {Message, SonnerService} from '../services/sonner.service';
 
 @Component({
   selector: 'app-login',
@@ -33,7 +33,7 @@ export class LoginComponent {
     const password: string = (document.getElementById('password') as HTMLInputElement).value;
 
     if (username == "" || password == "") {
-      SonnerService.pushMessage(new Message("Please enter a username and a password.",'error')); 
+      SonnerService.pushMessage(new Message("Please enter a username and a password.",'error'));
       return
     }
 

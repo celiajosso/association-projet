@@ -32,8 +32,9 @@ export class UserInput {
   public birth: Date;
 
   @ApiProperty({
-    description: 'The password of the user',
-    example: 'abc123',
+    description:
+      'The password of the user (between 12 and 128 characters, at least one uppercase, one lowercase, one number, and one special character)',
+    example: 'aBc123&aBc123',
     type: String,
   })
   public password?: string;

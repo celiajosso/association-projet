@@ -36,7 +36,6 @@ export class MinutePutInput {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et sagittis sem. Praesent sollicitudin lacus.',
     type: String,
   })
-
   @ApiProperty({
     description:
       'The ids of the voters. These should be the same than the users that are members of the association',

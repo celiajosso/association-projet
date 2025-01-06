@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { MinuteComponent } from './minute.component';
+import {MinuteComponent} from './minute.component';
 
 describe('MinuteComponent', () => {
   let component: MinuteComponent;

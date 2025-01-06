@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
-import { ApiHelperService } from '../services/api-helper.service';
-import { Message, SonnerService } from '../services/sonner.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Location } from '@angular/common';
+import {Component, Input} from '@angular/core';
+import {ApiHelperService} from '../services/api-helper.service';
+import {Message, SonnerService} from '../services/sonner.service';
+import {calculateAge} from '../../utils/date-utils';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-add-user',
@@ -49,14 +49,25 @@ export class AddUserComponent {
     this.birth = (e.target! as HTMLInputElement).value
   }
 
+  isPasswordValid(password: string): boolean {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,128}$/;
+    return regex.test(password);
+  }
+
   signUp(): void {
     // condition 1 : this.password == this.confirmPassword
     if (this.password !== this.confirmPassword) {
       SonnerService.pushMessage(new Message("Passwords do not match", 'error'));
       return;
     }
-  
-    // condition 2 : age >= 18
+
+    // condition 2 : Validate password constraints
+    if (!this.isPasswordValid(this.password)) {
+      SonnerService.pushMessage(new Message("Password must be between 12 and 128 characters and include at least one uppercase, one lowercase, one number, and one special character", 'error'));
+      return;
+    }
+
+    // condition 3 : age >= 18
     const age = calculateAge(new Date(this.birth));
     if (age < 18) {
       SonnerService.pushMessage(new Message("You must be at least 18 years old to sign up", 'error'));
@@ -65,7 +76,7 @@ export class AddUserComponent {
 
     let message : string = ""
 
-    // conditions 3 : all fields filled
+    // conditions 4 : all fields filled
     if (this.username == "") {
       message += "username, "
     }
@@ -89,16 +100,16 @@ export class AddUserComponent {
       SonnerService.pushMessage(new Message("You must fill in these fields to sign up: " + message.slice(0, -2), 'error'));
       return;
     }
-  
+
     this.api.get({ endpoint: '/users' }).then(users => {
       const usernames = users.map((user: any) => user.username);
-      
+
       // condition : unique username
       if (usernames.includes(this.username)) {
         SonnerService.pushMessage(new Message("Username is already taken", 'error'));
         return;
       }
-  
+
       this.api.post({
         endpoint: '/users',
         data: {

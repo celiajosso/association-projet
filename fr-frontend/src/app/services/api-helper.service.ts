@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
-import { environment } from '../../environments/environment';
-import { Observable, lastValueFrom } from 'rxjs';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {environment} from '../../environments/environment';
+import {lastValueFrom, Observable} from 'rxjs';
+import {HttpClient, HttpResponse} from '@angular/common/http';
 
 type Request = {
   endpoint: string;
@@ -43,16 +43,16 @@ export class ApiHelperService {
     const methodWanted = method.toLowerCase();
 
     const url = this.base_url + endpoint;
-    
+
     const requestOptions = {
       params: queryParams,
       headers:headers
     };
-  
+
     console.log(method, url, JSON.stringify(requestOptions), JSON.stringify(data));
 
     let req: Observable<HttpResp>;
-    
+
     if (methodWanted === 'get') {
       req = this.http.get(url, { ...requestOptions, observe: 'response' });
     } else if (methodWanted === 'post') {

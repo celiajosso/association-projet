@@ -10,11 +10,15 @@ import {
 } from '@nestjs/common';
 import { Role } from './role.entity';
 import { RoleCreate, RoleInput } from './role.input';
-import { Parameters } from '../parameters';
-import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import { Parameters2 } from '../parameters';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { RolesService } from './roles.service';
 import { AuthGuard } from '@nestjs/passport';
-import { Parameters2 } from '../parameters';
 
 @ApiTags('rôles')
 @Controller('roles')

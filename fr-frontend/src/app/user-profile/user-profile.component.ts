@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { TokenStorageService } from '../services/token-storage.service';
-import { calculateAge } from '../../../utils/date-utils';
-import { RouterLink } from '@angular/router';
-import { ApiHelperService } from '../services/api-helper.service';
+import {Component, Input} from '@angular/core';
+import {TokenStorageService} from '../services/token-storage.service';
+import {calculateAge} from '../../utils/date-utils';
+import {RouterLink} from '@angular/router';
+import {ApiHelperService} from '../services/api-helper.service';
 
 
 export class Profile {
@@ -13,7 +13,7 @@ export class Profile {
     public firstname: string,
     public birth: Date,
     public age?: number
-  ) {} 
+  ) {}
 }
 
 @Component({
@@ -37,8 +37,8 @@ export class UserProfileComponent {
 
   ngOnInit() {
     let user = this.tokenService.getUser();
-    this.userId = user?.id; 
-    
+    this.userId = user?.id;
+
     this.api.get({
       endpoint: `/users/${this.userId}`,
     }).then((user: any) => {

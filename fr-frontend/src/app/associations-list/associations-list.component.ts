@@ -1,8 +1,7 @@
-import { Component, Input } from '@angular/core';
-import { lastValueFrom, Observable } from 'rxjs';
-import { TokenStorageService } from '../services/token-storage.service';
-import { Router, RouterLink } from '@angular/router';
-import { ApiHelperService } from '../services/api-helper.service';
+import {Component, Input} from '@angular/core';
+import {TokenStorageService} from '../services/token-storage.service';
+import {Router, RouterLink} from '@angular/router';
+import {ApiHelperService} from '../services/api-helper.service';
 
 export class Association {
   constructor(

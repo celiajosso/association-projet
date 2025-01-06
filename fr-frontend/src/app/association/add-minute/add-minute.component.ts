@@ -1,10 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Message, SonnerService } from '../../services/sonner.service';
-import { TokenStorageService } from '../../services/token-storage.service';
-import { HttpClient } from '@angular/common/http';
-import { ApiHelperService } from '../../services/api-helper.service';
-import { Minute } from '../../types/types';
-import { ActivatedRoute } from '@angular/router';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Message, SonnerService} from '../../services/sonner.service';
+import {TokenStorageService} from '../../services/token-storage.service';
+import {ApiHelperService} from '../../services/api-helper.service';
+import {Minute} from '../../../utils/types';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-add-minute',
@@ -70,12 +69,12 @@ export class AddMinuteComponent {
 
     this.api.get({ endpoint: `/associations/${assoId}/minutes`}).then(minutes => {
       const contents = minutes.map((association: any) => association.content);
-      
+
       // condition : unique name
       if (contents.includes(this.name)) {
         SonnerService.pushMessage(new Message("Name already taken", 'error'));
         return;
-      } 
+      }
 
     this.api
       .post({

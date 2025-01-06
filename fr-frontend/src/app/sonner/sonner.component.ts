@@ -1,12 +1,12 @@
-import { Component, Input } from '@angular/core';
-import { Message, SonnerService } from '../services/sonner.service';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import {Component, Input} from '@angular/core';
+import {Message, SonnerService} from '../services/sonner.service';
+import {NgIcon, provideIcons} from '@ng-icons/core';
 
 import {
-  heroInformationCircle,
+  heroCheckCircle,
   heroExclamationCircle,
   heroExclamationTriangle,
-  heroCheckCircle
+  heroInformationCircle
 } from '@ng-icons/heroicons/outline';
 
 @Component({

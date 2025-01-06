@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { SonnerComponent } from './sonner.component';
+import {SonnerComponent} from './sonner.component';
 
 describe('SonnerComponent', () => {
   let component: SonnerComponent;
