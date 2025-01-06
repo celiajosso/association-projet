@@ -81,6 +81,11 @@ export class ModifyProfileComponent {
     return `${year}-${month}-${day}`;
   }  
 
+  isPasswordValid(password: string): boolean {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,128}$/;
+    return regex.test(password);
+  }
+
   modifyPassword(): void {
     let message : string = ""
 
@@ -106,6 +111,12 @@ export class ModifyProfileComponent {
     // condition 3 : this.newPassword == this.confirmNewPassword
     if (this.newPassword !== this.confirmNewPassword) {
       SonnerService.pushMessage(new Message("Passwords do not match", 'error'));
+      return;
+    }
+
+    // condition 2 : Validate password constraints
+    if (!this.isPasswordValid(this.newPassword)) {
+      SonnerService.pushMessage(new Message("Password must be between 12 and 128 characters and include at least one uppercase, one lowercase, one number, and one special character", 'error'));
       return;
     }
 
