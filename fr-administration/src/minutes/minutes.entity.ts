@@ -58,10 +58,18 @@ export class Minute {
   @Column()
   public date: Date
 
-  @ManyToMany(() => User, { eager: true })
+  @ManyToMany(() => User, {
+    eager: true,
+    onDelete: 'CASCADE',
+    orphanedRowAction: 'delete',
+  })
   @JoinTable()
   voters: User[]
 
-  @ManyToOne(() => Association, asso => asso.id, { eager: false })
+  @ManyToOne(() => Association, asso => asso.id, {
+    eager: false,
+    onDelete: 'CASCADE',
+    orphanedRowAction: 'delete',
+  })
   association: Association
 }

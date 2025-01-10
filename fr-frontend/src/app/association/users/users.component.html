@@ -12,6 +12,10 @@
             @for (col of displayedColumns; track $index) {
               <th>{{ col }}</th>
             }
+            @if (currentRole == "administrator") {
+              <th></th>
+              <th></th>
+            }
           </tr>
           </thead>
           <tbody>

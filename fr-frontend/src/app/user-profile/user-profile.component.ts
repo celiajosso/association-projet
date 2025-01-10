@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core'
 import { TokenStorageService } from '../services/token-storage.service'
 import { calculateAge } from '../../utils/date-utils'
-import { RouterLink } from '@angular/router'
+import { Router, RouterLink } from '@angular/router'
 import { ApiHelperService } from '../services/api-helper.service'
 import { ApiCustom } from '../services/api-custom'
 
@@ -34,10 +34,13 @@ export class UserProfileComponent {
   protected readonly Object = Object
   protected readonly Profile = Profile
 
+  userAsso: { id: string; name: string; role: string }[] = []
+
   constructor(
     private api: ApiHelperService,
     private tokenService: TokenStorageService,
     private apiCustom: ApiCustom,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -49,6 +52,54 @@ export class UserProfileComponent {
       this.firstname = u.firstname || ''
       this.age = calculateAge(u.birth).toString()
     })
+
+    // get assos avec GET /associations/
+    this.api
+      .get({ endpoint: '/associations' })
+      .then(associations => {
+        // faire une boucle sur les assos
+        for (const asso of associations) {
+          let assoId = asso.id
+
+          // get les members des assos
+          this.api
+            .get({ endpoint: `/associations/${assoId}/members` })
+            .then(members => {
+              for (const member of members) {
+                this.api
+                  .get({ endpoint: `/associations/${assoId}` })
+                  .then(association => {
+                    let assoName = association.name
+                    // si userId dans les members
+                    if (
+                      this.userId != undefined &&
+                      this.userId == member.user.id
+                    ) {
+                      console.log(assoId, this.userId)
+                      this.apiCustom
+                        .getRoleLoggedUser(+this.userId, assoId)
+                        .then(roleName => {
+                          this.userAsso.push({
+                            id: assoId.toString(),
+                            name: assoName,
+                            role: roleName,
+                          })
+                        })
+                    }
+                  })
+                  .catch(error => {
+                    console.error(error, error)
+                  })
+              }
+            })
+            .catch(error => {
+              console.error(error, error)
+            })
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching associations:', error)
+      })
   }
 
   setUsername(e: Event) {
@@ -65,5 +116,9 @@ export class UserProfileComponent {
 
   setAge(e: Event) {
     this.age = (e.target! as HTMLInputElement).value
+  }
+
+  redirectToAssociation(userId: number): void {
+    this.router.navigate([`/associations/${userId}`])
   }
 }
