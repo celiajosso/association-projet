@@ -29,7 +29,8 @@ export class UsersComponent {
   showModifRole: boolean = false
   idUserRoleToModify: number = 0
   currentRole: String = ''
-  displayedColumns: String[] = []
+  username: String = ''
+  displayedColumns: String[] = ['Username', 'Role']
 
   constructor(
     private router: Router,
@@ -41,15 +42,23 @@ export class UsersComponent {
     if (this.isLogged) {
       let userId = this.service.getUser()?.id!
       let assoId = this.route.parent!.snapshot.params['id']
+      this.api
+        .get({
+          endpoint: `/users/${userId}`,
+        })
+        .then(user => {
+          this.username = user.username
+          this.displayedColumns =
+            this.currentRole === 'administrator'
+              ? ['Username', 'Role', '', '']
+              : ['Username', 'Role']
+        })
+        .catch(error => {
+          SonnerService.pushMessage(new Message(error, 'error'))
+        })
       apiCustom.getRoleLoggedUser(userId, assoId).then(roleName => {
         this.currentRole = roleName
       })
-
-      if (this.currentRole === 'administrator') {
-        this.displayedColumns = ['Username', 'Role', '', '']
-      } else {
-        this.displayedColumns = ['Username', 'Role']
-      }
     }
   }
 

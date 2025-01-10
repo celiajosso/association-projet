@@ -6,6 +6,7 @@ import { ApiHelperService } from '../../services/api-helper.service'
 import { Minute } from '../../../utils/types'
 import { ActivatedRoute } from '@angular/router'
 import { AddMinuteComponent } from '../add-minute/add-minute.component'
+import { ApiCustom } from '../../services/api-custom'
 
 @Component({
   selector: 'app-minutes',

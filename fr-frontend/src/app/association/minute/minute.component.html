@@ -13,15 +13,19 @@
 <td class="text-left">
   {{ minute.voters.length }}
 </td>
-<td class="text-left">
-  @if (hasVoted) {
-    <button (click)="unvote()">Unvote</button>
-  } @else {
-    <button (click)="vote()">Vote</button>
-  }
-</td>
-<td class="text-left">
-  @if (isLogged && currentRole == 'administrator') {
-    <button (click)="delMinute()">Delete</button>
-  }
-</td>
+
+@if (isLogged && currentRole != '') {
+  <td class="text-left">
+    @if (hasVoted) {
+      <button (click)="unvote()">Unvote</button>
+    } @else {
+      <button (click)="vote()">Vote</button>
+    }
+  </td>
+
+  <td class="text-left">
+    @if (currentRole == 'administrator') {
+      <button (click)="delMinute()">Delete</button>
+    }
+  </td>  
+}
