@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2"
+  },
+  "scripts": {
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\"",
+    "start:frontend": "cd fr-frontend && npm run start",
+    "start:backend": "cd fr-administration && npm run start:dev",
+    "fix:prettier": "npm run lint:prettier -- --write",
+    "lint:prettier": "prettier --config .prettierrc --check \"*/src/**/*.ts\""
+  }
+}

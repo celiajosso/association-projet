@@ -7,8 +7,6 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
-    "fix:prettier": "npm run lint:prettier -- --write",
-    "lint:prettier": "prettier --config ../.prettierrc --check \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:dev:host": "nest start --watch --host",
