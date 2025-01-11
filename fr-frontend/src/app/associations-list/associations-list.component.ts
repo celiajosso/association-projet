@@ -59,7 +59,7 @@ export class AssociationsListComponent {
       })
   }
 
-  redirectToAssociation(userId: number): void {
-    this.router.navigate([`/associations/${userId}`])
+  redirectToAssociation(assoId: number): void {
+    this.router.navigate([`/associations/${assoId}`])
   }
 }
