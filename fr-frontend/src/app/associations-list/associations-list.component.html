@@ -1,3 +1,10 @@
+<div class="relative w-full mb-4">
+  <div class="absolute inset-y-0 start-0 flex items-center pl-2 text-complementary-500">
+    <ng-icon name="heroMagnifyingGlass" size="1.5rem"></ng-icon>
+  </div>
+  <input class="w-full px-4 pl-10 py-2 text-sm border rounded-lg border-complementary-800" placeholder="search for an association" (input)="search($event)">
+</div>
+
 @if (dataSource.length > 0) {
   <div class="rounded-lg border border-complementary-800 overflow-hidden">
     <table>
@@ -9,12 +16,12 @@
       </tr>
       </thead>
       <tbody>
-        @for (asso of dataSource; track asso.id) {
-          <tr
-            class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
-          >
-            <td (click)="redirectToAssociation(asso.id)" class="w-auto">{{ asso.name }}</td>
-          </tr>
+        @for (asso of dataSource.filter(filterFun); track asso.id) {
+            <tr
+              class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+            >
+              <td (click)="redirectToAssociation(asso.id)" class="w-auto">{{ asso.name }}</td>
+            </tr>
         }
       </tbody>
     </table>

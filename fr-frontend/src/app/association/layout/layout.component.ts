@@ -1,6 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core'
 import { TokenStorageService } from '../../services/token-storage.service'
-import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router'
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+  RouterOutlet,
+} from '@angular/router'
 import { NgBoringAvatarsModule } from 'ng-boring-avatars'
 import { ApiHelperService } from '../../services/api-helper.service'
 import { NgIcon, provideIcons } from '@ng-icons/core'
@@ -30,6 +35,7 @@ export class LayoutComponent implements OnInit {
     private service: TokenStorageService,
     private activatedRoute: ActivatedRoute,
     private api: ApiHelperService,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -88,7 +94,7 @@ export class LayoutComponent implements OnInit {
       })
       .then(() => {
         SonnerService.pushMessage(new Message('Association Deleted', 'success'))
-        router.navigate(['/associations'])
+        this.router.navigate(['/associations'])
       })
       .catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'))
