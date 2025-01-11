@@ -31,10 +31,9 @@ export class UserProfileComponent {
   @Input() lastname = ''
   @Input() firstname = ''
   @Input() age = ''
+  userAsso: { id: string; name: string; role: string }[] = []
   protected readonly Object = Object
   protected readonly Profile = Profile
-
-  userAsso: { id: string; name: string; role: string }[] = []
 
   constructor(
     private api: ApiHelperService,

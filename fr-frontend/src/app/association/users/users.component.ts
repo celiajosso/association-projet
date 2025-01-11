@@ -62,6 +62,10 @@ export class UsersComponent {
     }
   }
 
+  get isLogged(): boolean {
+    return this.service.isLogged()
+  }
+
   setRole(e: Event) {
     this.role = (e.target! as HTMLInputElement).value
   }
@@ -181,9 +185,5 @@ export class UsersComponent {
       .catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'))
       })
-  }
-
-  get isLogged(): boolean {
-    return this.service.isLogged()
   }
 }

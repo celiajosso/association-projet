@@ -19,6 +19,9 @@ export class Association {
   @Column()
   public name: string
 
-  @OneToMany(() => Role, userRole => userRole.association)
+  @OneToMany(() => Role, userRole => userRole.association, {
+    onDelete: 'CASCADE',
+    orphanedRowAction: 'delete',
+  })
   roles: Role[]
 }
