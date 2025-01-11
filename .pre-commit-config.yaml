@@ -7,9 +7,3 @@ repos:
         files: ^.*$
         entry: |
           bash -c 'npm run fix:prettier' --
-      - id: gitadd
-        name: gitadd
-        language: system
-        files: ^.*$
-        entry: |
-          bash -c 'git add -u' --

@@ -9,7 +9,7 @@ import { ModifyProfileComponent } from './modify-profile/modify-profile.componen
 
 import { MinutesComponent as AssociationMinutesComponent } from './association/minutes/minutes.component'
 import { UserDetailsComponent } from './user-details/user-details.component'
-import { SettingsComponent as AssociationSettingsComponent } from './association/settings/settings.component'
+import { UsersComponent as AssociationUsersComponent } from './association/users/users.component'
 import { LayoutComponent as AssociationLayoutComponent } from './association/layout/layout.component'
 
 export const routes: Routes = [
@@ -26,7 +26,8 @@ export const routes: Routes = [
     component: AssociationLayoutComponent,
     children: [
       { path: '', component: AssociationMinutesComponent },
-      { path: 'settings', component: AssociationSettingsComponent },
+      { path: 'minutes', component: AssociationMinutesComponent },
+      { path: 'users', component: AssociationUsersComponent },
     ],
   },
   { path: 'login', component: LoginComponent },

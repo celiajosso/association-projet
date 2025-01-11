@@ -1,28 +1,39 @@
-@if (dataSource.length > 0) {
-  <div class="rounded-lg border border-complementary-800 overflow-hidden">
-    <table>
-      <thead class="bg-complementary-900">
-      <tr>
-        @for (col of displayedColumns; track $index) {
-          <th>{{ col }}</th>
-        }
-      </tr>
-      </thead>
-      <tbody>
-        @for (user of dataSource; track user.id) {
-          <tr
-            class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
-            (click)="redirectToUser(user.id)"
-          >
-            <td>{{ user.username }}</td>
-            <td>{{ user.lastname }}</td>
-            <td>{{ user.firstname }}</td>
-            <td>{{ user.age }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+<div class="relative w-full mb-4">
+  <div class="absolute inset-y-0 start-0 flex items-center pl-2 text-complementary-500">
+    <ng-icon name="heroMagnifyingGlass" size="1.5rem"></ng-icon>
   </div>
+  <input class="w-full px-4 pl-10 py-2 text-sm border rounded-lg border-complementary-800" placeholder="search for an user" (input)="search($event)">
+</div>
+
+@if (dataSource.length > 0) {
+  @if (dataSource.filter(filterFun).length > 0) {
+    <div class="rounded-lg border border-complementary-800 overflow-hidden">
+      <table>
+        <thead class="bg-complementary-900">
+        <tr>
+          @for (col of displayedColumns; track $index) {
+            <th>{{ col }}</th>
+          }
+        </tr>
+        </thead>
+        <tbody>
+          @for (user of dataSource.filter(filterFun); track user.id) {
+            <tr
+              class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+              (click)="redirectToUser(user.id)"
+            >
+              <td>{{ user.username }}</td>
+              <td>{{ user.lastname }}</td>
+              <td>{{ user.firstname }}</td>
+              <td>{{ user.age }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="text-center">No corresponding user for you research.</p>
+  }
 } @else {
   <p class="text-center"> No user !</p>
 }

@@ -28,6 +28,7 @@ export class UsersComponent {
 
   showModifRole: boolean = false
   idUserRoleToModify: number = 0
+  nameUserRoleToModify: String = ''
   currentRole: String = ''
   username: String = ''
   displayedColumns: String[] = ['Username', 'Role']
@@ -60,6 +61,10 @@ export class UsersComponent {
         this.currentRole = roleName
       })
     }
+  }
+
+  get isLogged(): boolean {
+    return this.service.isLogged()
   }
 
   setRole(e: Event) {
@@ -145,6 +150,25 @@ export class UsersComponent {
   modifyRole(id: number) {
     this.showModifRole = true
     this.idUserRoleToModify = id
+
+    this.api
+      .get({ endpoint: `/roles/` })
+      .then(roles => {
+        const roleToModify = roles.find((role: any) => role.id === id)
+        const userToModify = roleToModify.user.id
+
+        this.api
+          .get({ endpoint: `/users/${userToModify}` })
+          .then(user => {
+            this.nameUserRoleToModify = user.username
+          })
+          .catch(error => {
+            console.error('Error fetching user:', error)
+          })
+      })
+      .catch(error => {
+        console.error('Error fetching users:', error)
+      })
   }
 
   cancelModifyRole() {
@@ -181,9 +205,5 @@ export class UsersComponent {
       .catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'))
       })
-  }
-
-  get isLogged(): boolean {
-    return this.service.isLogged()
   }
 }

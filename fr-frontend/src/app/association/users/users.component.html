@@ -24,8 +24,8 @@
                 class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
               >
                 @if (isLogged && currentRole == "administrator") {
-                <td (click)="redirectToUser(member.id)" class="w-auto">{{ member.user.username }}</td>
-                <td (click)="redirectToUser(member.id)" class="w-auto">{{ member.name }}</td>
+                <td (click)="redirectToUser(member.user.id)" class="w-auto">{{ member.user.username }}</td>
+                <td (click)="redirectToUser(member.user.id)" class="w-auto">{{ member.name }}</td>
                 <td (click)="modifyRole(member.id)" class="w-16"><ng-icon name="heroPencilSquare" size="1.5rem"></ng-icon></td>
                 <td (click)="deleteRole(member.id)" class="w-16"><ng-icon name="heroTrash" size="1.5rem"></ng-icon></td>                  
                 }
@@ -49,7 +49,7 @@
   <div class="fixed inset-0 flex justify-center items-center z-50">
     <div class="bg-white rounded-lg p-6 shadow-md max-w-md w-full">
       <h3 class="text-xl font-bold mb-4">Modify role</h3>
-      <p class="text-gray-700 mb-6">Enter the new role for member ~NOM MEMBRE~</p>
+      <p class="text-gray-700 mb-6">Enter the new role for member <i>{{ this.nameUserRoleToModify }}</i></p>
       
       <label class="text-sm font-medium text-primary-200" for="role"></label>
       <input
@@ -65,7 +65,7 @@
           class="px-4 py-2 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150"
           type="button"
           (click)="confirmModifyRole()"
-          >
+        >
           Modify
         </button>
         <button
