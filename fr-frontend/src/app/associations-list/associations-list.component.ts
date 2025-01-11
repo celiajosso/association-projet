@@ -1,9 +1,13 @@
-import { Component } from '@angular/core'
+import { Component, Input } from '@angular/core'
 import { TokenStorageService } from '../services/token-storage.service'
 import { Router, RouterLink } from '@angular/router'
 import { ApiHelperService } from '../services/api-helper.service'
-import { provideIcons } from '@ng-icons/core'
-import { heroPencilSquare, heroTrash } from '@ng-icons/heroicons/outline'
+import { NgIcon, provideIcons } from '@ng-icons/core'
+import {
+  heroMagnifyingGlass,
+  heroPencilSquare,
+  heroTrash,
+} from '@ng-icons/heroicons/outline'
 
 export class Association {
   constructor(
@@ -14,19 +18,25 @@ export class Association {
 
 @Component({
   selector: 'app-associations-list',
-  imports: [RouterLink],
-  providers: [
-    provideIcons({
-      heroPencilSquare,
-      heroTrash,
-    }),
-  ],
+  imports: [RouterLink, NgIcon],
+  providers: [provideIcons({ heroMagnifyingGlass })],
   templateUrl: './associations-list.component.html',
   styleUrl: './associations-list.component.css',
 })
 export class AssociationsListComponent {
   dataSource: Association[] = []
+
   displayedColumns: String[] = ['Name']
+
+  @Input() filter = ''
+
+  filterFun = (asso: Association) => {
+    return asso.name.toUpperCase().includes(this.filter.toUpperCase())
+  }
+
+  search(e: Event) {
+    this.filter = (e.target as HTMLInputElement).value
+  }
 
   constructor(
     private router: Router,
