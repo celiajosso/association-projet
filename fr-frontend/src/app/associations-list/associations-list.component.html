@@ -6,26 +6,30 @@
 </div>
 
 @if (dataSource.length > 0) {
-  <div class="rounded-lg border border-complementary-800 overflow-hidden">
-    <table>
-      <thead class="bg-complementary-900">
-      <tr>
-        @for (col of displayedColumns; track $index) {
-          <th>{{ col }}</th>
-        }
-      </tr>
-      </thead>
-      <tbody>
-        @for (asso of dataSource.filter(filterFun); track asso.id) {
-            <tr
-              class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
-            >
-              <td (click)="redirectToAssociation(asso.id)" class="w-auto">{{ asso.name }}</td>
-            </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+  @if (dataSource.filter(filterFun).length > 0) {
+    <div class="rounded-lg border border-complementary-800 overflow-hidden">
+      <table>
+        <thead class="bg-complementary-900">
+        <tr>
+          @for (col of displayedColumns; track $index) {
+            <th>{{ col }}</th>
+          }
+        </tr>
+        </thead>
+        <tbody>
+          @for (asso of dataSource.filter(filterFun); track asso.id) {
+              <tr
+                class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+              >
+                <td (click)="redirectToAssociation(asso.id)" class="w-auto">{{ asso.name }}</td>
+              </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="text-center">No corresponding association for you research.</p>
+  }
 } @else {
   <p class="text-center">No association !</p>
 }
