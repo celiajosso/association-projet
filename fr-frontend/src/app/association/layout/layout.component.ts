@@ -28,6 +28,7 @@ export class LayoutComponent implements OnInit {
   @Input() dataSource: { id: string; name: string } | undefined
 
   showModifAsso: boolean = false
+  showDeleteAsso: boolean = false
   isAdmin: boolean = false
   @Input() name: string = ''
 
@@ -86,7 +87,7 @@ export class LayoutComponent implements OnInit {
     this.showModifAsso = false
   }
 
-  deleteAsso() {
+  confirmDeleteAsso() {
     this.api
       .delete({
         endpoint: `/associations/${this.dataSource!.id}`,
@@ -99,6 +100,14 @@ export class LayoutComponent implements OnInit {
       .catch(error => {
         SonnerService.pushMessage(new Message(error.message, 'error'))
       })
+  }
+
+  deleteAsso() {
+    this.showDeleteAsso = true
+  }
+
+  cancelDeleteAsso() {
+    this.showDeleteAsso = false
   }
 
   setName(e: Event) {
