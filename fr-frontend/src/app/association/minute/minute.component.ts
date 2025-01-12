@@ -37,9 +37,7 @@ export class MinuteComponent implements OnInit {
   ngOnInit(): void {
     let user = this.tokenService.getUser()
     if (user) {
-      console.log(this.minute.voters)
       this.hasVoted = this.minute.voters.findIndex(v => v.id == user.id) >= 0
-      console.log(this.minute.voters.findIndex(v => v.id == user.id))
       this.getRoleLoggedUser()
     }
   }

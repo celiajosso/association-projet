@@ -114,8 +114,6 @@ export class MinutesController {
     description: 'Procès-verbal non voté.',
   })
   vote(@AuthUser() user, @Param() parameter: Parameters): void {
-    console.log(user, parameter.id)
-
     this.service.vote(user.id, parameter.id)
   }
 
@@ -132,7 +130,6 @@ export class MinutesController {
     description: 'Procès-verbal non dé-voté.',
   })
   unvote(@AuthUser() user, @Param() parameter: Parameters): void {
-    console.log(user.id, parameter.id)
     this.service.unvote(user.id, parameter.id)
   }
 
