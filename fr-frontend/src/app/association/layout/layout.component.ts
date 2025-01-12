@@ -52,7 +52,7 @@ export class LayoutComponent implements OnInit {
             this.isAdmin = role.name == 'administrator'
           })
           .catch(error => {
-            SonnerService.pushMessage(new Message(error, 'error'))
+            // SonnerService.pushMessage(new Message(error, 'error'))
           })
       })
       .catch(error => {
