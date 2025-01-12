@@ -4,7 +4,6 @@ import { TokenStorageService } from '../services/token-storage.service'
 import { ApiHelperService } from '../services/api-helper.service'
 import { Router } from '@angular/router'
 import { User } from '../../utils/types'
-import { Association } from '../associations-list/associations-list.component'
 import { NgIcon, provideIcons } from '@ng-icons/core'
 import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline'
 
@@ -21,6 +20,7 @@ export class UsersListComponent {
   @Input() username = ''
   @Input() lastname = ''
   @Input() firstname = ''
+  @Input() filter = ''
   protected readonly Object = Object
 
   constructor(
@@ -29,7 +29,9 @@ export class UsersListComponent {
     private service: TokenStorageService,
   ) {}
 
-  @Input() filter = ''
+  get isLogged(): boolean {
+    return this.service.isLogged()
+  }
 
   filterFun = (user: User) => {
     return (
@@ -41,10 +43,6 @@ export class UsersListComponent {
 
   search(e: Event) {
     this.filter = (e.target as HTMLInputElement).value
-  }
-
-  get isLogged(): boolean {
-    return this.service.isLogged()
   }
 
   setUsername(e: Event) {
