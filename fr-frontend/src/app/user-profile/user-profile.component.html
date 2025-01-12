@@ -9,19 +9,19 @@
     </tr>
     </thead>
     <tbody>
-    <tr class="even:bg-black/3 dark:even:bg-white/3">
+    <tr class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3">
       <td>Username</td>
       <td>{{ username }}</td>
     </tr>
-    <tr class="even:bg-black/3 dark:even:bg-white/3">
+    <tr class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3">
       <td>Lastname</td>
       <td>{{ lastname }}</td>
     </tr>
-    <tr class="even:bg-black/3 dark:even:bg-white/3">
+    <tr class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3">
       <td>Firstname</td>
       <td>{{ firstname }}</td>
     </tr>
-    <tr class="even:bg-black/3 dark:even:bg-white/3">
+    <tr class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3">
       <td>Age</td>
       <td>{{ age }}</td>
     </tr>
@@ -31,7 +31,7 @@
 
 <div class="relative h-20">
   <button
-    class="px-4 py-2 mt-4 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
+    class="px-4 py-2 mt-4 text-complementary-950 bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
     type="button"
   >
     <a [routerLink]="['/modify-profile']">Modify</a>
@@ -52,7 +52,7 @@
       <tbody>
         @for (asso of userAsso; track asso.id) {
           <tr
-            class="even:bg-black/3 dark:even:bg-white/3"
+            class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3"
             (click)="redirectToAssociation(+asso.id)"
           >
             <td>{{ asso.name }}</td>

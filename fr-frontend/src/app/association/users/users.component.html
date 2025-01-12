@@ -21,7 +21,7 @@
           <tbody>
             @for (member of members; track member.id) {
               <tr
-                class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+                class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3 cursor-pointer"
               >
                 @if (isLogged && currentRole == "administrator") {
                   <td (click)="redirectToUser(member.user.id)" class="w-auto">{{ member.user.username }}</td>
