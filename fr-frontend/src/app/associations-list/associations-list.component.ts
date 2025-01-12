@@ -3,11 +3,7 @@ import { TokenStorageService } from '../services/token-storage.service'
 import { Router, RouterLink } from '@angular/router'
 import { ApiHelperService } from '../services/api-helper.service'
 import { NgIcon, provideIcons } from '@ng-icons/core'
-import {
-  heroMagnifyingGlass,
-  heroPencilSquare,
-  heroTrash,
-} from '@ng-icons/heroicons/outline'
+import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline'
 
 export class Association {
   constructor(
@@ -30,14 +26,6 @@ export class AssociationsListComponent {
 
   @Input() filter = ''
 
-  filterFun = (asso: Association) => {
-    return asso.name.toUpperCase().includes(this.filter.toUpperCase())
-  }
-
-  search(e: Event) {
-    this.filter = (e.target as HTMLInputElement).value
-  }
-
   constructor(
     private router: Router,
     private service: TokenStorageService,
@@ -46,6 +34,14 @@ export class AssociationsListComponent {
 
   get isLogged(): boolean {
     return this.service.isLogged()
+  }
+
+  filterFun = (asso: Association) => {
+    return asso.name.toUpperCase().includes(this.filter.toUpperCase())
+  }
+
+  search(e: Event) {
+    this.filter = (e.target as HTMLInputElement).value
   }
 
   ngOnInit() {
