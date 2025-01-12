@@ -16,6 +16,7 @@ import {
 } from '@ng-icons/heroicons/outline'
 import { Message, SonnerService } from '../../services/sonner.service'
 import { Role } from '../../../utils/types'
+import { DialogService } from '../../services/dialog.service'
 
 @Component({
   selector: 'app-layout',
@@ -27,9 +28,7 @@ import { Role } from '../../../utils/types'
 export class LayoutComponent implements OnInit {
   @Input() dataSource: { id: string; name: string } | undefined
 
-  showModifAsso: boolean = false
   isAdmin: boolean = false
-  @Input() name: string = ''
 
   constructor(
     private service: TokenStorageService,
@@ -51,7 +50,7 @@ export class LayoutComponent implements OnInit {
             this.isAdmin = role.name == 'administrator'
           })
           .catch(error => {
-            SonnerService.pushMessage(new Message(error, 'error'))
+            // SonnerService.pushMessage(new Message(error, 'error'))
           })
       })
       .catch(error => {
@@ -59,49 +58,58 @@ export class LayoutComponent implements OnInit {
       })
   }
 
-  confirmModifyAsso() {
-    this.api
-      .put({
-        endpoint: `/associations/${this.dataSource?.id}`,
-        data: { name: this.name },
-        headers: { Authorization: `Bearer ${this.service.getToken()}` },
-      })
-      .then(async () => {
-        SonnerService.pushMessage(
-          new Message('Association name changed', 'success'),
-        )
-        this.showModifAsso = false
-        this.dataSource!.name = this.name
-      })
-      .catch(error => {
-        SonnerService.pushMessage(new Message(error.message, 'error'))
-      })
-  }
-
   modifyAsso() {
-    this.showModifAsso = true
-  }
+    DialogService.requestDialog({
+      title: 'Modification',
+      description: '',
+      values: {
+        name: { type: 'text', label: 'Name', value: this.dataSource!.name },
+      },
+    }).then(result => {
+      if (!result.cancelled) {
+        this.dataSource!.name = result.values['name']
 
-  cancelModifyAsso() {
-    this.showModifAsso = false
+        this.api
+          .put({
+            endpoint: `/associations/${this.dataSource?.id}`,
+            data: { name: result.values['name'] },
+            headers: { Authorization: `Bearer ${this.service.getToken()}` },
+          })
+          .then(async () => {
+            SonnerService.pushMessage(
+              new Message('Association name changed', 'success'),
+            )
+          })
+          .catch(error => {
+            SonnerService.pushMessage(new Message(error.message, 'error'))
+          })
+      }
+    })
   }
 
   deleteAsso() {
-    this.api
-      .delete({
-        endpoint: `/associations/${this.dataSource!.id}`,
-        headers: { Authorization: `Bearer ${this.service.getToken()}` },
-      })
-      .then(() => {
-        SonnerService.pushMessage(new Message('Association Deleted', 'success'))
-        this.router.navigate(['/associations'])
-      })
-      .catch(error => {
-        SonnerService.pushMessage(new Message(error.message, 'error'))
-      })
-  }
-
-  setName(e: Event) {
-    this.name = (e.target! as HTMLInputElement).value
+    DialogService.requestDialog({
+      title: 'Confirm Deletion',
+      description:
+        'Are you sure you want to delete your association? This action cannot be undone.',
+      values: {},
+    }).then(result => {
+      if (!result.cancelled) {
+        this.api
+          .delete({
+            endpoint: `/associations/${this.dataSource!.id}`,
+            headers: { Authorization: `Bearer ${this.service.getToken()}` },
+          })
+          .then(() => {
+            SonnerService.pushMessage(
+              new Message('Association Deleted', 'success'),
+            )
+            this.router.navigate(['/associations'])
+          })
+          .catch(error => {
+            SonnerService.pushMessage(new Message(error.message, 'error'))
+          })
+      }
+    })
   }
 }

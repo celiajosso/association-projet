@@ -60,13 +60,6 @@ export class ApiHelperService {
       headers: headers,
     }
 
-    console.log(
-      method,
-      url,
-      JSON.stringify(requestOptions),
-      JSON.stringify(data),
-    )
-
     let req: Observable<HttpResp>
 
     if (methodWanted === 'get') {

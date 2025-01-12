@@ -4,6 +4,7 @@ import { ApiHelperService } from '../services/api-helper.service'
 import { Message, SonnerService } from '../services/sonner.service'
 import { calculateAge } from '../../utils/date-utils'
 import { Router } from '@angular/router'
+import { DialogService } from '../services/dialog.service'
 
 @Component({
   selector: 'app-modify-profile',
@@ -18,7 +19,6 @@ export class ModifyProfileComponent {
   @Input() lastname = ''
   @Input() firstname = ''
   @Input() birth = ''
-  @Input() currentPassword = ''
   @Input() newPassword = ''
   @Input() confirmNewPassword = ''
   showDeleteConfirmation: boolean = false
@@ -67,10 +67,6 @@ export class ModifyProfileComponent {
     this.birth = (e.target! as HTMLInputElement).value
   }
 
-  setCurrentPassword(e: Event) {
-    this.currentPassword = (e.target! as HTMLInputElement).value
-  }
-
   setNewPassword(e: Event) {
     this.newPassword = (e.target! as HTMLInputElement).value
   }
@@ -96,9 +92,6 @@ export class ModifyProfileComponent {
     let message: string = ''
 
     // conditions 1 : all fields filled
-    if (this.currentPassword == '') {
-      message += 'current password, '
-    }
     if (this.newPassword == '') {
       message += 'new password, '
     }
@@ -154,35 +147,34 @@ export class ModifyProfileComponent {
   }
 
   deleteAccount(): void {
-    this.showDeleteConfirmation = true // Show the confirmation modal
-  }
-
-  confirmDeleteAccount(): void {
-    this.showDeleteConfirmation = false // Close the modal
-
-    this.api
-      .delete({
-        endpoint: `/users/${this.userId}`,
-        headers: {
-          Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
-        },
-      })
-      .then(() => {
-        this.tokenStorageService.clear()
-        this.router.navigateByUrl('/login')
-        SonnerService.pushMessage(
-          new Message('Account deleted successfully', 'success'),
-        )
-      })
-      .catch(error => {
-        SonnerService.pushMessage(
-          new Message('Failed to delete account', 'error'),
-        )
-      })
-  }
-
-  cancelDeleteAccount(): void {
-    this.showDeleteConfirmation = false // Close the modal without deleting
+    DialogService.requestDialog({
+      title: 'Confirm Deletion',
+      description:
+        'Are you sure you want to delete your account? This action cannot be undone.',
+      values: {},
+    }).then(result => {
+      if (!result.cancelled) {
+        this.api
+          .delete({
+            endpoint: `/users/${this.userId}`,
+            headers: {
+              Authorization: `Bearer ${this.tokenStorageService.getToken()}`,
+            },
+          })
+          .then(() => {
+            this.tokenStorageService.clear()
+            this.router.navigateByUrl('/login')
+            SonnerService.pushMessage(
+              new Message('Account deleted successfully', 'success'),
+            )
+          })
+          .catch(error => {
+            SonnerService.pushMessage(
+              new Message('Failed to delete account', 'error'),
+            )
+          })
+      }
+    })
   }
 
   modifyProfile(): void {

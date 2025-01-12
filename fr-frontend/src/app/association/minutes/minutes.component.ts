@@ -26,7 +26,6 @@ export class MinutesComponent {
   ngOnInit() {
     let id = this.activatedRoute.parent!.snapshot.params['id']
     this.id = id
-    console.log(id)
     this.api
       .get({ endpoint: `/associations/${id}/minutes` })
       .then(minutes => {

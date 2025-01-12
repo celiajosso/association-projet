@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core'
 import { ApiHelperService } from '../services/api-helper.service'
 import { TokenStorageService } from '../services/token-storage.service'
-import { Location } from '@angular/common'
 import { Message, SonnerService } from '../services/sonner.service'
+import { Router } from '@angular/router'
 
 @Component({
   selector: 'app-login',
@@ -17,7 +17,7 @@ export class LoginComponent {
   constructor(
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService,
-    private location: Location,
+    private router: Router,
   ) {}
 
   setUsername(e: Event) {
@@ -47,7 +47,7 @@ export class LoginComponent {
       .post({ endpoint: '/auth/login', data: { username, password } })
       .then(response => {
         this.tokenStorageService.save(response.access_token)
-        this.location.back()
+        this.router.navigate([`/home`])
         SonnerService.pushMessage(new Message('Login Success', 'success'))
       })
       .catch(error => {
