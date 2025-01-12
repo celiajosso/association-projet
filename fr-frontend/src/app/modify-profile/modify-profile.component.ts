@@ -18,7 +18,6 @@ export class ModifyProfileComponent {
   @Input() lastname = ''
   @Input() firstname = ''
   @Input() birth = ''
-  @Input() currentPassword = ''
   @Input() newPassword = ''
   @Input() confirmNewPassword = ''
   showDeleteConfirmation: boolean = false
@@ -67,10 +66,6 @@ export class ModifyProfileComponent {
     this.birth = (e.target! as HTMLInputElement).value
   }
 
-  setCurrentPassword(e: Event) {
-    this.currentPassword = (e.target! as HTMLInputElement).value
-  }
-
   setNewPassword(e: Event) {
     this.newPassword = (e.target! as HTMLInputElement).value
   }
@@ -96,9 +91,6 @@ export class ModifyProfileComponent {
     let message: string = ''
 
     // conditions 1 : all fields filled
-    if (this.currentPassword == '') {
-      message += 'current password, '
-    }
     if (this.newPassword == '') {
       message += 'new password, '
     }
