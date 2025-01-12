@@ -124,6 +124,27 @@ Nous avons mis des contraintes sur les mots de passe. Les voici :
 - Au moins un chiffre
 - Au moins un caractère spécial
 
+### Message informatif
+
+A certaines actions de l'utilisateur, certains messages apparaissent en bas à droite pour le notifier de leur succès ou de leur échec.
+
+Exemples de succès :
+
+- Compte créé
+- Profil modifié
+- Association créee / supprimée
+- Utilisateur ajouté / enlevé de l'association
+- Procès verbal voté
+- ...
+
+Exemples d'échecs :
+
+- Nom d'association déjà pris
+- Nom d'utilisateur déjà pris
+- Contraintes non respectées sur le mot de passe
+- Champs obligatoires non remplis
+- ...
+
 ### Prettier
 
 Nous avons intégré Prettier pour garantir des conventions de style uniformes sur tout le projet. Les règles de formatage sont automatiquement appliquées à chaque commit grâce à une configuration pré-commit. Vous trouverez les fichiers de configuration dans : `.prettierrc` et `.pre-commit-config.yml`
