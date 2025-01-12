@@ -1,93 +1,218 @@
-# association-projet
+# <img src="resources/logo_charitea.jpg" width="25"/> Charitea
 
+## Présentation
 
+### Principe
 
-## Getting started
+Charitea est une application web conçue pour simplifier la gestion des utilisateurs et des associations via une interface utilisateur.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Les principales pages sont :
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+1. Page de connexion
 
-## Add your files
+2. Page d'inscription
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+3. Pages de gestion du profil utilisateur (visualisation et modifications de ses informations personnelles)
 
+4. Page de liste des utilisateurs (recherche possible)
+
+5. Page de liste des associations (recherche possible)
+
+6. Exploration du profil d'un utilisateur (nom d'utilisateur, nom, prénom, âge et associations dont il fait partie)
+
+7. Exploration des associations (nom, membres, procès verbaux et modifications possibles si admininistrateur : insertion, suppression modification, possiblité de voter pour un procès verbal si membre)
+
+### API
+
+Voici les endpoints disponibles sur notre application :
+
+#### utilisateurs
+
+- GET /users : Récupérer tous les utilisateurs
+
+- POST /users : Créer un nouvel utilisateur
+
+- GET /users/{id} : Récupérer un utilisateur spécifique par son ID
+
+- PUT /users/{id} : Mettre à jour un utilisateur par son ID
+
+- DELETE /users/{id} : Supprimer un utilisateur par son ID
+
+#### rôles
+
+- GET /roles : Récupérer tous les rôles
+
+- POST /roles : Créer un nouveau rôle pour utilisateur, une association et un nom de rôle donné
+
+- GET /roles/{idUser}/{idAsso} : Récupère le rôle associé pour un utilisateur donné dans une association donnée
+
+- PUT /roles/{idUser}/{idAsso} : Modifie le rôle d'un utilisateur donné dans une association donnée
+
+- DELETE /roles/{idUser}/{idAsso} : Supprime le rôle d'un utilisateur donné dans une association donnée
+
+#### associations
+
+- GET /associations : Récupérer toutes les associations
+
+- POST /associations : Créer une nouvelle association
+
+- GET /associations/{id} : Récupérer une association spécifique par son ID
+
+- PUT /associations/{id} : Mettre à jour une association par son ID
+
+- DELETE /associations/{id} : Supprimer une association par son ID
+
+- GET /associations/{id}/members : Récupérer les membres d’une association spécifique
+
+- GET /associations/{id}/minutes : Récupérer les procès verbaux d’une association spécifique
+
+#### procès-verbaux
+
+- GET /minutes : Récupérer tous les procès-verbaux
+
+- POST /minutes : Créer un nouveau procès-verbal
+
+- GET /minutes/{id} : Récupérer un procès-verbal spécifique par son ID
+
+- PUT /minutes/{id} : Mettre à jour un procès-verbal par son ID
+
+- DELETE /minutes/{id} : Supprimer un procès-verbal par son ID
+
+- GET /minutes/{id}/voters : Récupérer les votants d’un procès-verbal spécifique
+
+- POST /minutes/{id}/vote : Voter à un procès-verbal
+
+- POST : /minutes/{id}/unvote : Dé-voter à un procès-verbal
+
+#### authentification
+
+- POST /auth/login : Connexion d’un utilisateur
+
+## Adaptations par rapport à la version initialement proposée
+
+### Quand je m'inscris, je suis login directement
+
+Pas besoin de se login lorsque l'on s'incrit !
+
+### Droits particuliers sur les associations
+
+L'administrateur a tous les droits sur l'association
+
+- Sur l'association : changer le nom de l'association, supprimer l'association
+
+- Sur les utilisateurs : ajouter un utilisateur et son rôle associé, modifier le rôle du user, supprimer le user
+
+- Sur les procès-verbaux : ajouter un procès-verbal avec son contenu, supprimer le procès-verbal, voter le procès-verbal, dévoter le procès verbal
+
+Les seuls droits des autres membres sont :
+
+- Voter le procès-verbal
+
+- Dévoter le procès verbal
+
+### Stockage de la date de naissance
+
+Initialement, l’âge des utilisateurs était stocké dans la base de données. Nous avons choisi de remplacer cela par la date de naissance. Cela permet de calculer dynamiquement l’âge des utilisateurs sans avoir à mettre à jour manuellement leur fiche à chaque anniversaire. Ce choix améliore la fiabilité et la maintenabilité des données utilisateur.
+
+### Contraintes sur mot de passe
+
+Nous avons mis des contraintes sur les mots de passe. Les voici :
+
+- 12 à 128 caractères
+- Au moins une lettre minuscule
+- Au moins une lettre majuscule
+- Au moins un chiffre
+- Au moins un caractère spécial
+
+### Prettier
+
+Nous avons intégré Prettier pour garantir des conventions de style uniformes sur tout le projet. Les règles de formatage sont automatiquement appliquées à chaque commit grâce à une configuration pré-commit. Vous trouverez les fichiers de configuration dans : `.prettierrc` et `.pre-commit-config.yml`
+
+### Mode jour / mode nuit
+
+Nous avons généré une palette de couleur pour gérer le mode clair et le mode sombre, à partir d'une couleur dominante : le vert. Cela permet de garantir une identité visuelle cohérente que l'on soit en mode clair ou en mode sombre.
+
+### Vérification sur les formulaires
+
+Voici les vérifications que nous faisons sur nos formulaires :
+
+- Champs obligatoires (mentionnés dans la page des formulaires)
+
+- Respect des contraintes sur le mot de passe
+
+- Date de naissance correspondant à un âge supérieur à 18 ans
+
+- Mot de passe et confirmation de mot de passe identiques
+
+### Changements dynamiques sur l'interface front
+
+Tout changement effectué par l'utilisateur sera actualisé dans la base de données ainsi que dans l'interface web sans avoir besoin de réactualiser la page.
+
+## Technos
+
+Voici les dépendances communes au frontend et au backend :
+
+- npm : au moins version 8
+- node : au moins version 20
+
+### Backend
+
+Le backend utilise NestJS (V10).
+
+### Frontend
+
+Le frontend est développé avec Angular CLI (V19).
+
+Pour simplifier le style, nous avons utilisé TailwindCSS (V4 beta).
+
+## Lancer le projet
+
+### Prérequis
+
+Avant de commencer, assurez-vous d’avoir des versions compatibles à celles citées ci-dessus.
+
+### Lancement du projet
+
+#### Dépendances du backend
+
+1. Ouvrir un terminal et se placer dans le répertoire `fr-administration`
+
+```bash
+cd fr-administration
 ```
-cd existing_repo
-git remote add origin https://gitlab.istic.univ-rennes1.fr/tchauvel/association-projet.git
-git branch -M main
-git push -uf origin main
+
+2. Installer les dépendances
+
+```bash
+npm install
 ```
 
-## Integrate with your tools
+#### Dépendances du frontend
 
-- [ ] [Set up project integrations](https://gitlab.istic.univ-rennes1.fr/tchauvel/association-projet/-/settings/integrations)
+1. Ouvrir un terminal et se placer dans le répertoire `fr-frontend`
 
-## Collaborate with your team
+```bash
+cd fr-frontend
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+2. Installer les dépendances
 
-## Test and Deploy
+```bash
+npm install
+```
 
-Use the built-in continuous integration in GitLab.
+#### Lancement du serveur
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. Installer les dépendances à la racine du projet :
 
-***
+```bash
+npm install
+```
 
-# Editing this README
+2. Grâce à la mise en place d'un concurrent, nous pouvons lancer simultanément le frontend et le backend. Lancer les serveurs frontend et backend simultanément, à la racine du projet :
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+npm run start
+```
 
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+3. Accéder au backend (`http://localhost:3000`) et au frontend (`http://localhost:4200`)
