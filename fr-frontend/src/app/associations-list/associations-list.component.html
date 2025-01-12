@@ -20,7 +20,7 @@
         <tbody>
           @for (asso of dataSource.filter(filterFun); track asso.id) {
             <tr
-              class="even:bg-black/3 dark:even:bg-white/3 cursor-pointer"
+              class="even:bg-complementary-50/3 dark:even:bg-complementary-100/3 cursor-pointer"
             >
               <td (click)="redirectToAssociation(asso.id)" class="w-auto">{{ asso.name }}</td>
             </tr>
@@ -40,7 +40,7 @@
     <a [routerLink]="['/add-association']">
       <button
         type="button"
-        class="px-4 py-2 mt-4 text-white bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
+        class="px-4 py-2 mt-4 text-complementary-950 bg-primary-500 rounded-lg hover:bg-primary-400 transition duration-150 absolute left-1/2 transform -translate-x-1/2"
       >
         Add an association
       </button>
