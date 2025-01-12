@@ -79,7 +79,6 @@ export class UserDetailsComponent {
                       this.userId != undefined &&
                       this.userId == member.user.id
                     ) {
-                      console.log(assoId, this.userId)
                       this.apiCustom
                         .getRoleLoggedUser(+this.userId, assoId)
                         .then(roleName => {
