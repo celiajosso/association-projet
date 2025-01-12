@@ -3,7 +3,7 @@ import { ApiHelperService } from '../services/api-helper.service'
 import { Message, SonnerService } from '../services/sonner.service'
 import { calculateAge } from '../../utils/date-utils'
 import { TokenStorageService } from '../services/token-storage.service'
-import { Location } from '@angular/common'
+import { Router } from '@angular/router'
 
 @Component({
   selector: 'app-add-user',
@@ -22,7 +22,7 @@ export class AddUserComponent {
   constructor(
     private api: ApiHelperService,
     private tokenStorageService: TokenStorageService,
-    private location: Location,
+    private router: Router,
   ) {}
 
   setUsername(e: Event) {
@@ -146,7 +146,7 @@ export class AddUserComponent {
               })
               .then(response => {
                 this.tokenStorageService.save(response.access_token)
-                this.location.back()
+                this.router.navigate([`/home`])
                 SonnerService.pushMessage(
                   new Message('Account successfully created !', 'success'),
                 )
