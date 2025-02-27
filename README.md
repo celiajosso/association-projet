@@ -1,5 +1,9 @@
 # <img src="resources/logo_charitea.jpg" width="25"/> Charitea
 
+## Vidéo de démonstration
+
+Vidéo : [ici](https://drive.google.com/file/d/1xvTb8bdUyxTJCh8RdtyT5b1miKtSp9fH/view?usp=sharing)
+
 ## Présentation
 
 ### Principe
